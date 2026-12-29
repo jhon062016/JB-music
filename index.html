@@ -367,13 +367,24 @@ async function itunesSongs(artist){
   }
   return items;
 }
+let listasJB=null;
+async function embeddedList(artist){
+  if(!listasJB){
+    try{ listasJB=await (await fetch('listas.json')).json(); }
+    catch(_){ try{ listasJB=JSON.parse(localStorage.getItem('listasJB')||'{}'); }catch(__){ listasJB={}; } }
+    try{ localStorage.setItem('listasJB',JSON.stringify(listasJB)); }catch(_){}
+  }
+  return listasJB[norm(artist)]||[];
+}
 function loadCatalog(artist){
   catalogArtist=artist;
   catalog=[];
   try{ catalog=JSON.parse(localStorage.getItem('catalogo:'+norm(artist))||'[]'); }catch(_){}
-  if(!navigator.onLine){ catalogLoading=false; draw(); return; }
   catalogLoading=true; draw();
-  itunesSongs(artist).then(items=>{
+  embeddedList(artist).then(async items=>{
+    if(!items.length&&navigator.onLine) items=await itunesSongs(artist).catch(()=>[]);
+    return items;
+  }).then(items=>{
     if(items.length){ catalog=items;
       try{ localStorage.setItem('catalogo:'+norm(artist),JSON.stringify(items)); }catch(_){} }
   }).catch(()=>{}).finally(()=>{ catalogLoading=false; draw(); });

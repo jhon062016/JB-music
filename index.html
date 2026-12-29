@@ -195,7 +195,6 @@ function saveCustomArtist(name,genre){
 }
 function artistsOf(genre){
   const names=[...(ARTISTS[genre]||[])];
-  if(['Dembow','Bachata','Típico','Merengue'].includes(genre)) return names.filter(n=>!isHiddenArtist(n));
   for(const c of customArtists()) if(c.genre===genre) names.push(c.name);
   for(const s of songs) if(s.genre===genre) names.push(s.artist||'Sin artista');
   for(const x of remoteCatalog) if(x.genre===genre&&!isHiddenArtist(x.artist)&&!deletedRemoteIds().has(x.id||x.url)) names.push(x.artist||'Sin artista');

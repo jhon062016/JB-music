@@ -1,5 +1,5 @@
 {
- "version": 11,
+ "version": 12,
  "updated": "2026-12-29",
  "songs": [
   {
@@ -4992,6 +4992,293 @@
    "artist": "OnClassical",
    "genre": "Clásica",
    "url": "https://archive.org/download/jamendo-140751/21-1169725-OnClassical-Schumann%2C%20R.A._%20Kinderszenen%20Op.%2015%20-%20VII.%20Traumerei%20_Reverie_.mp3"
+  },
+  {
+   "id": "jb-a2abd74e769e",
+   "name": "No te lo niego",
+   "artist": "DANOIS",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-632725/01-2317097-DANOIS-No%20Te%20Lo%20Niego.mp3"
+  },
+  {
+   "id": "jb-29202335ebff",
+   "name": "La fruta",
+   "artist": "La Yary RD",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-579257/01-2202237-la%20yary%20rd-LA%20YARY%20RD-%20LA%20FRUTA.mp3"
+  },
+  {
+   "id": "jb-fc075aa7e630",
+   "name": "Si decides volver",
+   "artist": "Jorly Di Boy",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-550840/01-2136683-Jorly%20Di%20Boy-Si%20Decides%20Volver.mp3"
+  },
+  {
+   "id": "jb-3bfc9910af4b",
+   "name": "No te apeche",
+   "artist": "Accento y Soriano",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/01-1371417-Various%20Artists-No%20te%20Apeche%20-%20Accento%20_amp_%20Soriano.mp3"
+  },
+  {
+   "id": "jb-3fd012218276",
+   "name": "Toy claro",
+   "artist": "El Cotize",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/03-1371419-Various%20Artists-Toy%20Claro%20-%20El%20Cotize.mp3"
+  },
+  {
+   "id": "jb-3f1508831568",
+   "name": "Mariajuana",
+   "artist": "Bambam y F30",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/05-1371435-Various%20Artists-Mariajuana%20-%20Bambam%20_amp_%20F30.mp3"
+  },
+  {
+   "id": "jb-ff67f9fe2336",
+   "name": "La percha",
+   "artist": "Mr. MJ La Mente",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/08-1371429-Various%20Artists-La%20Percha%20%20-%20Mr.%20MJ%20La%20Mente.mp3"
+  },
+  {
+   "id": "jb-559e8f5e284a",
+   "name": "Te llevaste mi vida",
+   "artist": "La Talentosa",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-234893/01-1368896-LA%20TALENTOSA-LA%20TALENTOSA-Te%20llevaste%20Mi%20vida.mp3"
+  },
+  {
+   "id": "jb-a96bc5b76297",
+   "name": "Solicitud de amistad",
+   "artist": "LFDG",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-335880/01-1341720-LFDG-LFDG%20-%20SOLICITUD%20DE%20AMISTAD%20_PROD.mp3"
+  },
+  {
+   "id": "jb-9fba30690134",
+   "name": "Al infinito y mas alla",
+   "artist": "Choque Dineral",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-478001/01-1934437-PUETO%20PA%20LO%20MIO%20RECORDS-AL%20INFINITO%20Y%20MAS%20ALLA%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Choque%20Dineral%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow_.mp3"
+  },
+  {
+   "id": "jb-0bd64c13e879",
+   "name": "Le dio pa mi",
+   "artist": "Papicherry",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/07-1371432-Various%20Artists-Le%20Dio%20Pa%20Mi%20-%20Papicherry.mp3"
+  },
+  {
+   "id": "jb-bf7709847a3b",
+   "name": "Nadie como yo",
+   "artist": "Papicherry",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-283517/01-1538749-Papicherry-Nadie%20Como%20Yo%20-%20Papicherry%20_Prod.%20by%20Kali%20D%20En%20La%20Biitrola_.mp3"
+  },
+  {
+   "id": "jb-1bc916eadc5c",
+   "name": "Amigos con derechos",
+   "artist": "Katalino",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/15-1371421-Various%20Artists-Amigos%20con%20Derechos%20-%20Katalino.mp3"
+  },
+  {
+   "id": "jb-4976c54cb060",
+   "name": "Me dijo",
+   "artist": "Bufalo El Fuete",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/06-1371433-Various%20Artists-Me%20Dijo%20-%20%20%20Bufalo%20El%20Fuete.mp3"
+  },
+  {
+   "id": "jb-f0a0cb3ce2e6",
+   "name": "Lo vuelvo hacer",
+   "artist": "Edward Jay",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-314870/01-1612223-Edward%20Jay-Edward%20Jay%20-Lo%20Vuelvo%20Hacer.mp3"
+  },
+  {
+   "id": "jb-ab52ca63a045",
+   "name": "Eh kaki (dembow)",
+   "artist": "Totally Urban",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-478961/01-1936239-Totally%20Urban-Eh%20Kaki%20_Dembow_.mp3"
+  },
+  {
+   "id": "jb-98125013dc89",
+   "name": "Guayeteo (dembow)",
+   "artist": "Jokriss",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-295238/01-1349268-Jokriss-Jokriss%20-%20Guayeteo%20_Dembow_.mp3"
+  },
+  {
+   "id": "jb-e2c0cf5db580",
+   "name": "Verte en panty de bolita",
+   "artist": "Shortylove",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-119664/02-1016173-Shortylove-verte%20en%20panty%20de%20bolita%20_%20by%20shortylove%20_.mp3"
+  },
+  {
+   "id": "jb-478232124b43",
+   "name": "Engolilla",
+   "artist": "Wes Javier",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-241159/01-1695299-Wes%20Javier-Engolilla.mp3"
+  },
+  {
+   "id": "jb-46749634730a",
+   "name": "El tamaño",
+   "artist": "Wes Javier",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-251825/01-1695300-Wes%20Javier-El%20Tamano.mp3"
+  },
+  {
+   "id": "jb-12e88a4b38e4",
+   "name": "Dame pica pollo (dembow version)",
+   "artist": "DURO MAMBO",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-263290/01-1271655-DURO%20MAMBO-DURO%20MAMBO%20-%20DAME%20PICA%20POLLO%20_dembow%20version_.mp3"
+  },
+  {
+   "id": "jb-6c377fae95bd",
+   "name": "Russian Dembow",
+   "artist": "Bagrinovsky",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-228631/01-1781174-Bagrinovsky-Russian%20Dembow.mp3"
+  },
+  {
+   "id": "jb-4b0f151d8ecb",
+   "name": "Conmigo (censurado)",
+   "artist": "PUETO PA LO MIO RECORDS",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-455646/01-1886920-PUETO%20PA%20LO%20MIO%20RECORDS-CONMIGO%20_sensurado_%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "jb-4da94bd40c7f",
+   "name": "Chaka chaka I",
+   "artist": "Choque Dineral",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-415634/01-1838840-PUETO%20PA%20LO%20MIO%20RECORDS-CHAKA%20CHAKA%20I%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Choque%20Dineral%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow_.mp3"
+  },
+  {
+   "id": "jb-d452c30e0a45",
+   "name": "Dembow",
+   "artist": "Dj Anark",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-238442/01-1548971-Dj%20Anark-Dembow.mp3"
+  },
+  {
+   "id": "jb-ca05dcb978fa",
+   "name": "El depredador",
+   "artist": "Choque Dineral",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-415835/01-1840593-PUETO%20PA%20LO%20MIO%20RECORDS-EL%20DEPREDADOR%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Choque%20Dineral%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow_.mp3"
+  },
+  {
+   "id": "jb-23b29271a4bc",
+   "name": "Pa los gansta soy un gansta y pa las damas un poeta",
+   "artist": "Shortylove",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-119664/01-1016172-Shortylove-pa%20los%20gansta%20soy%20%20un%20gansta%20y%20pa%20las%20damas%20un%20poeta%20-%20_shortylove_.mp3"
+  },
+  {
+   "id": "jb-3afea5f7029c",
+   "name": "Pulla",
+   "artist": "Locobru ft. Papicherry",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/10-1371426-Various%20Artists-Pulla%20-%20Locobru%20ft.%20Papicherry.mp3"
+  },
+  {
+   "id": "jb-7c29e1505673",
+   "name": "Pal que puede",
+   "artist": "Bandidaje",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/13-1371423-Various%20Artists-Pal%20Que%20Puede%20-%20Bandidaje.mp3"
+  },
+  {
+   "id": "jb-4f0db4683142",
+   "name": "Po!",
+   "artist": "Papicherry ft. El Cotize",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/14-1371422-Various%20Artists-Po_%20-%20Papicherry%20Freat.%20El%20Cotize.mp3"
+  },
+  {
+   "id": "jb-4f58603cba8e",
+   "name": "El filtro",
+   "artist": "Hey Julio Lora y Wes Javier",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-485498/01-1948087-PUETO%20PA%20LO%20MIO%20RECORDS-El%20filtro%20-%20Pueto%20pa%20lo%20mio%20records%20presenta%20-%20Hey%20Julio%20Lora%20and%20Wes%20Javier.mp3"
+  },
+  {
+   "id": "jb-a296045af468",
+   "name": "Jordan 23",
+   "artist": "PUETO PA LO MIO RECORDS",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-560617/01-2155784-PUETO%20PA%20LO%20MIO%20RECORDS-JORDAN%2023%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta.mp3"
+  },
+  {
+   "id": "jb-ec5882efe0f8",
+   "name": "Desacato",
+   "artist": "MARDENCCI",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-620078/01-2290170-PUETO%20PA%20LO%20MIO%20RECORDS-DESACATO%20-%20MARDENCCI.mp3"
+  },
+  {
+   "id": "jb-e546084b1e75",
+   "name": "Cero basic (se pone crazy)",
+   "artist": "PUETO PA LO MIO RECORDS",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-620876/01-2290173-PUETO%20PA%20LO%20MIO%20RECORDS-CERO%20BASIC%20_SE%20PONE%20CRAZY_%20-%20Pueto%20pa%20lo%20mio%20records.mp3"
+  },
+  {
+   "id": "jb-1011496be51f",
+   "name": "Nunca es tarde",
+   "artist": "PUETO PA LO MIO",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-634218/01-2319937-PUETO%20PA%20LO%20MIO%20RECORDS-NUNCA%20ES%20TARDE%20-%20PUETO%20PA%20LO%20MIO%20-%20REMASTER.mp3"
+  },
+  {
+   "id": "jb-6baf06b63bd8",
+   "name": "Lo prohibido",
+   "artist": "Papicherry ft. Wiltsin & KDB",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-292892/01-1608455-Papicherry-Lo%20Prohibido%20-%20Papicherry%20ft.%20Wiltsin%20_amp_%20KDB.mp3"
+  },
+  {
+   "id": "jb-2395a76b54be",
+   "name": "Olle",
+   "artist": "Papicherry",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-277572/01-1440585-Papicherry-Olle%20-%20Papicherry%20_Prod.%20by%20Kali%20D%20En%20La%20Biitrola_.mp3"
+  },
+  {
+   "id": "jb-975d2814d827",
+   "name": "Amor puro",
+   "artist": "Papicherry",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-214069/01-1304088-Papicherry-Amor%20Puro%20-%20Papicherry%20_Prod.%20by%20Kali%20D%20En%20La%20Biitrola_.mp3"
+  },
+  {
+   "id": "jb-3db2ffe09560",
+   "name": "Aquella vez",
+   "artist": "Papicherry",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-288502/01-1584845-Papicherry-Aquella%20Vez%20-%20Papicherry.mp3"
+  },
+  {
+   "id": "jb-d171845449c4",
+   "name": "Urban King",
+   "artist": "DANOIS",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-639556/01-2329243-DANOIS-Urban%20King.mp3"
+  },
+  {
+   "id": "jb-50bc24a2141b",
+   "name": "Facts",
+   "artist": "Wes Javier",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-260566/01-1695367-Wes%20Javier-Facts.mp3"
   }
  ]
 }

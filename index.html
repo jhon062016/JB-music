@@ -26,6 +26,8 @@ button:active{transform:scale(.98)}
 .row>*{white-space:nowrap}
 .on{background:var(--ink)!important;color:var(--bg)!important;font-weight:700}
 .add{background:var(--hi);color:#20101a;font-weight:800}
+h2{font-size:24px;margin:14px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:8px}
 ul{padding:0}
 li{list-style:none;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
 li .t{flex:1;min-width:0;text-align:left;background:none;padding:10px 0 10px 12px;border-left:6px solid var(--c,var(--hi));border-radius:0}
@@ -33,7 +35,7 @@ li .t{flex:1;min-width:0;text-align:left;background:none;padding:10px 0 10px 12p
 .t small{color:var(--mute)}
 .now b{color:var(--hi)}
 .folder b{font-size:18px}
-p.v{color:var(--mute);padding:26px 4px;line-height:1.55}
+p.v{color:var(--mute);padding:22px 4px;line-height:1.55}
 #bar{position:fixed;bottom:0;left:0;right:0;background:#102d2bf2;backdrop-filter:blur(14px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--line)}
 #bar .inner{max-width:680px;margin:auto}
 #title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -41,6 +43,7 @@ p.v{color:var(--mute);padding:26px 4px;line-height:1.55}
 #bar .row{justify-content:center;margin:4px 0 0}
 #play{font-size:22px;min-width:64px}
 .small{font-size:13px;color:var(--mute)}
+.sec{font-weight:800;margin:18px 0 2px;color:var(--hi)}
 </style>
 </head>
 <body>
@@ -63,6 +66,7 @@ p.v{color:var(--mute);padding:26px 4px;line-height:1.55}
 <input type="file" id="f" multiple accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" hidden>
 
 <div class="row" id="tabs"></div>
+<div id="head"></div>
 <ul id="list"></ul>
 <p class="small" id="hint"></p>
 
@@ -80,19 +84,67 @@ p.v{color:var(--mute);padding:26px 4px;line-height:1.55}
 <audio id="a" preload="metadata"></audio>
 
 <script>
-const G={Bachata:'#ff6fa5',Dembow:'#9d7bff',Salsa:'#ff8a5c',Merengue:'#2ec4b6','Típico':'#e6b800','Reguetón':'#5aa2ff',Balada:'#c49a7c',Cristiana:'#66bb6a',Tecno:'#26c6da',Otro:'#90a4ae'};
+/* Carpetas por género con sus artistas.
+   Al tocar un género (ej. Bachata) SOLO se ven los artistas de ese género.
+   Al tocar un artista SOLO se ven las canciones de ese artista. */
+const ARTISTS={
+'Bachata':['Romeo Santos','Prince Royce','Luis Vargas','Dalvin La Melodía','Antony Santos','Raulin Rodríguez','Frank Reyes','Joe Veras','El Chaval de la Bachata','Zacarías Ferreira','Héctor Acosta','Elvis Martínez','Yoskar Sarante','Teodoro Reyes','Alex Bueno','Leonardo Paniagua','Ramón Torres','Blas Durán','Luis Miguel del Amargue','Kiko Rodríguez','Carlos David','Marino Castellanos','José Manuel Calderón','Rafael Encarnación','Aventura','Monchy & Alexandra','Domenic Marte','Andy Andy','Toby Love','Xtreme','Daniel Santacruz','Karlos Rosé','Leslie Grace','Alexandra Cabrera','Judy Santos','Andre Veloz','Jiory','Kewin Cosmos','JR','Prophex','Bachata Heightz','Grupo Extra','Vinny Rivera','Sori','Danny D','SP Polanco'],
+'Dembow':['El Alfa','Rochy RD','El Mayor Clásico','Bulin 47','Chimbala','Monkey Black','Secreto El Famoso Biberón','Shadow Blow','Musicólogo The Libro','Don Miguelo','Kiko El Crazy','Yomel El Meloso','La Insuperable','Tokischa','Yailin La Más Viral','Jey One','Ángel Dior','Crazy Design','Haraca Kiko','El Cherry Scom','Braulio Fogón','Tivi Gunz','Onguito Wa','Flow 28','Lomiiel','Dowba Montana','Nino Freestyle','Ceky Viciny','Químico Ultra Mega','Melymel','Lápiz Conciente','Mozart La Para','Vaqueró','Shelow Shaq','Amenazzy','El Fother','Toxic Crow','Dilon Baby','Yaisel LM','Lil Naay','Bulova','Mestizo Is Back','Papera','El Fecho','Young Gatillo'],
+'Mambo':['Omega','Ala Jazá','Sujeto Oro 24','Banda Real','Urbanda','Krisspy','Banda Xtrema','El Grupo de Ahora','Steffany Constanza','El Grupo Mío','El Jeffrey','Grupo Mío','Julián Oro Duro','El Blachy','Kerubanda','Banda Libre','Los Teke Teke','Sujeto Oro 24','La Banda Real','El Galán Típico'],
+'Merengue':['Juan Luis Guerra','Wilfrido Vargas','Johnny Ventura','Sergio Vargas','Fernando Villalona','Rubby Pérez','Eddy Herrera','Los Hermanos Rosario','Milly Quezada','Olga Tañón','Miriam Cruz','Bonny Cepeda','Kinito Méndez','Toño Rosario','Peña Suazo','Elvis Crespo','Manny Manuel','Rikarena','Jossie Esteban','Las Chicas del Can','Belkis Concepción','Pochi y su Cocoband','Zafra Negra','Ilegales','Proyecto Uno','Sandy & Papo','Fulanito','Oro Sólido','Amarfis','La Banda Gorda','Grupo Manía','Ramón Orlando','Dioni Fernández','Cuco Valoy','Joseíto Mateo','Luisito Martí','Conjunto Quisqueya','Aramis Camilo','Aníbal Bravo','Giselle','Zona Roja'],
+'Salsa':['Marc Anthony','Víctor Manuelle','Gilberto Santa Rosa','Rubén Blades','Héctor Lavoe','Willie Colón','Celia Cruz','Oscar D’León','Jerry Rivera','Eddie Santiago','Frankie Ruiz','Lalo Rodríguez','Ismael Rivera','Cheo Feliciano','Andy Montañez','El Gran Combo de Puerto Rico','Grupo Niche','Joe Arroyo','La Sonora Ponceña','Tommy Olivencia','Ray Barretto','Johnny Pacheco','Bobby Valentín','Tito Nieves','Tony Vega','Domingo Quiñones','Paquito Guzmán','Marvin Santiago','Cano Estremera','David Pabón','Maelo Ruiz','Rey Ruiz','Tito Rojas','Anthony Cruz','José Alberto El Canario','Luis Enrique','Yiyo Sarante','Chiquito Team Band','Sexappeal','Alex Matos','David Kada','Ruth La Cantante','Michel El Buenón'],
+'Típico':['Fefita La Grande','El Prodigio','Krisspy','Banda Real','Urbanda','Geovanny Polanco','El Blachy','Grupo Nexo','Rafelito Román','María Díaz','Tatico Henríquez','Guandulito','El Ciego de Nagua','Francisco Ulloa','La India Canela','Wilman Peña','José El Calvo','Kerubanda','Banda Xtrema','Nicol Peña','La Doncella del Acordeón','Agapito Pascual','Ñico Lora','Pedro Reynoso','El Galán Típico','Rafaelito Polanco','Yamilka','El Maestro'],
+'Reguetón':['Daddy Yankee','Bad Bunny','Don Omar','Wisin & Yandel','J Balvin','Maluma','Karol G','Nicky Jam','Ozuna','Anuel AA','Farruko','Arcángel','De La Ghetto','Zion & Lennox','Plan B','Alexis & Fido','Jowell & Randy','Chencho Corleone','Rauw Alejandro','Myke Towers','Jhayco','Feid','Manuel Turizo','Becky G','Natti Natasha','Ivy Queen','Tego Calderón','Vico C','Ñengo Flow','Cosculluela','Tony Dize','Ken-Y','Lunay','Mora','Eladio Carrión','Bryant Myers','Darell','Justin Quiles','Dalex','Sech'],
+'Balada':['Luis Miguel','Juan Gabriel','José José','Camilo Sesto','Raphael','Julio Iglesias','Roberto Carlos','Emmanuel','José Luis Perales','Franco De Vita','Ricardo Montaner','Alejandro Sanz','Luis Fonsi','David Bisbal','Chayanne','Ricky Martin','Enrique Iglesias','Cristian Castro','Marco Antonio Solís','Ana Gabriel','Yuri','Rocío Dúrcal','Myriam Hernández','Amanda Miguel','Daniela Romo','Lupita D’Alessio','José Feliciano','Danny Rivera','Ednita Nazario','Yolandita Monge','Gloria Estefan','Laura Pausini','Sin Bandera','Reik','Jesse & Joy','Carlos Rivera','Pablo Alborán'],
+'Cristiana':['Tercer Cielo','Jesús Adrián Romero','Marcos Witt','Alex Campos','Barak','Redimi2','Lilly Goodman','Christine D’Clario','Evan Craft','Miel San Marcos','Danilo Montero','Marco Barrientos','Coalo Zamorano','Ingrid Rosario','René González','Danny Berrios','Samuel Hernández','Roberto Orellana','Funky','Manny Montes','Alex Zurdo','Indiomar','Musiko','Travy Joe','Juan Carlos Alvarado','Jaime Murrell','Aline Barros','Fernandinho','Kairo Worship','Montesanto','Averly Morillo','Egleyda Belliard','Isabelle Valdez'],
+'Tecno':['David Guetta','Calvin Harris','Tiësto','Avicii','Alan Walker','Marshmello','Martin Garrix','Armin van Buuren','Hardwell','Afrojack','Steve Aoki','Skrillex','Diplo','Major Lazer','The Chainsmokers','Zedd','Kygo','Don Diablo','Oliver Heldens','Alesso','Swedish House Mafia','Galantis','Jonas Blue','Robin Schulz','Lost Frequencies','Clean Bandit','Disclosure','Fisher','John Summit','Peggy Gou','Fred again..','Anyma','Black Coffee','Carl Cox','Charlotte de Witte','Amelie Lens','Boris Brejcha','Paul van Dyk','ATB','Cascada','Basshunter'],
+'Otro':[]
+};
+const COLORS={Bachata:'#ff6fa5',Dembow:'#9d7bff',Mambo:'#ffb74d',Merengue:'#2ec4b6',Salsa:'#ff8a5c','Típico':'#e6b800','Reguetón':'#5aa2ff',Balada:'#c49a7c',Cristiana:'#66bb6a',Tecno:'#26c6da',Otro:'#90a4ae'};
+const GENRES=Object.keys(ARTISTS);
 const $=id=>document.getElementById(id), a=$('a');
-let db, songs=[], tab='Artistas', filt=null, queue=[], cur=null, url=null, shuf=false, rep=false, syncing=false;
+let db, songs=[], view={type:'genres'}, queue=[], cur=null, url=null, shuf=false, rep=false, syncing=false;
+let catalog=[], catalogArtist=null, catalogLoading=false;
 
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const folders=()=>JSON.parse(localStorage.getItem('carpetas')||'[]');
-const saveFolders=f=>localStorage.setItem('carpetas',JSON.stringify([...new Set(f)]));
-const opts=sel=>Object.keys(G).map(g=>`<option ${g===sel?'selected':''}>${g}</option>`).join('');
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').trim();
+const opts=sel=>GENRES.map(g=>`<option ${g===sel?'selected':''}>${g}</option>`).join('');
 const tx=(mode,fn)=>new Promise((ok,no)=>{
   const t=db.transaction('s',mode), r=fn(t.objectStore('s'));
   t.oncomplete=()=>ok(r&&r.result); t.onerror=t.onabort=()=>no(t.error);
 });
+function customArtists(){
+  try{ return JSON.parse(localStorage.getItem('artistasPropios')||'[]'); }catch(_){ return []; }
+}
+function saveCustomArtist(name,genre){
+  const list=customArtists();
+  if(!list.some(x=>norm(x.name)===norm(name)&&x.genre===genre)){
+    list.push({name,genre});
+    localStorage.setItem('artistasPropios',JSON.stringify(list));
+  }
+}
+function artistsOf(genre){
+  const names=[...(ARTISTS[genre]||[])];
+  for(const c of customArtists()) if(c.genre===genre) names.push(c.name);
+  for(const s of songs) if(s.genre===genre) names.push(s.artist||'Sin artista');
+  const seen=new Map();
+  for(const n of names) if(!seen.has(norm(n))) seen.set(norm(n),n);
+  return [...seen.values()].sort((x,y)=>x.localeCompare(y,'es'));
+}
+function genreOfArtist(name){
+  for(const g of GENRES) if((ARTISTS[g]||[]).some(n=>norm(n)===norm(name))) return g;
+  const c=customArtists().find(x=>norm(x.name)===norm(name));
+  if(c) return c.genre;
+  const s=songs.find(x=>norm(x.artist)===norm(name));
+  return s?s.genre:'Otro';
+}
+function allArtists(){
+  const map=new Map();
+  for(const g of GENRES) for(const n of artistsOf(g)) if(!map.has(norm(n))) map.set(norm(n),{name:n,genre:g});
+  return [...map.values()].sort((x,y)=>x.name.localeCompare(y.name,'es'));
+}
+const savedCount=name=>songs.filter(s=>norm(s.artist)===norm(name)).length;
+function setStatus(t){ $('status').textContent=t; }
 
 async function load(){
   songs=await tx('readonly',s=>s.getAll());
@@ -100,51 +152,137 @@ async function load(){
   draw();
 }
 
-function setStatus(t){ $('status').textContent=t; }
+function artistRow(name,genre){
+  const count=savedCount(name);
+  return `<li class="folder" style="--c:${COLORS[genre]||COLORS.Otro}">
+    <button class="t" data-artist="${esc(name)}" data-genre="${esc(genre)}">
+    <b>📁 ${esc(name)}</b>
+    <small>${genre}${count?` · ${count} guardada${count===1?'':'s'} sin internet ✓`:' · toca para ver sus canciones'}</small>
+    </button></li>`;
+}
+function songRow(s){
+  return `<li style="--c:${COLORS[s.genre]||COLORS.Otro}">
+    <button class="t ${cur&&cur.id===s.id?'now':''}" data-play="${s.id}">
+      <b>${cur&&cur.id===s.id?'▶ ':''}${esc(s.name)}</b>
+      <small>${esc(s.artist)} · ${esc(s.genre)} · sin internet ✓</small></button>
+    <button data-edit="${s.id}" aria-label="Editar">✎</button>
+    <button data-del="${s.id}" aria-label="Borrar">✕</button></li>`;
+}
 
 function draw(){
-  $('tabs').innerHTML=['Artistas','Canciones','Géneros']
-    .map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${t==='Artistas'?'📁 ':''}${t}</button>`).join('')
-    +(filt?`<button data-clear class="on">${esc(filt[1])} ✕</button>`:'');
-  const q=norm($('q').value.trim());
-  let h='';
-  if(tab!=='Canciones' && !filt && !q){
-    const k=tab==='Artistas'?'artist':'genre';
-    const names=k==='genre'
-      ? Object.keys(G)
-      : [...new Set([...folders(),...songs.map(s=>s.artist||'Sin artista')])].sort((x,y)=>x.localeCompare(y,'es'));
-    queue=[];
-    h=names.map(n=>{
-      const count=songs.filter(s=>(s[k]||'Sin artista')===n).length;
-      return `<li class="folder" style="--c:${k==='genre'?G[n]:'var(--hi)'}">
-        <button class="t" data-k="${k}" data-v="${esc(n)}"><b>📁 ${esc(n)}</b>
-        <small>${count} ${count===1?'canción':'canciones'}${count?' · guardadas sin internet':''}</small></button></li>`;
-    }).join('');
-  }else{
-    queue=songs.filter(s=>(!filt || (s[filt[0]]||'Sin artista')===filt[1])
-      && norm(s.name+' '+s.artist+' '+s.genre).includes(q));
-    h=queue.map(s=>`<li style="--c:${G[s.genre]||G.Otro}">
-      <button class="t ${cur&&cur.id===s.id?'now':''}" data-play="${s.id}">
-        <b>${cur&&cur.id===s.id?'▶ ':''}${esc(s.name)}</b>
-        <small>${esc(s.artist)} · ${esc(s.genre)} · sin internet ✓</small></button>
-      <button data-edit="${s.id}" aria-label="Editar">✎</button>
-      <button data-del="${s.id}" aria-label="Borrar">✕</button></li>`).join('');
-    if(q && !filt){
-      const artistHits=[...new Set([...folders(),...songs.map(s=>s.artist||'Sin artista')])]
-        .filter(n=>norm(n).includes(q));
-      h=artistHits.map(n=>`<li class="folder"><button class="t" data-k="artist" data-v="${esc(n)}">
-        <b>📁 ${esc(n)}</b><small>Carpeta del artista</small></button></li>`).join('')+h;
+  const q=norm($('q').value);
+  $('tabs').innerHTML=[['genres','📁 Géneros'],['artists','Artistas'],['songs','Mis canciones']]
+    .map(([t,label])=>`<button data-tab="${t}" class="${view.type===t?'on':''}">${label}</button>`).join('');
+  let head='', h='';
+  queue=[];
+
+  if(view.type==='genre'){
+    /* Dentro de Bachata SOLO artistas de bachata. */
+    $('q').placeholder=`🔎 Buscar en ${view.genre}`;
+    const names=artistsOf(view.genre).filter(n=>norm(n).includes(q));
+    head=`<button data-back>‹ Géneros</button><h2>📁 ${esc(view.genre)}</h2>
+      <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.</p>`;
+    h=names.map(n=>artistRow(n,view.genre)).join('')
+      ||`<p class="v">Ningún artista de ${esc(view.genre)} con ese nombre.</p>`;
+  }
+  else if(view.type==='artist'){
+    /* Dentro de un artista SOLO sus canciones. */
+    $('q').placeholder=`🔎 Buscar en ${view.artist}`;
+    const mine=songs.filter(s=>norm(s.artist)===norm(view.artist)&&norm(s.name).includes(q));
+    queue=mine;
+    head=`<button data-backgenre="${esc(view.genre)}">‹ ${esc(view.genre)}</button>
+      <h2>📁 ${esc(view.artist)}</h2>
+      <p class="sub">${esc(view.genre)} · solo canciones de ${esc(view.artist)}.</p>`;
+    h=mine.length?`<li class="sec" style="border:0">Guardadas sin internet ✓</li>`+mine.map(songRow).join(''):'';
+    const cat=catalogArtist&&norm(catalogArtist)===norm(view.artist)
+      ? catalog.filter(c=>norm(c.name).includes(q)) : [];
+    if(catalogLoading){
+      h+=`<p class="v">Cargando las canciones de ${esc(view.artist)}…</p>`;
+    }else if(cat.length){
+      h+=`<li class="sec" style="border:0">Canciones de ${esc(view.artist)} · vista previa con internet</li>`
+        +cat.map((c,i)=>`<li style="--c:${COLORS[view.genre]||COLORS.Otro}">
+          <button class="t ${cur&&cur.preview===c.preview?'now':''}" data-preview="${i}">
+          <b>${cur&&cur.preview===c.preview?'▶ ':''}${esc(c.name)}</b>
+          <small>${esc(view.artist)}${c.album?' · '+esc(c.album):''} · vista previa</small></button></li>`).join('');
+    }else if(!mine.length){
+      h+=`<p class="v">Todavía no hay canciones guardadas de ${esc(view.artist)}.<br><br>
+        Toca <b>“Añadir música”</b> estando aquí y lo que elijas queda en la carpeta de ${esc(view.artist)}, sin internet.
+        ${navigator.onLine?'':'<br><br>Sin internet no puedo cargar su lista del catálogo; con internet sí.'}</p>`;
     }
   }
-  $('list').innerHTML=h||`<p class="v">${songs.length
-    ? 'No hay canciones aquí todavía.'
-    : 'Tu biblioteca está vacía.<br><br>1) Toca <b>“Nueva carpeta”</b> y escribe el artista.<br>2) Dentro de su carpeta toca <b>“Añadir música”</b>.<br>3) Lo que añadas queda guardado en el teléfono y suena <b>sin internet</b>.'}</p>`;
+  else if(view.type==='artists' || (view.type==='genres'&&q)){
+    $('q').placeholder='🔎 Buscar canción o artista';
+    const hits=allArtists().filter(x=>norm(x.name).includes(q));
+    const songHits=q?songs.filter(s=>norm(s.name+' '+s.artist).includes(q)):[];
+    queue=songHits;
+    head=view.type==='artists'?`<h2>Artistas</h2><p class="sub">Todos, con su género.</p>`:'';
+    h=hits.map(x=>artistRow(x.name,x.genre)).join('')
+      +(songHits.length?`<li class="sec" style="border:0">Canciones guardadas</li>`+songHits.map(songRow).join(''):'')
+      ||`<p class="v">Nada con ese nombre.</p>`;
+  }
+  else if(view.type==='songs'){
+    $('q').placeholder='🔎 Buscar en mis canciones';
+    queue=songs.filter(s=>norm(s.name+' '+s.artist+' '+s.genre).includes(q));
+    head=`<h2>Mis canciones</h2><p class="sub">Guardadas en el teléfono · suenan sin internet ✓</p>`;
+    h=queue.map(songRow).join('')
+      ||`<p class="v">Todavía no has añadido música.<br><br>Entra a un género, toca el artista y ahí toca <b>“Añadir música”</b>.</p>`;
+  }
+  else{ /* genres */
+    $('q').placeholder='🔎 Buscar canción o artista';
+    head=`<h2>Géneros</h2><p class="sub">Toca un género y solo ves sus artistas.</p>`;
+    h=GENRES.filter(g=>g!=='Otro'||artistsOf('Otro').length).map(g=>{
+      const count=artistsOf(g).length;
+      const saved=songs.filter(s=>s.genre===g).length;
+      return `<li class="folder" style="--c:${COLORS[g]}">
+        <button class="t" data-genre="${esc(g)}"><b>📁 ${esc(g)}</b>
+        <small>${count} artistas${saved?` · ${saved} canciones guardadas`:''}</small></button></li>`;
+    }).join('');
+  }
+  $('head').innerHTML=head;
+  $('list').innerHTML=h;
   $('hint').textContent=songs.length
     ? `${songs.length} canciones guardadas en este teléfono · funcionan sin internet`
     : 'Para instalarla: Compartir → Añadir a pantalla de inicio. Ábrela una vez con internet.';
+  const g=view.type==='genre'?view.genre:view.type==='artist'?view.genre:null;
+  if(g) $('gimp').value=g;
 }
 
-function play(s){
+/* Catálogo del artista (vista previa oficial, con internet).
+   La lista queda guardada para ver los nombres sin internet. */
+function loadCatalog(artist){
+  catalogArtist=artist;
+  catalog=[];
+  try{ catalog=JSON.parse(localStorage.getItem('catalogo:'+norm(artist))||'[]'); }catch(_){}
+  if(!navigator.onLine){ catalogLoading=false; draw(); return; }
+  catalogLoading=true; draw();
+  const cb='jbcat'+Date.now();
+  const script=document.createElement('script');
+  const done=()=>{ catalogLoading=false; script.remove(); delete window[cb]; draw(); };
+  window[cb]=data=>{
+    const seen=new Set(), items=[];
+    for(const r of (data&&data.results)||[]){
+      if(!r.previewUrl||!r.trackName) continue;
+      if(norm(r.artistName)!==norm(artist) && !norm(r.artistName).includes(norm(artist))) continue;
+      const key=norm(r.trackName);
+      if(seen.has(key)) continue;
+      seen.add(key);
+      items.push({name:r.trackName,album:r.collectionName||'',preview:r.previewUrl});
+      if(items.length>=100) break;
+    }
+    if(items.length){
+      catalog=items;
+      try{ localStorage.setItem('catalogo:'+norm(artist),JSON.stringify(items)); }catch(_){}
+    }
+    done();
+  };
+  script.onerror=done;
+  script.src='https://itunes.apple.com/search?media=music&entity=song&limit=200&country=DO&term='
+    +encodeURIComponent(artist)+'&callback='+cb;
+  document.head.appendChild(script);
+  setTimeout(()=>{ if(catalogLoading) done(); },12000);
+}
+
+function playSaved(s){
   if(!s) return;
   cur=s;
   if(url) URL.revokeObjectURL(url);
@@ -152,33 +290,59 @@ function play(s){
   a.src=url;
   a.play().catch(()=>{});
   $('title').textContent=s.name+' — '+s.artist;
-  if('mediaSession' in navigator){
-    navigator.mediaSession.metadata=new MediaMetadata({
-      title:s.name, artist:s.artist, album:s.genre,
-      artwork:[{src:'icon.png',sizes:'512x512',type:'image/png'}]
-    });
-  }
+  media(s.name,s.artist,s.genre);
   draw();
 }
+function playPreview(c,artist,genre){
+  if(!navigator.onLine){ setStatus('Sin internet: la vista previa necesita internet. Tus guardadas sí suenan ✓'); return; }
+  cur={preview:c.preview,name:c.name,artist};
+  a.src=c.preview;
+  a.play().catch(()=>{});
+  $('title').textContent=c.name+' — '+artist+' (vista previa)';
+  media(c.name,artist,genre);
+  draw();
+}
+function media(title,artist,album){
+  if('mediaSession' in navigator){
+    navigator.mediaSession.metadata=new MediaMetadata({title,artist,album,
+      artwork:[{src:'icon.png',sizes:'512x512',type:'image/png'}]});
+  }
+}
 function step(d){
+  if(cur&&cur.preview&&catalog.length){
+    let i=catalog.findIndex(c=>c.preview===cur.preview);
+    i=(i+d+catalog.length)%catalog.length;
+    playPreview(catalog[i],view.artist||cur.artist,view.genre||'Otro');
+    return;
+  }
   if(!queue.length) queue=songs;
   if(!queue.length) return;
   let i=queue.findIndex(s=>cur&&s.id===cur.id);
   i=shuf&&queue.length>1
     ? (i+1+Math.floor(Math.random()*(queue.length-1)))%queue.length
     : (i+d+queue.length)%queue.length;
-  play(queue[i]);
+  playSaved(queue[i]);
 }
 
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button'); if(!b) return;
   const d=b.dataset;
   const s=songs.find(x=>x.id===(d.play||d.edit||d.del));
-  if(d.tab){ tab=d.tab; filt=null; draw(); }
-  else if('clear' in d){ filt=null; draw(); }
-  else if(d.k){ filt=[d.k,d.v]; tab='Canciones'; $('q').value=''; draw(); window.scrollTo({top:0,behavior:'smooth'}); }
-  else if(d.play){ play(s); }
-  else if(d.del){
+  if(d.tab){ view={type:d.tab}; $('q').value=''; draw(); }
+  else if('back' in d){ view={type:'genres'}; $('q').value=''; draw(); }
+  else if(d.backgenre){ view={type:'genre',genre:d.backgenre}; $('q').value=''; draw(); }
+  else if(d.genre && !d.artist){ view={type:'genre',genre:d.genre}; $('q').value=''; draw(); window.scrollTo({top:0}); }
+  else if(d.artist){
+    view={type:'artist',artist:d.artist,genre:d.genre||genreOfArtist(d.artist)};
+    $('q').value=''; window.scrollTo({top:0});
+    loadCatalog(d.artist);
+  }
+  else if(d.play){ playSaved(s); }
+  else if(d.preview!==undefined && d.preview!==''){
+    const c=catalog[Number(d.preview)];
+    if(c) playPreview(c,view.artist,view.genre);
+  }
+  else if(d.del && s){
     if(b.textContent==='✕'){ b.textContent='¿Borrar?'; return; }
     await tx('readwrite',o=>o.delete(s.id)); load();
   }
@@ -195,7 +359,7 @@ document.addEventListener('click',async e=>{
       s.name=i[0].value.trim()||s.name;
       s.artist=i[1].value.trim()||s.artist;
       s.genre=li.querySelector('select').value;
-      saveFolders([...folders(),s.artist]);
+      saveCustomArtist(s.artist,s.genre);
       await tx('readwrite',o=>o.put(s)); load();
     };
   }
@@ -203,24 +367,28 @@ document.addEventListener('click',async e=>{
 
 $('gimp').innerHTML=opts('Bachata');
 $('newf').onclick=()=>{
-  const n=(prompt('Nombre del artista para la carpeta')||'').trim();
+  const genre=view.type==='genre'?view.genre:view.type==='artist'?view.genre:$('gimp').value;
+  const n=(prompt(`Nombre del artista para la carpeta de ${genre}`)||'').trim();
   if(!n) return;
-  saveFolders([...folders(),n]);
-  tab='Canciones'; filt=['artist',n]; $('q').value=''; draw();
+  saveCustomArtist(n,genre);
+  view={type:'artist',artist:n,genre};
+  $('q').value='';
+  loadCatalog(n);
 };
 $('addb').onclick=()=>$('f').click();
 $('f').onchange=async e=>{
   try{ await navigator.storage?.persist?.(); }catch(_){}
   let added=0, skipped=0;
+  const genre=view.type==='genre'?view.genre:view.type==='artist'?view.genre:$('gimp').value;
   try{
     for(const file of e.target.files){
       const base=file.name.replace(/\.[^.]+$/,''), i=base.indexOf(' - ');
-      const artist=filt&&filt[0]==='artist' ? filt[1] : (i>0?base.slice(0,i).trim():'Sin artista');
+      const artist=view.type==='artist' ? view.artist : (i>0?base.slice(0,i).trim():'Sin artista');
       const name=i>0?base.slice(i+3).trim():base;
       const dup=songs.some(s=>norm(s.name)===norm(name)&&norm(s.artist)===norm(artist)&&s.file&&s.file.size===file.size);
       if(dup){ skipped++; continue; }
-      await tx('readwrite',o=>o.add({name,artist,genre:$('gimp').value,file,addedAt:Date.now()}));
-      saveFolders([...folders(),artist]);
+      await tx('readwrite',o=>o.add({name,artist,genre,file,addedAt:Date.now()}));
+      saveCustomArtist(artist,genre);
       added++;
     }
     setStatus(added?`✓ ${added} guardada${added===1?'':'s'} sin internet${skipped?` · ${skipped} repetida${skipped===1?'':'s'}`:''}`:'No se añadió nada nuevo');
@@ -231,7 +399,7 @@ $('f').onchange=async e=>{
   await load();
 };
 $('q').oninput=draw;
-$('play').onclick=()=>!cur?play(queue[0]||songs[0]):(a.paused?a.play():a.pause());
+$('play').onclick=()=>!cur?playSaved(queue[0]||songs[0]):(a.paused?a.play():a.pause());
 $('next').onclick=()=>step(1);
 $('prev').onclick=()=>step(-1);
 $('shuf').onclick=e=>{shuf=!shuf;e.currentTarget.className=shuf?'on':'';};
@@ -248,11 +416,7 @@ if('mediaSession' in navigator){
   navigator.mediaSession.setActionHandler('pause',()=>a.pause());
 }
 
-/* Actualización automática:
-   - La app revisa catalog.json cada vez que se abre con internet.
-   - Las canciones nuevas del catálogo se descargan solas al teléfono
-     y quedan en su carpeta de artista para sonar sin internet.
-   - Si cambia la app, el service worker trae la versión nueva solo. */
+/* Actualización automática de canciones nuevas del catálogo JB. */
 async function syncCatalog(manual=false){
   if(syncing) return;
   if(!navigator.onLine){
@@ -275,22 +439,20 @@ async function syncCatalog(manual=false){
       if(!res.ok) continue;
       const file=await res.blob();
       const artist=item.artist||'Sin artista';
+      const genre=GENRES.includes(item.genre)?item.genre:genreOfArtist(artist);
       await tx('readwrite',o=>o.add({
-        name:item.name, artist, genre:G[item.genre]?item.genre:'Otro',
-        file, remoteId, addedAt:Date.now()
+        name:item.name, artist, genre, file, remoteId, addedAt:Date.now()
       }));
-      saveFolders([...folders(),artist]);
+      saveCustomArtist(artist,genre);
       added++;
       songs=await tx('readonly',s=>s.getAll());
     }
     await load();
     setStatus(added
       ? `✓ ${added} canción${added===1?'':'es'} nueva${added===1?'':'s'} descargada${added===1?'':'s'} · lista sin internet`
-      : '✓ Actualizada · tu música suena sin internet');
+      : '✓ Actualizada · toca un género y solo ves sus artistas');
   }catch(_){
-    setStatus(navigator.onLine
-      ? 'Tu biblioteca guardada está lista sin internet ✓'
-      : 'Sin internet · usando tu biblioteca guardada ✓');
+    setStatus('Tu biblioteca guardada está lista sin internet ✓');
   }finally{ syncing=false; }
 }
 $('sync').onclick=()=>syncCatalog(true);
@@ -304,7 +466,7 @@ req.onupgradeneeded=()=>req.result.createObjectStore('s',{keyPath:'id',autoIncre
 req.onsuccess=async()=>{
   db=req.result;
   await load();
-  setStatus(navigator.onLine?'✓ Biblioteca lista · revisando novedades…':'Sin internet · biblioteca guardada ✓');
+  setStatus(navigator.onLine?'✓ Toca Bachata y solo ves artistas de bachata':'Sin internet · biblioteca guardada ✓');
   syncCatalog();
 };
 req.onerror=()=>setStatus('No se pudo abrir la biblioteca en este teléfono.');

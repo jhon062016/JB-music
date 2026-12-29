@@ -226,10 +226,14 @@ function draw(){
     /* Dentro de Bachata SOLO artistas de bachata. */
     $('q').placeholder=`🔎 Buscar en ${view.genre}`;
     const names=artistsOf(view.genre).filter(n=>norm(n).includes(q));
+    const savedGenre=songs.filter(s=>s.genre===view.genre&&norm(s.name+' '+s.artist).includes(q));
+    queue=savedGenre;
     head=`<button data-back>‹ Géneros</button><h2>${esc(view.genre)}</h2>
-      <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.</p>`;
-    h=names.map(n=>artistRow(n,view.genre)).join('')
-      ||`<p class="v">Ningún artista de ${esc(view.genre)} con ese nombre.</p>`;
+      <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.${savedGenre.length?` · ${savedGenre.length} guardadas sin internet 💾`:''}</p>`;
+    h=(savedGenre.length?`<li class="sec" style="border:0">💾 Guardadas sin internet en ${esc(view.genre)} — toca y suena</li>`+savedGenre.map(songRow).join('')
+        +`<li class="sec" style="border:0">Artistas de ${esc(view.genre)}</li>`:'')
+      +(names.map(n=>artistRow(n,view.genre)).join('')
+      ||`<p class="v">Ningún artista de ${esc(view.genre)} con ese nombre.</p>`);
   }
   else if(view.type==='artist'){
     /* Dentro de un artista SOLO sus canciones. */

@@ -590,6 +590,7 @@ let eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000
 try{ eqSettings={...eqSettings,...JSON.parse(localStorage.getItem('eqJB')||'{}')}; }catch(_){}
 let eqOn=false, actx=null, eqNodes={}, wetGain=null, proNodes={};
 function eqUI(){
+  eqSettings={gain:0,balance:0,lowcut:20,highcut:20000,limiter:50,...eqSettings};
   $('presets').innerHTML=Object.keys(EQ_PRESETS).map(n=>`<button data-preset="${esc(n)}">${esc(n)}</button>`).join('');
   $('sliders').innerHTML=EQ_BANDS.map(([k,label])=>`
     <div class="eqrow"><label for="eq-${k}">${label}</label>
@@ -638,7 +639,7 @@ function eqUI(){
   });
   drawCurve();
   $('presets').querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
-    eqSettings={...EQ_PRESETS[b.dataset.preset]};
+    eqSettings={...eqSettings,...EQ_PRESETS[b.dataset.preset]};
     saveEQ(); eqUI(); applyEQ();
     if(!eqOn) toggleEQ(true);
     setStatus('🎚 '+b.dataset.preset);

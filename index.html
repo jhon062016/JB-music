@@ -440,7 +440,7 @@ function step(d){
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button'); if(!b) return;
   const d=b.dataset;
-  const s=songs.find(x=>x.id===(d.play||d.edit||d.del));
+  const s=songs.find(x=>String(x.id)===String(d.play||d.edit||d.del));
   if(d.tab){ view={type:d.tab}; $('q').value=''; draw(); }
   else if('back' in d){ view={type:'genres'}; $('q').value=''; draw(); }
   else if(d.backgenre){ view={type:'genre',genre:d.backgenre}; $('q').value=''; draw(); }

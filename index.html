@@ -76,6 +76,7 @@ p.v{color:var(--mute);padding:22px 4px;line-height:1.55}
   <button class="add" id="addb">＋ Añadir música</button>
   <button id="newf">📁 Nueva carpeta</button>
   <button id="sync">↻ Actualizar</button>
+  <button id="sound">🎧 Sonido bonito ✓</button>
 </div>
 <input type="file" id="f" multiple accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" hidden>
 
@@ -119,6 +120,7 @@ const GENRES=Object.keys(ARTISTS);
 const $=id=>document.getElementById(id), a=$('a');
 let db, songs=[], view={type:'genres'}, queue=[], cur=null, url=null, shuf=false, rep=false, syncing=false;
 let catalog=[], catalogArtist=null, catalogLoading=false;
+let bonito=localStorage.getItem('sonidoBonito')!=='off';
 
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').trim();
@@ -164,6 +166,7 @@ async function load(){
   songs=await tx('readonly',s=>s.getAll());
   songs.sort((x,y)=>(x.artist+' '+x.name).localeCompare(y.artist+' '+y.name,'es'));
   draw();
+  (async()=>{ for(const s of songs) await analyzeSong(s); })();
 }
 
 function artistRow(name,genre){
@@ -301,9 +304,36 @@ function loadCatalog(artist){
   setTimeout(()=>{ if(catalogLoading) done(); },12000);
 }
 
+function applyVolume(s){
+  a.volume=bonito&&s&&s.gain?Math.min(1,Math.max(.3,s.gain)):1;
+  a.playbackRate=1;
+  if('preservesPitch' in a) a.preservesPitch=true;
+}
+async function analyzeSong(s){
+  if(!s||s.gain||!s.file||s._analyzing) return;
+  s._analyzing=true;
+  try{
+    const buf=await s.file.arrayBuffer();
+    const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
+    const audio=await ctx.decodeAudioData(buf);
+    const data=audio.getChannelData(0);
+    let sum=0,n=0;
+    for(let i=0;i<data.length;i+=Math.max(1,Math.floor(data.length/200000))){ sum+=data[i]*data[i]; n++; }
+    const rms=Math.sqrt(sum/Math.max(1,n));
+    if(rms>0){
+      s.gain=Math.min(1,Math.max(.35,.18/rms));
+      const {_analyzing,...clean}=s;
+      await tx('readwrite',o=>o.put(clean));
+      if(cur&&cur.id===s.id) applyVolume(s);
+    }
+  }catch(_){}
+  s._analyzing=false;
+}
 function playSaved(s){
   if(!s) return;
   cur=s;
+  applyVolume(s);
+  analyzeSong(s);
   if(url) URL.revokeObjectURL(url);
   url=URL.createObjectURL(s.file);
   a.src=url;
@@ -315,6 +345,7 @@ function playSaved(s){
 function playPreview(c,artist,genre){
   if(!navigator.onLine){ setStatus('Sin internet: la vista previa necesita internet. Tus guardadas sí suenan ✓'); return; }
   cur={preview:c.preview,name:c.name,artist};
+  a.volume=1; a.playbackRate=1;
   a.src=c.preview;
   a.play().catch(()=>{});
   $('title').textContent=c.name+' — '+artist+' (vista previa)';
@@ -481,6 +512,14 @@ async function syncCatalog(manual=false){
     setStatus('Tu biblioteca guardada está lista sin internet ✓');
   }finally{ syncing=false; }
 }
+$('sound').textContent=bonito?'🎧 Sonido bonito ✓':'🎧 Sonido bonito';
+$('sound').onclick=()=>{
+  bonito=!bonito;
+  localStorage.setItem('sonidoBonito',bonito?'on':'off');
+  $('sound').textContent=bonito?'🎧 Sonido bonito ✓':'🎧 Sonido bonito';
+  applyVolume(cur&&cur.id?cur:null);
+  setStatus(bonito?'🎧 Sonido bonito: volumen parejo, calidad original':'Sonido original sin ajuste');
+};
 $('sync').onclick=()=>syncCatalog(true);
 window.addEventListener('online',()=>syncCatalog());
 document.addEventListener('visibilitychange',()=>{

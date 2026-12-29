@@ -387,6 +387,40 @@ function loadCatalog(artist){
   setTimeout(()=>{ if(catalogLoading) done(); },12000);
 }
 
+/* Llena de una vez las carpetas de dembow famosos: guarda sus listas
+   para que al entrar ya estén llenas, también los nombres sin internet. */
+async function prefetchDembow(){
+  if(!navigator.onLine) return;
+  const favs=['Rochy RD','El Alfa','La Mas Doll','Lápiz Conciente','Musicólogo The Libro','Donaty','La Perversa','Bulin 47','Chimbala','El Mayor Clásico','Kiko El Crazy','Ángel Dior','Jey One','Tokischa','Yailin La Más Viral','La Insuperable','Don Miguelo','Shadow Blow','Secreto El Famoso Biberón'];
+  for(const artist of favs){
+    const key='catalogo:'+norm(artist);
+    try{ if(JSON.parse(localStorage.getItem(key)||'[]').length>=20) continue; }catch(_){}
+    await new Promise(res=>{
+      const cb='jbpref'+Date.now()+Math.floor(Math.random()*9999);
+      const script=document.createElement('script');
+      const done=()=>{ script.remove(); delete window[cb]; res(); };
+      window[cb]=data=>{
+        const seen=new Set(), items=[];
+        for(const r of (data&&data.results)||[]){
+          if(!r.previewUrl||!r.trackName) continue;
+          if(norm(r.artistName)!==norm(artist)&&!norm(r.artistName).includes(norm(artist))) continue;
+          const k=norm(r.trackName); if(seen.has(k)) continue; seen.add(k);
+          items.push({name:r.trackName,album:r.collectionName||'',preview:r.previewUrl});
+          if(items.length>=100) break;
+        }
+        if(items.length) try{ localStorage.setItem(key,JSON.stringify(items)); }catch(_){}
+        done();
+      };
+      script.onerror=done;
+      script.src='https://itunes.apple.com/search?media=music&entity=song&limit=200&country=DO&term='
+        +encodeURIComponent(artist)+'&callback='+cb;
+      document.head.appendChild(script);
+      setTimeout(done,10000);
+    });
+  }
+  if(view.type==='genre'&&view.genre==='Dembow') draw();
+}
+
 function applyVolume(s){
   a.volume=bonito&&s&&s.gain?Math.min(1,Math.max(.3,s.gain)):1;
   a.playbackRate=1;
@@ -821,7 +855,7 @@ $('sound').onclick=()=>{
 $('sync').onclick=()=>syncCatalog(true);
 window.addEventListener('online',()=>syncCatalog());
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible') syncCatalog();
+  if(document.visibilityState==='visible') syncCatalog(); prefetchDembow();
 });
 
 const req=indexedDB.open('jbmusica',1);

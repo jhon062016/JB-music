@@ -95,7 +95,7 @@ p.v{color:var(--mute);padding:22px 4px;line-height:1.55}
     <button id="rep">Repetir</button>
   </div>
 </div></div>
-<audio id="a" preload="metadata"></audio>
+<audio id="a" preload="auto" playsinline x-webkit-airplay="allow"></audio>
 
 <script>
 /* Carpetas por género con sus artistas.
@@ -423,16 +423,23 @@ $('next').onclick=()=>step(1);
 $('prev').onclick=()=>step(-1);
 $('shuf').onclick=e=>{shuf=!shuf;e.currentTarget.className=shuf?'on':'';};
 $('rep').onclick=e=>{rep=!rep;e.currentTarget.className=rep?'on':'';};
-a.onplay=()=>$('play').textContent='⏸';
-a.onpause=()=>$('play').textContent='▶';
+a.onplay=()=>{ $('play').textContent='⏸';
+  if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing'; };
+a.onpause=()=>{ $('play').textContent='▶';
+  if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused'; };
 a.onended=()=>rep?a.play():step(1);
-a.ontimeupdate=()=>{ if(a.duration) $('seek').value=a.currentTime/a.duration*100; };
+a.ontimeupdate=()=>{ if(a.duration){ $('seek').value=a.currentTime/a.duration*100;
+  if('mediaSession' in navigator && navigator.mediaSession.setPositionState){
+    try{ navigator.mediaSession.setPositionState({duration:a.duration,playbackRate:a.playbackRate,position:a.currentTime}); }catch(_){}
+  } } };
 $('seek').oninput=e=>{ if(a.duration) a.currentTime=e.target.value/100*a.duration; };
 if('mediaSession' in navigator){
   navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));
   navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));
   navigator.mediaSession.setActionHandler('play',()=>a.play());
   navigator.mediaSession.setActionHandler('pause',()=>a.pause());
+  navigator.mediaSession.setActionHandler('stop',()=>{ a.pause(); a.currentTime=0; });
+  try{ navigator.mediaSession.setActionHandler('seekto',e=>{ if(e.seekTime!=null) a.currentTime=e.seekTime; }); }catch(_){}
 }
 
 /* Actualización automática de canciones nuevas del catálogo JB. */
@@ -494,7 +501,7 @@ if('serviceWorker' in navigator){
   const hadController=!!navigator.serviceWorker.controller;
   let reloading=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    if(hadController&&!reloading){ reloading=true; location.reload(); }
+    if(hadController&&!reloading&&a.paused){ reloading=true; location.reload(); }
   });
   navigator.serviceWorker.register('sw.js').then(reg=>{
     reg.update().catch(()=>{});

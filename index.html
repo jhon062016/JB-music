@@ -171,7 +171,8 @@ let remoteCatalog=[];
 try{ remoteCatalog=JSON.parse(localStorage.getItem('catalogoJB')||'[]'); }catch(_){ remoteCatalog=[]; }
 const deletedRemoteIds=()=>new Set(JSON.parse(localStorage.getItem('deletedRemoteIds')||'[]'));
 const HIDDEN_ARTISTS=new Set(['ctoonzmusic','marshall aquicci','minor tunez','neycom','los intokables del reggaeton','a-one','allgenius music','bony']);
-const isHiddenArtist=name=>HIDDEN_ARTISTS.has(norm(name));
+const userDeletedArtists=()=>new Set(JSON.parse(localStorage.getItem('artistasBorrados')||'[]'));
+const isHiddenArtist=name=>HIDDEN_ARTISTS.has(norm(name))||userDeletedArtists().has(norm(name));
 const remoteOf=(artist,genre)=>isHiddenArtist(artist)?[]:remoteCatalog.filter(x=>norm(x.artist)===norm(artist)&&(!genre||x.genre===genre)&&!deletedRemoteIds().has(x.id||x.url));
 let bonito=localStorage.getItem('sonidoBonito')!=='off';
 
@@ -235,7 +236,8 @@ function artistRow(name,genre){
     <span class="meta"><b>${esc(name)}</b>
     <small>${genre}${total?` · ${total} canción${total===1?'':'es'}${count?` · ${count} sin internet ✓`:' · descargando ⬇'}`:count?` · ${count} guardada${count===1?'':'s'} sin internet ✓`:' · Artista'}</small></span>
     <span class="chev">›</span>
-    </button></li>`;
+    </button>
+    <button class="iconbtn" data-delartist="${esc(name)}" aria-label="Borrar carpeta de ${esc(name)}" title="Borrar carpeta">🗑</button></li>`;
 }
 function songRow(s){
   return `<li style="--c:${COLORS[s.genre]||COLORS.Otro}">
@@ -480,6 +482,15 @@ document.addEventListener('click',async e=>{
   }
   else if(d.play){ playSaved(s); }
   else if(d.remote){ playRemote(remoteCatalog.find(x=>(x.id||x.url)===d.remote)); }
+  else if(d.delartist){
+    if(b.textContent==='🗑'){ b.textContent='¿Borrar carpeta?'; return; }
+    const del=userDeletedArtists(); del.add(norm(d.delartist));
+    localStorage.setItem('artistasBorrados',JSON.stringify([...del]));
+    for(const s of songs.filter(x=>norm(x.artist)===norm(d.delartist)))
+      await tx('readwrite',o=>o.delete(s.id));
+    await load();
+    setStatus('🗑 Carpeta de '+d.delartist+' borrada. No vuelve a aparecer.');
+  }
   else if(d.dlgenre){ downloadItems(remoteCatalog.filter(x=>x.genre===d.dlgenre),d.dlgenre); }
   else if(d.dlartist){ downloadItems(remoteOf(d.dlartist,d.genre),d.dlartist); }
   else if(d.dlall){ downloadItems(remoteCatalog,'todo el catálogo'); }

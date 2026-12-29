@@ -212,7 +212,7 @@ function songRow(s){
       <span class="meta"><b>${cur&&cur.id===s.id?'▶ ':''}${esc(s.name)}</b>
       <small>${esc(s.artist)} · sin internet ✓</small></span></button>
     <button class="iconbtn" data-edit="${s.id}" aria-label="Editar">✎</button>
-    <button class="iconbtn" data-del="${s.id}" aria-label="Borrar">✕</button></li>`;
+    <button class="iconbtn" data-del="${s.id}" aria-label="Borrar canción" title="Borrar canción">🗑</button></li>`;
 }
 
 function draw(){
@@ -419,8 +419,13 @@ document.addEventListener('click',async e=>{
     if(c) playPreview(c,view.artist,view.genre);
   }
   else if(d.del && s){
-    if(b.textContent==='✕'){ b.textContent='¿Borrar?'; return; }
+    if(b.textContent==='🗑'){ b.textContent='¿Borrar?'; return; }
+    if(s.remoteId){
+      const del=JSON.parse(localStorage.getItem('deletedRemoteIds')||'[]');
+      if(!del.includes(s.remoteId)){ del.push(s.remoteId); localStorage.setItem('deletedRemoteIds',JSON.stringify(del)); }
+    }
     await tx('readwrite',o=>o.delete(s.id)); load();
+    setStatus('Canción borrada. No se vuelve a descargar.');
   }
   else if(d.edit && s){
     const li=b.parentNode;
@@ -608,10 +613,12 @@ async function syncCatalog(manual=false){
     const cat=await r.json();
     const items=Array.isArray(cat)?cat:(cat.songs||[]);
     let added=0;
-    const pending=items.filter(item=>item&&item.url&&item.name&&!songs.some(s=>s.remoteId===(item.id||item.url)));
+    const deletedIds=new Set(JSON.parse(localStorage.getItem('deletedRemoteIds')||'[]'));
+    const pending=items.filter(item=>item&&item.url&&item.name&&!deletedIds.has(item.id||item.url)&&!songs.some(s=>s.remoteId===(item.id||item.url)));
     for(const item of items){
       if(!item||!item.url||!item.name) continue;
       const remoteId=item.id||item.url;
+      if(deletedIds.has(remoteId)) continue;
       if(songs.some(s=>s.remoteId===remoteId)) continue;
       const res=await fetch(item.url,{cache:'no-store'});
       if(!res.ok) continue;

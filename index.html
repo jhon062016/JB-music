@@ -310,7 +310,7 @@ function draw(){
     }else if(!mine.length&&!pendingRemote.length){
       h+=`<p class="v">Todavía no hay canciones guardadas de ${esc(view.artist)}.<br><br>
         Toca <b>“Añadir música”</b> estando aquí y lo que elijas queda en la carpeta de ${esc(view.artist)}, sin internet.
-        ${navigator.onLine?'':'<br><br>Sin internet no puedo cargar su lista del catálogo; con internet sí.'}</p>`;
+        ${navigator.onLine?'':'<br><br>Sin internet no puedo cargar su lista del catálogo; con internet sí.'}<br><br><button class="add" data-retry="${esc(view.artist)}">🔄 Cargar canciones de ${esc(view.artist)}</button></p>`;
     }
   }
   else if(view.type==='artists' || (view.type==='genres'&&q)){
@@ -354,37 +354,29 @@ function draw(){
 
 /* Catálogo del artista (vista previa oficial, con internet).
    La lista queda guardada para ver los nombres sin internet. */
+async function itunesSongs(artist){
+  const r=await fetch('https://itunes.apple.com/search?media=music&entity=song&limit=200&country=DO&term='+encodeURIComponent(artist));
+  const data=await r.json();
+  const seen=new Set(), items=[];
+  for(const x of (data&&data.results)||[]){
+    if(!x.previewUrl||!x.trackName) continue;
+    if(norm(x.artistName)!==norm(artist)&&!norm(x.artistName).includes(norm(artist))) continue;
+    const k=norm(x.trackName); if(seen.has(k)) continue; seen.add(k);
+    items.push({name:x.trackName,album:x.collectionName||'',preview:x.previewUrl});
+    if(items.length>=100) break;
+  }
+  return items;
+}
 function loadCatalog(artist){
   catalogArtist=artist;
   catalog=[];
   try{ catalog=JSON.parse(localStorage.getItem('catalogo:'+norm(artist))||'[]'); }catch(_){}
   if(!navigator.onLine){ catalogLoading=false; draw(); return; }
   catalogLoading=true; draw();
-  const cb='jbcat'+Date.now();
-  const script=document.createElement('script');
-  const done=()=>{ catalogLoading=false; script.remove(); delete window[cb]; draw(); };
-  window[cb]=data=>{
-    const seen=new Set(), items=[];
-    for(const r of (data&&data.results)||[]){
-      if(!r.previewUrl||!r.trackName) continue;
-      if(norm(r.artistName)!==norm(artist) && !norm(r.artistName).includes(norm(artist))) continue;
-      const key=norm(r.trackName);
-      if(seen.has(key)) continue;
-      seen.add(key);
-      items.push({name:r.trackName,album:r.collectionName||'',preview:r.previewUrl});
-      if(items.length>=100) break;
-    }
-    if(items.length){
-      catalog=items;
-      try{ localStorage.setItem('catalogo:'+norm(artist),JSON.stringify(items)); }catch(_){}
-    }
-    done();
-  };
-  script.onerror=done;
-  script.src='https://itunes.apple.com/search?media=music&entity=song&limit=200&country=DO&term='
-    +encodeURIComponent(artist)+'&callback='+cb;
-  document.head.appendChild(script);
-  setTimeout(()=>{ if(catalogLoading) done(); },12000);
+  itunesSongs(artist).then(items=>{
+    if(items.length){ catalog=items;
+      try{ localStorage.setItem('catalogo:'+norm(artist),JSON.stringify(items)); }catch(_){} }
+  }).catch(()=>{}).finally(()=>{ catalogLoading=false; draw(); });
 }
 
 /* Llena de una vez las carpetas de dembow famosos: guarda sus listas
@@ -395,28 +387,8 @@ async function prefetchDembow(){
   for(const artist of favs){
     const key='catalogo:'+norm(artist);
     try{ if(JSON.parse(localStorage.getItem(key)||'[]').length>=20) continue; }catch(_){}
-    await new Promise(res=>{
-      const cb='jbpref'+Date.now()+Math.floor(Math.random()*9999);
-      const script=document.createElement('script');
-      const done=()=>{ script.remove(); delete window[cb]; res(); };
-      window[cb]=data=>{
-        const seen=new Set(), items=[];
-        for(const r of (data&&data.results)||[]){
-          if(!r.previewUrl||!r.trackName) continue;
-          if(norm(r.artistName)!==norm(artist)&&!norm(r.artistName).includes(norm(artist))) continue;
-          const k=norm(r.trackName); if(seen.has(k)) continue; seen.add(k);
-          items.push({name:r.trackName,album:r.collectionName||'',preview:r.previewUrl});
-          if(items.length>=100) break;
-        }
-        if(items.length) try{ localStorage.setItem(key,JSON.stringify(items)); }catch(_){}
-        done();
-      };
-      script.onerror=done;
-      script.src='https://itunes.apple.com/search?media=music&entity=song&limit=200&country=DO&term='
-        +encodeURIComponent(artist)+'&callback='+cb;
-      document.head.appendChild(script);
-      setTimeout(done,10000);
-    });
+    try{ const items=await itunesSongs(artist);
+      if(items.length) localStorage.setItem(key,JSON.stringify(items)); }catch(_){}
   }
   if(view.type==='genre'&&view.genre==='Dembow') draw();
 }
@@ -510,6 +482,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('button'); if(!b) return;
   const d=b.dataset;
   const s=songs.find(x=>String(x.id)===String(d.play||d.edit||d.del));
+  if(d.retry){ loadCatalog(d.retry); return; }
   if(d.tab){ view={type:d.tab}; $('q').value=''; draw(); }
   else if('back' in d){ view={type:'genres'}; $('q').value=''; draw(); }
   else if(d.backgenre){ view={type:'genre',genre:d.backgenre}; $('q').value=''; draw(); }

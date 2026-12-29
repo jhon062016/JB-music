@@ -253,7 +253,8 @@ function songRow(s){
 function draw(){
   const q=norm($('q').value);
   $('tabs').innerHTML=[['genres','Géneros'],['artists','Artistas'],['songs','Mis canciones']]
-    .map(([t,label])=>`<button data-tab="${t}" class="${view.type===t?'on':''}">${label}</button>`).join('');
+    .map(([t,label])=>`<button data-tab="${t}" class="${view.type===t?'on':''}">${label}</button>`).join('')
+    +`<button data-eq="1">🎚 Ecualizador</button>`;
   let head='', h='';
   queue=[];
 
@@ -264,7 +265,8 @@ function draw(){
     const favIdx=n=>{const i=favOrder.findIndex(f=>norm(f)===norm(n));return i<0?999:i;};
     const names=artistsOf(view.genre).filter(n=>norm(n).includes(q))
       .sort((x,y)=>(favIdx(x)-favIdx(y))||(remoteOf(y,view.genre).length-remoteOf(x,view.genre).length)||x.localeCompare(y,'es'));
-    const savedGenre=songs.filter(s=>s.genre===view.genre&&norm(s.name+' '+s.artist).includes(q));
+    const savedGenre=songs.filter(s=>s.genre===view.genre&&norm(s.name+' '+s.artist).includes(q)
+      &&(view.genre!=='Dembow'||(ARTISTS.Dembow||[]).some(a=>norm(a)===norm(s.artist))));
     queue=savedGenre;
     head=`<button data-back>‹ Géneros</button><h2>${esc(view.genre)}</h2>
       <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.${savedGenre.length?` · ${savedGenre.length} guardadas sin internet 💾`:''}</p>
@@ -742,6 +744,8 @@ function toggleEQ(force){
   $('eqbtn').textContent=eqOn?'🎚 Ecualizar ✓':'🎚 Ecualizar';
 }
 $('eqbtn').onclick=()=>{ $('eq').hidden=!$('eq').hidden; if(!$('eq').hidden) eqUI(); };
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-eq]'); if(!b) return;
+  $('eq').hidden=!$('eq').hidden; if(!$('eq').hidden){ eqUI(); $('eq').scrollIntoView({behavior:'smooth',block:'center'}); } });
 $('eqon').onclick=()=>toggleEQ();
 $('eqreset').onclick=()=>{ eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50}; saveEQ(); eqUI(); applyEQ(); };
 a.addEventListener('play',()=>{ if(eqOn&&actx) actx.resume().catch(()=>{}); });

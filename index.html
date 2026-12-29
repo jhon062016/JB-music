@@ -148,6 +148,10 @@ const GENRES=Object.keys(ARTISTS);
 const $=id=>document.getElementById(id), a=$('a');
 let db, songs=[], view={type:'genres'}, queue=[], cur=null, url=null, shuf=false, rep=false, syncing=false;
 let catalog=[], catalogArtist=null, catalogLoading=false;
+let remoteCatalog=[];
+try{ remoteCatalog=JSON.parse(localStorage.getItem('catalogoJB')||'[]'); }catch(_){ remoteCatalog=[]; }
+const deletedRemoteIds=()=>new Set(JSON.parse(localStorage.getItem('deletedRemoteIds')||'[]'));
+const remoteOf=(artist,genre)=>remoteCatalog.filter(x=>norm(x.artist)===norm(artist)&&(!genre||x.genre===genre)&&!deletedRemoteIds().has(x.id||x.url));
 let bonito=localStorage.getItem('sonidoBonito')!=='off';
 
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -171,6 +175,7 @@ function artistsOf(genre){
   const names=[...(ARTISTS[genre]||[])];
   for(const c of customArtists()) if(c.genre===genre) names.push(c.name);
   for(const s of songs) if(s.genre===genre) names.push(s.artist||'Sin artista');
+  for(const x of remoteCatalog) if(x.genre===genre&&!deletedRemoteIds().has(x.id||x.url)) names.push(x.artist||'Sin artista');
   const seen=new Map();
   for(const n of names) if(!seen.has(norm(n))) seen.set(norm(n),n);
   return [...seen.values()].sort((x,y)=>x.localeCompare(y,'es'));
@@ -199,11 +204,12 @@ async function load(){
 
 function artistRow(name,genre){
   const count=savedCount(name);
+  const total=remoteOf(name,genre).length;
   return `<li style="--c:${COLORS[genre]||COLORS.Otro}">
     <button class="t" data-artist="${esc(name)}" data-genre="${esc(genre)}">
     <span class="av">${esc(name.replace(/^(El|La|Los|Las) /i,'').charAt(0).toUpperCase())}</span>
     <span class="meta"><b>${esc(name)}</b>
-    <small>${genre}${count?` · ${count} guardada${count===1?'':'s'} sin internet ✓`:' · Artista'}</small></span>
+    <small>${genre}${total?` · ${total} canción${total===1?'':'es'}${count?` · ${count} sin internet ✓`:' · descargando ⬇'}`:count?` · ${count} guardada${count===1?'':'s'} sin internet ✓`:' · Artista'}</small></span>
     <span class="chev">›</span>
     </button></li>`;
 }
@@ -227,7 +233,8 @@ function draw(){
   if(view.type==='genre'){
     /* Dentro de Bachata SOLO artistas de bachata. */
     $('q').placeholder=`🔎 Buscar en ${view.genre}`;
-    const names=artistsOf(view.genre).filter(n=>norm(n).includes(q));
+    const names=artistsOf(view.genre).filter(n=>norm(n).includes(q))
+      .sort((x,y)=>(remoteOf(y,view.genre).length-remoteOf(x,view.genre).length)||x.localeCompare(y,'es'));
     const savedGenre=songs.filter(s=>s.genre===view.genre&&norm(s.name+' '+s.artist).includes(q));
     queue=savedGenre;
     head=`<button data-back>‹ Géneros</button><h2>${esc(view.genre)}</h2>
@@ -245,7 +252,17 @@ function draw(){
     head=`<button data-backgenre="${esc(view.genre)}">‹ ${esc(view.genre)}</button>
       <h2>${esc(view.artist)}</h2>
       <p class="sub">${esc(view.genre)} · solo canciones de ${esc(view.artist)}.</p>`;
+    const pendingRemote=remoteOf(view.artist,view.genre)
+      .filter(x=>norm(x.name).includes(q)&&!mine.some(s=>s.remoteId===(x.id||x.url)));
     h=mine.length?`<li class="sec" style="border:0">Guardadas sin internet ✓</li>`+mine.map(songRow).join(''):'';
+    if(pendingRemote.length){
+      h+=`<li class="sec" style="border:0">Canciones de ${esc(view.artist)} · toca y suena, se descarga sola ⬇</li>`
+        +pendingRemote.map(x=>`<li style="--c:${COLORS[view.genre]||COLORS.Otro}">
+          <button class="t" data-remote="${esc(x.id||x.url)}">
+          <span class="thumb">♪</span>
+          <span class="meta"><b>${esc(x.name)}</b>
+          <small>${esc(x.artist)} · ${navigator.onLine?'suena ahora y queda sin internet ⬇':'esperando internet para descargar'}</small></span></button></li>`).join('');
+    }
     const cat=catalogArtist&&norm(catalogArtist)===norm(view.artist)
       ? catalog.filter(c=>norm(c.name).includes(q)) : [];
     if(catalogLoading){
@@ -257,7 +274,7 @@ function draw(){
           <span class="thumb">♪</span>
           <span class="meta"><b>${cur&&cur.preview===c.preview?'▶ ':''}${esc(c.name)}</b>
           <small>${esc(view.artist)}${c.album?' · '+esc(c.album):''} · vista previa</small></span></button></li>`).join('');
-    }else if(!mine.length){
+    }else if(!mine.length&&!pendingRemote.length){
       h+=`<p class="v">Todavía no hay canciones guardadas de ${esc(view.artist)}.<br><br>
         Toca <b>“Añadir música”</b> estando aquí y lo que elijas queda en la carpeta de ${esc(view.artist)}, sin internet.
         ${navigator.onLine?'':'<br><br>Sin internet no puedo cargar su lista del catálogo; con internet sí.'}</p>`;
@@ -375,6 +392,18 @@ function playSaved(s){
   media(s.name,s.artist,s.genre);
   draw();
 }
+function playRemote(item){
+  if(!item) return;
+  document.body.classList.add('has-song');
+  cur={remoteId:item.id||item.url,name:item.name,artist:item.artist,genre:item.genre};
+  a.volume=1; a.playbackRate=1;
+  a.src=item.url;
+  a.play().catch(()=>{});
+  $('title').textContent=item.name+' — '+item.artist;
+  media(item.name,item.artist,item.genre);
+  setStatus('▶ Sonando · se descarga sola para sin internet ⬇');
+  draw();
+}
 function playPreview(c,artist,genre){
   if(!navigator.onLine){ setStatus('Sin internet: la vista previa necesita internet. Tus guardadas sí suenan ✓'); return; }
   document.body.classList.add('has-song');
@@ -422,6 +451,7 @@ document.addEventListener('click',async e=>{
     loadCatalog(d.artist);
   }
   else if(d.play){ playSaved(s); }
+  else if(d.remote){ playRemote(remoteCatalog.find(x=>(x.id||x.url)===d.remote)); }
   else if(d.preview!==undefined && d.preview!==''){
     const c=catalog[Number(d.preview)];
     if(c) playPreview(c,view.artist,view.genre);
@@ -620,6 +650,9 @@ async function syncCatalog(manual=false){
     if(!r.ok) throw new Error('catalog');
     const cat=await r.json();
     const items=Array.isArray(cat)?cat:(cat.songs||[]);
+    remoteCatalog=items;
+    try{ localStorage.setItem('catalogoJB',JSON.stringify(items)); }catch(_){}
+    draw();
     let added=0;
     const deletedIds=new Set(JSON.parse(localStorage.getItem('deletedRemoteIds')||'[]'));
     const pending=items.filter(item=>item&&item.url&&item.name&&!deletedIds.has(item.id||item.url)&&!songs.some(s=>s.remoteId===(item.id||item.url)));

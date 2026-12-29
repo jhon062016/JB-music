@@ -11,39 +11,53 @@
 <link rel="apple-touch-icon" href="icon.png">
 <title>JB Música</title>
 <style>
-:root{color-scheme:dark;--bg:#0c2322;--card:#143331;--card2:#1a403d;--ink:#effaf6;--mute:#9dbab5;--hi:#ff6fa5;--line:#ffffff22}
+:root{color-scheme:dark;--bg:#121212;--card:#1a1a1a;--card2:#242424;--ink:#fff;--mute:#b3b3b3;--hi:#1db954;--line:#ffffff14}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px 205px;max-width:680px;margin:auto}
-header{display:flex;align-items:center;gap:12px;padding:20px 0 12px}
-header img{width:52px;height:52px;border-radius:14px}
-h1{font:900 36px/1 "Arial Narrow",Impact,sans-serif;letter-spacing:.5px}
-#status{color:var(--mute);font-size:13px;margin-top:3px}
-button,select,input{font:inherit;color:inherit;border:0;background:var(--card);border-radius:12px;padding:11px 13px}
-button:active{transform:scale(.98)}
-#q{width:100%;font-size:17px;padding:14px;background:var(--card2);outline:2px solid transparent}
-#q:focus{outline-color:var(--hi)}
-.row{display:flex;gap:8px;margin:10px 0;overflow-x:auto;padding-bottom:2px}
+body{background:linear-gradient(180deg,#1e3264 0,#121212 300px);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px 215px;max-width:680px;margin:auto;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:22px 0 14px}
+header img{width:52px;height:52px;border-radius:12px;box-shadow:0 8px 24px #0009}
+h1{font:900 34px/1 -apple-system,system-ui,sans-serif;letter-spacing:-.5px}
+#status{color:var(--mute);font-size:13px;margin-top:4px}
+button,select,input{font:inherit;color:inherit;border:0;background:var(--card2);border-radius:999px;padding:10px 16px}
+button:active{transform:scale(.97)}
+#q{width:100%;font-size:16px;padding:14px 18px;background:#fff;color:#121212;border-radius:999px;outline:none}
+#q::placeholder{color:#535353;font-weight:600}
+.row{display:flex;gap:8px;margin:12px 0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .row>*{white-space:nowrap}
-.on{background:var(--ink)!important;color:var(--bg)!important;font-weight:700}
-.add{background:var(--hi);color:#20101a;font-weight:800}
-h2{font-size:24px;margin:14px 0 4px}
-.sub{color:var(--mute);font-size:14px;margin-bottom:8px}
+.on{background:#fff!important;color:#000!important;font-weight:700}
+.add{background:var(--hi);color:#000;font-weight:800}
+h2{font-size:28px;letter-spacing:-.5px;margin:16px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:10px}
 ul{padding:0}
-li{list-style:none;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
-li .t{flex:1;min-width:0;text-align:left;background:none;padding:10px 0 10px 12px;border-left:6px solid var(--c,var(--hi));border-radius:0}
+ul.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+li{list-style:none;display:flex;gap:8px;align-items:center;padding:4px 0}
+li .t{flex:1;min-width:0;text-align:left;background:none;padding:8px 4px;border-radius:8px;display:flex;align-items:center;gap:12px}
+li .t:active{background:#ffffff14}
+.t .meta{min-width:0;flex:1}
 .t b,.t small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.t small{color:var(--mute)}
+.t b{font-size:16px}
+.t small{color:var(--mute);font-size:13px;margin-top:2px}
 .now b{color:var(--hi)}
-.folder b{font-size:18px}
+.av{width:52px;height:52px;border-radius:50%;flex:0 0 52px;display:grid;place-items:center;font:900 22px/1 -apple-system,sans-serif;color:#fff;background:linear-gradient(135deg,var(--c,#1db954),#121212 130%);box-shadow:0 4px 14px #0008}
+.thumb{width:52px;height:52px;border-radius:6px;flex:0 0 52px;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(135deg,var(--c,#1db954),#282828 130%)}
+.chev{color:var(--mute);font-size:22px}
+.gcard{padding:0}
+.gcard button{width:100%;height:118px;border-radius:10px;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;background:linear-gradient(140deg,var(--c),#121212 150%);box-shadow:0 10px 24px #0007;position:relative;overflow:hidden}
+.gcard button::after{content:"♪";position:absolute;right:-6px;top:-18px;font-size:96px;font-weight:900;color:#ffffff2b;transform:rotate(18deg)}
+.gcard b{font-size:21px;letter-spacing:-.3px;z-index:1}
+.gcard small{color:#ffffffcc;font-size:13px;z-index:1}
 p.v{color:var(--mute);padding:22px 4px;line-height:1.55}
-#bar{position:fixed;bottom:0;left:0;right:0;background:#102d2bf2;backdrop-filter:blur(14px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--line)}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#181818f5;backdrop-filter:blur(16px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--line)}
 #bar .inner{max-width:680px;margin:auto}
 #title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#seek{width:100%;padding:0;margin:8px 0}
-#bar .row{justify-content:center;margin:4px 0 0}
-#play{font-size:22px;min-width:64px}
-.small{font-size:13px;color:var(--mute)}
-.sec{font-weight:800;margin:18px 0 2px;color:var(--hi)}
+#seek{width:100%;padding:0;margin:10px 0 6px;accent-color:var(--hi)}
+#bar .row{justify-content:center;align-items:center;margin:2px 0 0}
+#bar button{background:none;font-size:15px}
+#bar button.on{background:none!important;color:var(--hi)!important}
+#play{background:#fff!important;color:#000;font-size:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;padding:0}
+.small{font-size:13px;color:var(--mute);margin-top:14px}
+.sec{font-weight:800;font-size:19px;margin:20px 0 4px}
+.iconbtn{background:none;color:var(--mute);padding:8px}
 </style>
 </head>
 <body>
@@ -154,24 +168,27 @@ async function load(){
 
 function artistRow(name,genre){
   const count=savedCount(name);
-  return `<li class="folder" style="--c:${COLORS[genre]||COLORS.Otro}">
+  return `<li style="--c:${COLORS[genre]||COLORS.Otro}">
     <button class="t" data-artist="${esc(name)}" data-genre="${esc(genre)}">
-    <b>📁 ${esc(name)}</b>
-    <small>${genre}${count?` · ${count} guardada${count===1?'':'s'} sin internet ✓`:' · toca para ver sus canciones'}</small>
+    <span class="av">${esc(name.replace(/^(El|La|Los|Las) /i,'').charAt(0).toUpperCase())}</span>
+    <span class="meta"><b>${esc(name)}</b>
+    <small>${genre}${count?` · ${count} guardada${count===1?'':'s'} sin internet ✓`:' · Artista'}</small></span>
+    <span class="chev">›</span>
     </button></li>`;
 }
 function songRow(s){
   return `<li style="--c:${COLORS[s.genre]||COLORS.Otro}">
     <button class="t ${cur&&cur.id===s.id?'now':''}" data-play="${s.id}">
-      <b>${cur&&cur.id===s.id?'▶ ':''}${esc(s.name)}</b>
-      <small>${esc(s.artist)} · ${esc(s.genre)} · sin internet ✓</small></button>
-    <button data-edit="${s.id}" aria-label="Editar">✎</button>
-    <button data-del="${s.id}" aria-label="Borrar">✕</button></li>`;
+      <span class="thumb">♪</span>
+      <span class="meta"><b>${cur&&cur.id===s.id?'▶ ':''}${esc(s.name)}</b>
+      <small>${esc(s.artist)} · sin internet ✓</small></span></button>
+    <button class="iconbtn" data-edit="${s.id}" aria-label="Editar">✎</button>
+    <button class="iconbtn" data-del="${s.id}" aria-label="Borrar">✕</button></li>`;
 }
 
 function draw(){
   const q=norm($('q').value);
-  $('tabs').innerHTML=[['genres','📁 Géneros'],['artists','Artistas'],['songs','Mis canciones']]
+  $('tabs').innerHTML=[['genres','Géneros'],['artists','Artistas'],['songs','Mis canciones']]
     .map(([t,label])=>`<button data-tab="${t}" class="${view.type===t?'on':''}">${label}</button>`).join('');
   let head='', h='';
   queue=[];
@@ -180,7 +197,7 @@ function draw(){
     /* Dentro de Bachata SOLO artistas de bachata. */
     $('q').placeholder=`🔎 Buscar en ${view.genre}`;
     const names=artistsOf(view.genre).filter(n=>norm(n).includes(q));
-    head=`<button data-back>‹ Géneros</button><h2>📁 ${esc(view.genre)}</h2>
+    head=`<button data-back>‹ Géneros</button><h2>${esc(view.genre)}</h2>
       <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.</p>`;
     h=names.map(n=>artistRow(n,view.genre)).join('')
       ||`<p class="v">Ningún artista de ${esc(view.genre)} con ese nombre.</p>`;
@@ -191,7 +208,7 @@ function draw(){
     const mine=songs.filter(s=>norm(s.artist)===norm(view.artist)&&norm(s.name).includes(q));
     queue=mine;
     head=`<button data-backgenre="${esc(view.genre)}">‹ ${esc(view.genre)}</button>
-      <h2>📁 ${esc(view.artist)}</h2>
+      <h2>${esc(view.artist)}</h2>
       <p class="sub">${esc(view.genre)} · solo canciones de ${esc(view.artist)}.</p>`;
     h=mine.length?`<li class="sec" style="border:0">Guardadas sin internet ✓</li>`+mine.map(songRow).join(''):'';
     const cat=catalogArtist&&norm(catalogArtist)===norm(view.artist)
@@ -202,8 +219,9 @@ function draw(){
       h+=`<li class="sec" style="border:0">Canciones de ${esc(view.artist)} · vista previa con internet</li>`
         +cat.map((c,i)=>`<li style="--c:${COLORS[view.genre]||COLORS.Otro}">
           <button class="t ${cur&&cur.preview===c.preview?'now':''}" data-preview="${i}">
-          <b>${cur&&cur.preview===c.preview?'▶ ':''}${esc(c.name)}</b>
-          <small>${esc(view.artist)}${c.album?' · '+esc(c.album):''} · vista previa</small></button></li>`).join('');
+          <span class="thumb">♪</span>
+          <span class="meta"><b>${cur&&cur.preview===c.preview?'▶ ':''}${esc(c.name)}</b>
+          <small>${esc(view.artist)}${c.album?' · '+esc(c.album):''} · vista previa</small></span></button></li>`).join('');
     }else if(!mine.length){
       h+=`<p class="v">Todavía no hay canciones guardadas de ${esc(view.artist)}.<br><br>
         Toca <b>“Añadir música”</b> estando aquí y lo que elijas queda en la carpeta de ${esc(view.artist)}, sin internet.
@@ -233,11 +251,12 @@ function draw(){
     h=GENRES.filter(g=>g!=='Otro'||artistsOf('Otro').length).map(g=>{
       const count=artistsOf(g).length;
       const saved=songs.filter(s=>s.genre===g).length;
-      return `<li class="folder" style="--c:${COLORS[g]}">
-        <button class="t" data-genre="${esc(g)}"><b>📁 ${esc(g)}</b>
-        <small>${count} artistas${saved?` · ${saved} canciones guardadas`:''}</small></button></li>`;
+      return `<li class="gcard" style="--c:${COLORS[g]}">
+        <button data-genre="${esc(g)}"><b>${esc(g)}</b>
+        <small>${count} artistas${saved?` · ${saved} guardadas`:''}</small></button></li>`;
     }).join('');
   }
+  $('list').className=(view.type==='genres'&&!q)?'grid':'';
   $('head').innerHTML=head;
   $('list').innerHTML=h;
   $('hint').textContent=songs.length

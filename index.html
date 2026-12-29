@@ -90,13 +90,13 @@ body.has-song{padding-bottom:190px}
 
 <div class="row">
   <select id="gimp" aria-label="Género de lo que vas a añadir"></select>
-  <button class="add" id="addb">＋ Añadir música</button>
+  <label class="add" for="f" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">＋ Añadir música</label>
   <button id="newf">📁 Nueva carpeta</button>
   <button id="sync">↻ Actualizar</button>
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizar</button>
 </div>
-<input type="file" id="f" multiple accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" hidden>
+<input type="file" id="f" multiple accept="audio/*" style="position:absolute;opacity:0;width:1px;height:1px">
 
 
 <section id="eq" hidden>
@@ -564,7 +564,6 @@ $('newf').onclick=()=>{
   $('q').value='';
   loadCatalog(n);
 };
-$('addb').onclick=()=>$('f').click();
 $('f').onchange=async e=>{
   try{ await navigator.storage?.persist?.(); }catch(_){}
   let added=0, skipped=0;

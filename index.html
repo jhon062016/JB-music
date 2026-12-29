@@ -141,6 +141,15 @@ const ARTISTS={
 'Clásica':['Beethoven','Mozart','Bach','Chopin','Vivaldi','Tchaikovsky','Brahms','Schubert','Handel','Haydn','Liszt','Debussy','Ravel','Mendelssohn','Schumann','Wagner','Verdi','Puccini','Rossini','Strauss','Dvořák','Rachmaninoff','Prokofiev','Stravinsky','Satie','Pachelbel','Albinoni','Lang Lang','Yo-Yo Ma','Itzhak Perlman','André Rieu','Ludovico Einaudi','Yiruma'],
 'Otro':[]
 };
+const SPOTIFY_PLAYLISTS={
+'Dembow':{name:'JB Dembow - Chipeo',url:'https://open.spotify.com/playlist/4djGVwI3sXZ7ZWzNQ6cdSh',tracks:40},
+'Bachata':{name:'JB Bachata - Chipeo',url:'https://open.spotify.com/playlist/4ZeaGCxu0TZKOA1cu4CT5E',tracks:39},
+'Salsa':{name:'JB Salsa - Chipeo',url:'https://open.spotify.com/playlist/2aYYtcHUvJrm6Gg1RaIAE4',tracks:24},
+'Merengue':{name:'JB Merengue - Chipeo RD',url:'https://open.spotify.com/playlist/5ZqdCnxcM9orcap4rB02LU',tracks:12},
+'Mambo':{name:'JB Mambo - Chipeo',url:'https://open.spotify.com/playlist/0EQyP37NqDOTkhsUX2ASJK',tracks:12},
+'Típico':{name:'JB Típico - Chipeo',url:'https://open.spotify.com/playlist/2lUTu4Q3TvlhmI2IlByBAx',tracks:23},
+'Tecno':{name:'JB Tecno - Chipeo',url:'https://open.spotify.com/playlist/0O2a0UTCiQCop2Mb4aNYyQ',tracks:30},
+};
 const COLORS={Bachata:'#ff6fa5',Dembow:'#9d7bff',Mambo:'#ffb74d',Merengue:'#2ec4b6',Salsa:'#ff8a5c','Típico':'#e6b800','Reguetón':'#5aa2ff',Balada:'#c49a7c',Tecno:'#26c6da','Pop Latino':'#ff4081','Trap y Rap':'#7e57c2',Cumbia:'#ffa726','Regional Mexicano':'#8d6e63',Bolero:'#ba68c8','Son Cubano':'#4db6ac',Rock:'#e53935',Jazz:'#5c6bc0','Clásica':'#bcaaa4',Otro:'#90a4ae'};
 const GENRES=Object.keys(ARTISTS);
 const $=id=>document.getElementById(id), a=$('a');
@@ -226,8 +235,10 @@ function draw(){
     /* Dentro de Bachata SOLO artistas de bachata. */
     $('q').placeholder=`🔎 Buscar en ${view.genre}`;
     const names=artistsOf(view.genre).filter(n=>norm(n).includes(q));
+    const pl=SPOTIFY_PLAYLISTS[view.genre];
     head=`<button data-back>‹ Géneros</button><h2>${esc(view.genre)}</h2>
-      <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.</p>`;
+      <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.</p>`
+      +(pl?`<p style="margin:8px 0 14px"><a href="${pl.url}" target="_blank" rel="noopener" style="display:inline-block;background:#1db954;color:#000;font-weight:800;text-decoration:none;border-radius:999px;padding:11px 18px">▶ ${esc(pl.name)} en Spotify · ${pl.tracks} canciones</a><br><span class="small">Con Spotify Premium descargas la playlist ahí y suena sin internet.</span></p>`:'');
     h=names.map(n=>artistRow(n,view.genre)).join('')
       ||`<p class="v">Ningún artista de ${esc(view.genre)} con ese nombre.</p>`;
   }

@@ -342,7 +342,18 @@ function draw(){
   }
   else{ /* genres */
     $('q').placeholder='🔎 Buscar canción o artista';
-    head=`<h2>Géneros</h2><p class="sub">Toca un género y solo ves sus artistas.</p>`;
+    const listenNow=remoteCatalog.filter(x=>!isHiddenArtist(x.artist)
+      &&['Salsa','Mambo','Reguetón','Tecno'].includes(x.genre)).slice(0,12);
+    head=`<h2>🎵 Escuchar ahora</h2>
+      <p class="sub">Canciones completas listas: toca una y suena aquí mismo, y se descarga sola sin internet ⬇</p>
+      <ul style="list-style:none;margin:0 0 14px;padding:0">
+      ${listenNow.map(x=>`<li style="--c:${COLORS[x.genre]||COLORS.Otro}">
+        <button class="t" data-remote="${esc(x.id||x.url)}">
+        <span class="thumb">♪</span>
+        <span class="meta"><b>${esc(x.name)}</b>
+        <small>${esc(x.artist)} · ${esc(x.genre)} · completa</small></span></button></li>`).join('')}
+      </ul>
+      <h2>Géneros</h2><p class="sub">Toca un género y solo ves sus artistas.</p>`;
     h=GENRES.filter(g=>g!=='Otro'||artistsOf('Otro').length).map(g=>{
       const count=artistsOf(g).length;
       const saved=songs.filter(s=>s.genre===g).length;

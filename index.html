@@ -59,7 +59,17 @@ body.has-song{padding-bottom:190px}
 #play{background:#fff!important;color:#000;font-size:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;padding:0}
 .small{font-size:13px;color:var(--mute);margin-top:14px}
 .sec{font-weight:800;font-size:19px;margin:20px 0 4px}
-#eq{background:#181818;border:1px solid var(--line);border-radius:16px;padding:6px 16px 16px;margin:12px 0}
+#eq{background:linear-gradient(180deg,#141414,#050505);border:1px solid #333;border-radius:20px;padding:14px 14px 16px;margin:12px 0;box-shadow:0 14px 34px #000a}
+.eqhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.eqhead h2{margin:0;font-size:24px}
+.eqmem{background:#fff;color:#e00;font-weight:900;border-radius:10px;padding:10px 14px}
+#eqcurve{width:100%;height:130px;display:block;background:radial-gradient(120% 160% at 50% 0,#1d2b1d,#000 70%);border:1px solid #2c2c2c;border-radius:14px;margin:12px 0}
+.eqtiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.eqtile{background:#171717;border:1.5px solid #e11;border-radius:10px;color:#fff;padding:10px 2px 0;overflow:hidden;text-align:center}
+.eqtile b{display:block;font-size:19px;line-height:1.15}
+.eqtile small{display:block;background:#555;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.4px;padding:4px 1px;margin-top:8px}
+.eqrow input{height:34px}
+.eqrow label{font-size:15px}
 .eqrow{display:grid;grid-template-columns:104px 1fr 44px;align-items:center;gap:10px;padding:7px 0}
 .eqrow label{font-weight:700}
 .eqrow output{color:var(--mute);text-align:right;font-size:14px}
@@ -90,10 +100,19 @@ body.has-song{padding-bottom:190px}
 
 
 <section id="eq" hidden>
-  <h2>🎚 Ecualizador</h2>
-  <p class="sub">Gradúa la música a tu gusto. Para tus canciones guardadas.</p>
+  <div class="eqhead"><h2>🎚 Ecualizador Pro</h2><span class="eqmem" id="eqmem">Memory 1</span></div>
+  <p class="sub">Gradúa todo desde el celular: ganancia, crossover, limitador, balance y memorias.</p>
+  <canvas id="eqcurve" width="640" height="260" aria-label="Curva del ecualizador"></canvas>
+  <div class="eqtiles">
+    <button class="eqtile" data-eqtab="balance"><b>L R</b><small>BALANCE</small></button>
+    <button class="eqtile" data-eqtab="gain"><b>🔊</b><small>GAIN</small></button>
+    <button class="eqtile" data-eqtab="crossover"><b>⌁</b><small>CROSSOVER</small></button>
+    <button class="eqtile" data-eqtab="limiter"><b>∿</b><small>LIMITER</small></button>
+    <button class="eqtile" data-eqtab="memory"><b>💾</b><small>MEMORIAS</small></button>
+  </div>
   <div class="row" id="presets"></div>
   <div id="sliders"></div>
+  <div id="prosliders"></div>
   <div class="row">
     <button id="eqon" class="add">Activar ecualizador</button>
     <button id="eqreset">Poner normal</button>
@@ -560,9 +579,9 @@ const EQ_PRESETS={
  '✨ Brillante':{bajo:1,golpe:2,instrumentos:2,voz:4,brillo:8,ambiente:6},
  '🎸 Instrumentos':{bajo:2,golpe:1,instrumentos:8,voz:-8,brillo:3,ambiente:10}
 };
-let eqSettings={...EQ_PRESETS['Normal']};
+let eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50};
 try{ eqSettings={...eqSettings,...JSON.parse(localStorage.getItem('eqJB')||'{}')}; }catch(_){}
-let eqOn=false, actx=null, eqNodes={}, wetGain=null;
+let eqOn=false, actx=null, eqNodes={}, wetGain=null, proNodes={};
 function eqUI(){
   $('presets').innerHTML=Object.keys(EQ_PRESETS).map(n=>`<button data-preset="${esc(n)}">${esc(n)}</button>`).join('');
   $('sliders').innerHTML=EQ_BANDS.map(([k,label])=>`
@@ -576,9 +595,41 @@ function eqUI(){
     $('eq-'+k).oninput=e=>{
       eqSettings[k]=Number(e.target.value);
       $('eqo-'+k).textContent=k==='ambiente'?eqSettings[k]+'%':(eqSettings[k]>0?'+':'')+eqSettings[k];
-      saveEQ(); applyEQ();
+      saveEQ(); applyEQ(); drawCurve();
     };
   }
+  const pro=[['gain','🔊 Ganancia',-12,12,1,v=>(v>0?'+':'')+v+' dB'],
+    ['balance','↔ Balance L/R',-50,50,1,v=>v===0?'Centro':v<0?'L '+Math.abs(v):'R '+v],
+    ['lowcut','⌁ Corte bajo',20,200,1,v=>v+' Hz'],
+    ['highcut','⌁ Corte alto',4000,20000,250,v=>(v/1000)+' kHz'],
+    ['limiter','∿ Limitador',0,100,1,v=>v+'%']];
+  $('prosliders').innerHTML=pro.map(([k,label,mn,mx,st,fmt])=>`
+    <div class="eqrow"><label for="eq-${k}">${label}</label>
+    <input type="range" id="eq-${k}" min="${mn}" max="${mx}" step="${st}" value="${eqSettings[k]}">
+    <output id="eqo-${k}">${fmt(eqSettings[k])}</output></div>`).join('')
+    +`<div class="row">${[1,2,3].map(n=>`<button data-mem="${n}">💾 Memory ${n}</button>`).join('')}
+      <span class="small">Toca para cargar · mantén presionado para guardar</span></div>`;
+  for(const [k,,,,,fmt] of pro){
+    $('eq-'+k).oninput=e=>{ eqSettings[k]=Number(e.target.value);
+      $('eqo-'+k).textContent=fmt(eqSettings[k]); saveEQ(); applyEQ(); drawCurve(); };
+  }
+  $('prosliders').querySelectorAll('[data-mem]').forEach(b=>{
+    let timer=null;
+    b.onpointerdown=()=>{ timer=setTimeout(()=>{
+      localStorage.setItem('eqMemory'+b.dataset.mem,JSON.stringify(eqSettings));
+      $('eqmem').textContent='Memory '+b.dataset.mem+' guardada ✓';
+      setStatus('💾 Memory '+b.dataset.mem+' guardada'); timer=null; },650); };
+    b.onpointerup=()=>{ if(!timer) return; clearTimeout(timer);
+      const m=localStorage.getItem('eqMemory'+b.dataset.mem);
+      if(m){ eqSettings={...eqSettings,...JSON.parse(m)}; saveEQ(); eqUI(); applyEQ();
+        $('eqmem').textContent='Memory '+b.dataset.mem; if(!eqOn) toggleEQ(true); }
+      else setStatus('Memory '+b.dataset.mem+' vacía: mantén presionado para guardar'); };
+  });
+  document.querySelectorAll('[data-eqtab]').forEach(b=>b.onclick=()=>{
+    const map={balance:'eq-balance',gain:'eq-gain',crossover:'eq-lowcut',limiter:'eq-limiter',memory:'prosliders'};
+    const el=$(map[b.dataset.eqtab]); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  drawCurve();
   $('presets').querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
     eqSettings={...EQ_PRESETS[b.dataset.preset]};
     saveEQ(); eqUI(); applyEQ();
@@ -587,17 +638,42 @@ function eqUI(){
   });
 }
 function saveEQ(){ localStorage.setItem('eqJB',JSON.stringify(eqSettings)); }
+function drawCurve(){
+  const c=$('eqcurve'); if(!c) return;
+  const x=c.getContext('2d'), W=c.width, H=c.height;
+  x.clearRect(0,0,W,H);
+  x.strokeStyle='#ffffff22'; x.lineWidth=1;
+  for(let i=1;i<6;i++){ x.beginPath(); x.moveTo(0,H*i/6); x.lineTo(W,H*i/6); x.stroke(); }
+  for(let i=1;i<10;i++){ x.beginPath(); x.moveTo(W*i/10,0); x.lineTo(W*i/10,H); x.stroke(); }
+  const pts=EQ_BANDS.map(([k],i)=>[W*(i+.5)/EQ_BANDS.length, H/2-(eqSettings[k]||0)/12*H*.42]);
+  x.beginPath(); x.moveTo(0,pts[0][1]);
+  for(const [px,py] of pts) x.lineTo(px,py);
+  x.lineTo(W,pts[pts.length-1][1]);
+  x.strokeStyle='#1db954'; x.lineWidth=5; x.shadowColor='#1db954'; x.shadowBlur=14; x.stroke();
+  x.shadowBlur=0; x.fillStyle='#fff';
+  for(const [px,py] of pts){ x.beginPath(); x.arc(px,py,7,0,7); x.fill(); }
+  x.fillStyle='#ffffffaa'; x.font='700 19px -apple-system,sans-serif'; x.textAlign='center';
+  EQ_BANDS.forEach(([k,label],i)=>x.fillText(label.replace(/^\S+ /,''),W*(i+.5)/EQ_BANDS.length,H-10));
+}
 function buildEQ(){
   if(actx) return;
   actx=new (window.AudioContext||window.webkitAudioContext)();
   const src=actx.createMediaElementSource(a);
-  let node=src;
+  proNodes.gain=actx.createGain();
+  proNodes.lowcut=actx.createBiquadFilter(); proNodes.lowcut.type='highpass'; proNodes.lowcut.Q.value=.7;
+  src.connect(proNodes.gain); proNodes.gain.connect(proNodes.lowcut);
+  let node=proNodes.lowcut;
   for(const [k,,type,freq] of EQ_BANDS){
     const f=actx.createBiquadFilter();
     f.type=type; f.frequency.value=freq; f.Q.value=type==='peaking'?0.9:0.7;
     eqNodes[k]=f; node.connect(f); node=f;
   }
+  proNodes.highcut=actx.createBiquadFilter(); proNodes.highcut.type='lowpass'; proNodes.highcut.Q.value=.7;
+  node.connect(proNodes.highcut); node=proNodes.highcut;
+  proNodes.panner=actx.createStereoPanner ? actx.createStereoPanner() : actx.createGain();
+  node.connect(proNodes.panner); node=proNodes.panner;
   const comp=actx.createDynamicsCompressor();
+  proNodes.comp=comp;
   node.connect(comp); comp.connect(actx.destination);
   // Ambiente: reverberación suave en paralelo
   const conv=actx.createConvolver();
@@ -615,6 +691,17 @@ function applyEQ(){
     eqNodes[k].gain.setTargetAtTime(eqOn?eqSettings[k]:0,t0,.03);
   }
   wetGain.gain.setTargetAtTime(eqOn?eqSettings.ambiente/100*.55:0,t0,.03);
+  if(proNodes.gain){
+    proNodes.gain.gain.setTargetAtTime(eqOn?Math.pow(10,eqSettings.gain/20):1,t0,.03);
+    proNodes.lowcut.frequency.setTargetAtTime(eqOn?eqSettings.lowcut:10,t0,.03);
+    proNodes.highcut.frequency.setTargetAtTime(eqOn?eqSettings.highcut:22050,t0,.03);
+    if(proNodes.panner.pan) proNodes.panner.pan.setTargetAtTime(eqOn?eqSettings.balance/50:0,t0,.03);
+    proNodes.comp.threshold.setTargetAtTime(eqOn?-6-eqSettings.limiter*.24:0,t0,.03);
+    proNodes.comp.ratio.setTargetAtTime(eqOn?2+eqSettings.limiter*.18:1,t0,.03);
+    proNodes.comp.knee.setTargetAtTime(18,t0,.03);
+    proNodes.comp.attack.setTargetAtTime(.004,t0,.03);
+    proNodes.comp.release.setTargetAtTime(.18,t0,.03);
+  }
 }
 function toggleEQ(force){
   eqOn=force!==undefined?force:!eqOn;
@@ -629,7 +716,7 @@ function toggleEQ(force){
 }
 $('eqbtn').onclick=()=>{ $('eq').hidden=!$('eq').hidden; if(!$('eq').hidden) eqUI(); };
 $('eqon').onclick=()=>toggleEQ();
-$('eqreset').onclick=()=>{ eqSettings={...EQ_PRESETS['Normal']}; saveEQ(); eqUI(); applyEQ(); };
+$('eqreset').onclick=()=>{ eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50}; saveEQ(); eqUI(); applyEQ(); };
 a.addEventListener('play',()=>{ if(eqOn&&actx) actx.resume().catch(()=>{}); });
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&eqOn&&actx) actx.resume().catch(()=>{});

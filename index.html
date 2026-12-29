@@ -170,7 +170,9 @@ let catalog=[], catalogArtist=null, catalogLoading=false;
 let remoteCatalog=[];
 try{ remoteCatalog=JSON.parse(localStorage.getItem('catalogoJB')||'[]'); }catch(_){ remoteCatalog=[]; }
 const deletedRemoteIds=()=>new Set(JSON.parse(localStorage.getItem('deletedRemoteIds')||'[]'));
-const remoteOf=(artist,genre)=>remoteCatalog.filter(x=>norm(x.artist)===norm(artist)&&(!genre||x.genre===genre)&&!deletedRemoteIds().has(x.id||x.url));
+const HIDDEN_ARTISTS=new Set(['ctoonzmusic','marshall aquicci','minor tunez','neycom','los intokables del reggaeton','a-one','allgenius music','bony']);
+const isHiddenArtist=name=>HIDDEN_ARTISTS.has(norm(name));
+const remoteOf=(artist,genre)=>isHiddenArtist(artist)?[]:remoteCatalog.filter(x=>norm(x.artist)===norm(artist)&&(!genre||x.genre===genre)&&!deletedRemoteIds().has(x.id||x.url));
 let bonito=localStorage.getItem('sonidoBonito')!=='off';
 
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -194,7 +196,7 @@ function artistsOf(genre){
   const names=[...(ARTISTS[genre]||[])];
   for(const c of customArtists()) if(c.genre===genre) names.push(c.name);
   for(const s of songs) if(s.genre===genre) names.push(s.artist||'Sin artista');
-  for(const x of remoteCatalog) if(x.genre===genre&&!deletedRemoteIds().has(x.id||x.url)) names.push(x.artist||'Sin artista');
+  for(const x of remoteCatalog) if(x.genre===genre&&!isHiddenArtist(x.artist)&&!deletedRemoteIds().has(x.id||x.url)) names.push(x.artist||'Sin artista');
   const seen=new Map();
   for(const n of names) if(!seen.has(norm(n))) seen.set(norm(n),n);
   return [...seen.values()].sort((x,y)=>x.localeCompare(y,'es'));
@@ -216,6 +218,9 @@ function setStatus(t){ $('status').textContent=t; }
 
 async function load(){
   songs=await tx('readonly',s=>s.getAll());
+  const hiddenSongs=songs.filter(s=>isHiddenArtist(s.artist));
+  for(const s of hiddenSongs) await tx('readwrite',o=>o.delete(s.id));
+  if(hiddenSongs.length) songs=songs.filter(s=>!isHiddenArtist(s.artist));
   songs.sort((x,y)=>(x.artist+' '+x.name).localeCompare(y.artist+' '+y.name,'es'));
   draw();
   (async()=>{ for(const s of songs) await analyzeSong(s); })();
@@ -737,7 +742,7 @@ let downloading=false;
 async function downloadItems(items,label,silent=false){
   if(downloading||!navigator.onLine) return;
   const deletedIds=deletedRemoteIds();
-  const pending=items.filter(item=>item&&item.url&&item.name&&!deletedIds.has(item.id||item.url)
+  const pending=items.filter(item=>item&&item.url&&item.name&&!isHiddenArtist(item.artist)&&!deletedIds.has(item.id||item.url)
     &&!songs.some(s=>s.remoteId===(item.id||item.url)));
   if(!pending.length){ if(!silent) setStatus('✓ '+label+' ya está descargado sin internet'); return; }
   downloading=true;

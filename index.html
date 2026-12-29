@@ -342,10 +342,12 @@ function draw(){
   }
   else{ /* genres */
     $('q').placeholder='🔎 Buscar canción o artista';
-    const listenNow=remoteCatalog.filter(x=>!isHiddenArtist(x.artist)
-      &&['Salsa','Mambo','Reguetón','Tecno'].includes(x.genre)).slice(0,12);
+    const byGenre={};
+    remoteCatalog.filter(x=>!isHiddenArtist(x.artist)).forEach(x=>{
+      (byGenre[x.genre]=byGenre[x.genre]||[]).push(x);});
+    const listenNow=Object.keys(byGenre).flatMap(g=>byGenre[g].slice(0,3));
     head=`<h2>🎵 Escuchar ahora</h2>
-      <p class="sub">Canciones completas listas: toca una y suena aquí mismo, y se descarga sola sin internet ⬇</p>
+      <p class="sub">De todos los géneros con canciones completas: toca una y suena aquí mismo, y se descarga sola sin internet ⬇</p>
       <ul style="list-style:none;margin:0 0 14px;padding:0">
       ${listenNow.map(x=>`<li style="--c:${COLORS[x.genre]||COLORS.Otro}">
         <button class="t" data-remote="${esc(x.id||x.url)}">

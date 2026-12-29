@@ -1,930 +1,3373 @@
 {
-  "version": 3,
-  "updated": "2026-12-29",
-  "songs": [
-    {
-      "id": "dembow-que-se-arme-el-teteo-marshall-aquicci",
-      "name": "Que se arme el teteo",
-      "artist": "Marshall Aquicci",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-634214/01-2319938-PUETO%20PA%20LO%20MIO%20RECORDS-QUE%20SE%20ARME%20EL%20TETEO%20-%20Marshall%20Aquicci%20by%20Pueto%20pa%20lo%20mio%20records.mp3"
-    },
-    {
-      "id": "dembow-hoy-e-vierne-hoy-es-viernes-marshall-aquicci",
-      "name": "Hoy e vierne (Hoy es viernes)",
-      "artist": "Marshall Aquicci",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-634220/01-2319935-PUETO%20PA%20LO%20MIO%20RECORDS-HOY%20E%20VIERNE%20_HOY%20ES%20VIERNES_%20-%20MARSHALL%20AQUICCI.mp3"
-    },
-    {
-      "id": "dembow-no-te-lo-niego-danois",
-      "name": "No te lo niego",
-      "artist": "DANOIS",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-632725/01-2317097-DANOIS-No%20Te%20Lo%20Niego.mp3"
-    },
-    {
-      "id": "dembow-la-fruta-la-yary-rd",
-      "name": "La fruta",
-      "artist": "La Yary RD",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-579257/01-2202237-la%20yary%20rd-LA%20YARY%20RD-%20LA%20FRUTA.mp3"
-    },
-    {
-      "id": "dembow-si-decides-volver-jorly-di-boy",
-      "name": "Si decides volver",
-      "artist": "Jorly Di Boy",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-550840/01-2136683-Jorly%20Di%20Boy-Si%20Decides%20Volver.mp3"
-    },
-    {
-      "id": "dembow-los-benjamins-kali-d-ft-a-one-bufalo-el-fuerte-minor-tunez-y-alberk",
-      "name": "Los Benjamins",
-      "artist": "Kali D ft. A-One, Bufalo El Fuerte, Minor Tunez y Alberk",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-547718/01-2130013-Ctoonzmusic-Los%20Benjamins%20-%20Kali%20D%20ft%20A-one%2C%20Bufalo%20El%20Fuerte%2C%20Minor%20Tunez%20_amp_%20Alberk.mp3"
-    },
-    {
-      "id": "dembow-tiemblalo-minor-tunez-accento-y-soriano",
-      "name": "Tiemblalo",
-      "artist": "Minor Tunez, Accento y Soriano",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-547718/04-2130012-Ctoonzmusic-Tiemblalo%20-%20Minor%20Tunez%2C%20Accento%20_amp_%20Soriano.mp3"
-    },
-    {
-      "id": "dembow-bobo-minor-tunez-ft-papicherry",
-      "name": "Bobo",
-      "artist": "Minor Tunez ft. Papicherry",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-547718/11-2130010-Ctoonzmusic-Bobo%20-%20Minor%20Tunez%20ft%20Papicherry.mp3"
-    },
-    {
-      "id": "dembow-no-te-apeche-accento-y-soriano",
-      "name": "No te apeche",
-      "artist": "Accento y Soriano",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-161361/01-1371417-Various%20Artists-No%20te%20Apeche%20-%20Accento%20_amp_%20Soriano.mp3"
-    },
-    {
-      "id": "dembow-toy-claro-el-cotize",
-      "name": "Toy claro",
-      "artist": "El Cotize",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-161361/03-1371419-Various%20Artists-Toy%20Claro%20-%20El%20Cotize.mp3"
-    },
-    {
-      "id": "dembow-mariajuana-bambam-y-f30",
-      "name": "Mariajuana",
-      "artist": "Bambam y F30",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-161361/05-1371435-Various%20Artists-Mariajuana%20-%20Bambam%20_amp_%20F30.mp3"
-    },
-    {
-      "id": "dembow-la-percha-mr-mj-la-mente",
-      "name": "La percha",
-      "artist": "Mr. MJ La Mente",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-161361/08-1371429-Various%20Artists-La%20Percha%20%20-%20Mr.%20MJ%20La%20Mente.mp3"
-    },
-    {
-      "id": "dembow-abatida-a-one",
-      "name": "Abatida",
-      "artist": "A-One",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-161361/11-1371425-Various%20Artists-Abatida%20-%20A-One.mp3"
-    },
-    {
-      "id": "dembow-celosa-minor-tunez",
-      "name": "Celosa",
-      "artist": "Minor Tunez",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-131371/01-1099092-Ctoonzmusic-Celosa%20-%20Minor%20Tunez%20.mp3"
-    },
-    {
-      "id": "dembow-prende-la-hookah-minor-tunez-ft-jtoonz",
-      "name": "Prende la hookah",
-      "artist": "Minor Tunez ft. Jtoonz",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-131371/02-1099093-Ctoonzmusic-Prende%20La%20Hookah%20-%20Minor%20Tunez%20ft%20Jtoonz%20.mp3"
-    },
-    {
-      "id": "dembow-una-noche-bony",
-      "name": "Una noche",
-      "artist": "Bony",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-300042/01-1558725-Bony-Una%20Noche%20-%20Bony.mp3"
-    },
-    {
-      "id": "dembow-te-llevaste-mi-vida-la-talentosa",
-      "name": "Te llevaste mi vida",
-      "artist": "La Talentosa",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-234893/01-1368896-LA%20TALENTOSA-LA%20TALENTOSA-Te%20llevaste%20Mi%20vida.mp3"
-    },
-    {
-      "id": "dembow-solicitud-de-amistad-lfdg",
-      "name": "Solicitud de amistad",
-      "artist": "LFDG",
-      "genre": "Dembow",
-      "url": "https://archive.org/download/jamendo-335880/01-1341720-LFDG-LFDG%20-%20SOLICITUD%20DE%20AMISTAD%20_PROD.mp3"
-    },
-    {
-      "id": "bachata-bailando-bachota-random-forros",
-      "name": "Bailando bachota",
-      "artist": "RaNdOm FoRRoS",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-613055/01-2274765-RaNdOm%20FoRRoS-Bailando-Bachota.mp3"
-    },
-    {
-      "id": "bachata-dance-with-me-to-bachata-club-mix-hasenchat",
-      "name": "Dance with me to bachata (Club Mix)",
-      "artist": "Hasenchat",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-565105/01-2167385-Hasenchat-Dance%20With%20Me%20to%20Bachata%20_Club%20Mix_.mp3"
-    },
-    {
-      "id": "bachata-bachata-1-hasenchat",
-      "name": "Bachata 1",
-      "artist": "Hasenchat",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-565105/02-2167382-Hasenchat-Bachata%201.mp3"
-    },
-    {
-      "id": "bachata-bachata-6-hasenchat",
-      "name": "Bachata 6",
-      "artist": "Hasenchat",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-565105/07-2167384-Hasenchat-Bachata%206.mp3"
-    },
-    {
-      "id": "bachata-red-lips-calm-latin-whistle-davide-bozzaro",
-      "name": "Red lips - Calm latin whistle",
-      "artist": "Davide Bozzaro",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-556753/01-2141370-Davide%20Bozzaro-Red%20Lips%20-%20Calm%20Latin%20Whistle.mp3"
-    },
-    {
-      "id": "bachata-quisiera-jean-kamilo",
-      "name": "Quisiera",
-      "artist": "Jean Kamilo",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-503339/01-1987733-JEAN%20%20KAMILO-01-%20Jean%20Kamilo%20-%20Quisera.mp3"
-    },
-    {
-      "id": "bachata-ahora-no-jean-kamilo",
-      "name": "Ahora no",
-      "artist": "Jean Kamilo",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-503334/01-1987730-JEAN%20%20KAMILO-03%20-%20Jean%20Kamilo%20-%20%20Ahora%20No.mp3"
-    },
-    {
-      "id": "bachata-yo-sin-ti-jean-kamilo",
-      "name": "Yo sin ti",
-      "artist": "Jean Kamilo",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-503333/01-1987760-JEAN%20%20KAMILO-05%20-%20Jean%20Kamilo%20-%20Yo%20Sin%20Ti.mp3"
-    },
-    {
-      "id": "bachata-un-coraz-n-enamorado-jean-kamilo",
-      "name": "Un corazón enamorado",
-      "artist": "Jean Kamilo",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-503337/01-1987732-JEAN%20%20KAMILO-07%20-%20Jean%20Kamilo%20-%20%20Un%20Corazon%20Enamorado.mp3"
-    },
-    {
-      "id": "bachata-m-s-que-amar-jean-kamilo",
-      "name": "Más que amar",
-      "artist": "Jean Kamilo",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-503331/01-1987755-JEAN%20%20KAMILO-09%20-%20Jean%20Kamilo%20-%20%20Mas%20Que%20Amar.mp3"
-    },
-    {
-      "id": "bachata-ahora-dices-t-jean-kamilo",
-      "name": "Ahora dices tú",
-      "artist": "Jean Kamilo",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-503336/01-1987731-JEAN%20%20KAMILO-10%20-%20Jean%20Kamilo%20-%20%20Ahora%20Dices%20Tu.mp3"
-    },
-    {
-      "id": "bachata-under-the-hot-sun-nargo",
-      "name": "Under the hot sun",
-      "artist": "Nargo",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-493063/01-1967941-Nargo-Under%20the%20Hot%20Sun.mp3"
-    },
-    {
-      "id": "bachata-antes-de-irte-martin-doriand",
-      "name": "Antes de irte",
-      "artist": "Martin Doriand",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-329305/01-1738741-Martin%20Doriand-Antes%20de%20irte.mp3"
-    },
-    {
-      "id": "bachata-est-s-ah-mario-el-remitente",
-      "name": "Estás ahí",
-      "artist": "Mario El Remitente",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-288233/01-1546602-Mario%20El%20Remitente-Estas%20Ahi.mp3"
-    },
-    {
-      "id": "bachata-bachata-al-chiaro-di-luna-mbesil",
-      "name": "Bachata al chiaro di luna",
-      "artist": "Mbesil",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-284020/01-1606502-Mbesil-2_Bachata_al_chiaro_di_luna_.mp3"
-    },
-    {
-      "id": "bachata-improvvisazione-bachata-piero-b",
-      "name": "Improvvisazione bachata",
-      "artist": "Piero B.",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-316597/01-1434161-Piero%20B.-Improvvisazione%20Bachata.mp3"
-    },
-    {
-      "id": "bachata-perd-n-y-olvido-victor-chris",
-      "name": "Perdón y olvido",
-      "artist": "Victor & Chris",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-125325/01-1061736-Victor%20_%20Chris-Perdon_Y_olvido.mp3"
-    },
-    {
-      "id": "bachata-la-vida-nos-sonr-e-ashley",
-      "name": "La vida nos sonríe",
-      "artist": "Ashley",
-      "genre": "Bachata",
-      "url": "https://archive.org/download/jamendo-121729/03-1033937-Ashley%20-Ashley%20La%20Vida%20Nos%20Sonrie.mp3"
-    },
-    {
-      "id": "salsa-salsa-de-marivos-alain-caylus",
-      "name": "Salsa de marivos",
-      "artist": "Alain Caylus",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-633352/01-2318581-Alain%20Caylus-SALSA%20DE%20MARIVOS.mp3"
-    },
-    {
-      "id": "salsa-esperando-a-mar-a-manuelo-co",
-      "name": "Esperando a María",
-      "artist": "Manuelo & Co.",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-633131/01-2318140-Manuelo%20_amp_%20Co.-Esperando%20a%20Maria.mp3"
-    },
-    {
-      "id": "salsa-soy-boricua-rewel-acosta-rivera",
-      "name": "Soy boricua",
-      "artist": "Rewel Acosta Rivera",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-597449/01-2240554-Rewel%20Acosta%20Rivera-04%20SOY%20BORICUA.mp3"
-    },
-    {
-      "id": "salsa-la-lavandera-en-el-r-o-rewel-acosta-rivera",
-      "name": "La lavandera en el río",
-      "artist": "Rewel Acosta Rivera",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-595091/03-2235888-Rewel%20Acosta%20Rivera-01%20LA%20LAVANDERA%20EN%20EL%20RIO.mp3"
-    },
-    {
-      "id": "salsa-tu-ltima-canci-n-duro-mambo",
-      "name": "Tu última canción",
-      "artist": "DURO MAMBO",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-572031/01-2184749-DURO%20MAMBO-TU%20ULTIMA%20CANCION.mp3"
-    },
-    {
-      "id": "salsa-dios-bendiga-nuestro-amor-duro-mambo",
-      "name": "Dios bendiga nuestro amor",
-      "artist": "DURO MAMBO",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-572032/01-2184750-DURO%20MAMBO-DIOS%20BENDIGA%20NUESTRO%20AMOR.mp3"
-    },
-    {
-      "id": "salsa-dancing-in-the-rhythm-of-salsa-hasenchat",
-      "name": "Dancing in the rhythm of salsa",
-      "artist": "Hasenchat",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-565296/01-2167823-Hasenchat-Dancing%20in%20the%20Rhythm%20of%20Salsa.mp3"
-    },
-    {
-      "id": "salsa-salsa-love-hasenchat",
-      "name": "Salsa love",
-      "artist": "Hasenchat",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-565296/02-2167830-Hasenchat-Salsa%20Love.mp3"
-    },
-    {
-      "id": "salsa-outgoing-shoes-jazzaria",
-      "name": "Outgoing shoes",
-      "artist": "Jazzaria",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-479773/01-1938681-Jazzaria-Outgoing%20Shoes.mp3"
-    },
-    {
-      "id": "salsa-salsero-mu-vete-jazzaria",
-      "name": "Salsero muévete",
-      "artist": "Jazzaria",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-461597/01-1899396-Jazzaria-Salsero%20Muevete.mp3"
-    },
-    {
-      "id": "salsa-salsa-dee-yan-key",
-      "name": "Salsa",
-      "artist": "Dee Yan-Key",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-395576/01-1702379-Dee%20Yan-Key-salsa.mp3"
-    },
-    {
-      "id": "salsa-latin-salsa-gegedemusicproduction",
-      "name": "Latin salsa",
-      "artist": "gegedemusicproduction",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-251703/01-1689641-gegedemusicproduction-Latin%20Salsa.mp3"
-    },
-    {
-      "id": "salsa-seguir-viviendo-harveys",
-      "name": "Seguir viviendo",
-      "artist": "Harveys",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-168168/02-1446360-Harveys-Seguir%20viviendo.mp3"
-    },
-    {
-      "id": "salsa-enti-ndeme-harveys",
-      "name": "Entiéndeme",
-      "artist": "Harveys",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-168168/06-1446346-Harveys-Entiendeme.mp3"
-    },
-    {
-      "id": "salsa-reg-lame-una-noche-jan-y-su-son-latino",
-      "name": "Regálame una noche",
-      "artist": "Jan y Su Son Latino",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-169133/01-1456856-Jan%20y%20Su%20Son%20Latino-Jan%20Acendra%20Y%20Su%20Son%20Latino%20-%20Regalame%20Una%20Noche.mp3"
-    },
-    {
-      "id": "salsa-rec-clate-evap-rate-rema-que-aqu-no-pican-los-cuban-boys",
-      "name": "Recíclate, evapórate, rema que aquí no pican",
-      "artist": "Los Cuban Boys",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-217102/01-1389077-Los%20Cuban%20Boys-Reciclate%2C%20evaporate%2C%20Rema%20que%20aqui%20no%20pican.mp3"
-    },
-    {
-      "id": "salsa-salsa-hits-golden-boy-fospassin",
-      "name": "Salsa hits",
-      "artist": "Golden Boy (Fospassin)",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-316014/01-1268564-Golden%20Boy%20_Fospassin_-Salsa%20Hits.mp3"
-    },
-    {
-      "id": "salsa-let-s-dance-salsa-golden-boy-fospassin",
-      "name": "Let's dance salsa",
-      "artist": "Golden Boy (Fospassin)",
-      "genre": "Salsa",
-      "url": "https://archive.org/download/jamendo-305126/01-1268558-Golden%20Boy%20_Fospassin_-Let_s%20dance%20Salsa.mp3"
-    },
-    {
-      "id": "t-pico-el-acorde-n-ta-prend-o-pueto-pa-lo-m-o-records",
-      "name": "El acordeón ta prendío",
-      "artist": "Pueto Pa Lo Mío Records",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-634222/01-2319934-PUETO%20PA%20LO%20MIO%20RECORDS-EL%20ACORDEON%20TA%20PRENDIO%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
-    },
-    {
-      "id": "t-pico-su-ltame-pueto-pa-lo-m-o-records-ft-emfive",
-      "name": "Suéltame",
-      "artist": "Pueto Pa Lo Mío Records ft. EMFIVE",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-604043/01-2255286-PUETO%20PA%20LO%20MIO%20RECORDS-SUELTAME%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20EMFIVE.mp3"
-    },
-    {
-      "id": "t-pico-dime-si-t-quieres-pueto-pa-lo-m-o-records-ft-emfive",
-      "name": "Dime si tú quieres",
-      "artist": "Pueto Pa Lo Mío Records ft. EMFIVE",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-601402/01-2248464-PUETO%20PA%20LO%20MIO%20RECORDS-DIME%20SI%20TU%20QUIERES%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20EMFIVE.mp3"
-    },
-    {
-      "id": "t-pico-te-dej-lo-cualto-versi-n-mambo-pueto-pa-lo-m-o-records-ft-neycom",
-      "name": "Te dejé lo cualto (versión mambo)",
-      "artist": "Pueto Pa Lo Mío Records ft. NEYCOM",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-581717/01-2207786-PUETO%20PA%20LO%20MIO%20RECORDS-TE%20DEJE%20LO%20CUALTO%20_Version%20Mambo_%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
-    },
-    {
-      "id": "t-pico-bolol-makkenzie",
-      "name": "Bololó",
-      "artist": "MAKKENZIE",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-584122/01-2212257-MAKKENZIE-BOLOLO.mp3"
-    },
-    {
-      "id": "t-pico-el-bobo-duro-mambo",
-      "name": "El bobo",
-      "artist": "DURO MAMBO",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-476300/01-1930282-DURO%20MAMBO-DURO%20%20MAMBO%20-EL%20BOBO.mp3"
-    },
-    {
-      "id": "t-pico-la-farsante-calipso-orquesta",
-      "name": "La farsante",
-      "artist": "Calipso Orquesta",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-259956/01-1647688-Calipso%20Orquesta-LA%20FARSANTE-%20CALIPSO%20ORQUESTA.mp3"
-    },
-    {
-      "id": "t-pico-la-mo-a-duro-mambo",
-      "name": "La moña",
-      "artist": "DURO MAMBO",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-328666/01-1499746-DURO%20MAMBO-La%20Mon_a%20-%20Duro%20Mambo%20_merengue%20-%20mambo%20-%20latin%20-%20salsa_.mp3"
-    },
-    {
-      "id": "t-pico-mambo-y-swing-duro-mambo",
-      "name": "Mambo y swing",
-      "artist": "DURO MAMBO",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-316564/01-1426798-DURO%20MAMBO-DURO%20MAMBO%20-%20MAMBO%20Y%20SWING.mp3"
-    },
-    {
-      "id": "t-pico-luna-duro-mambo",
-      "name": "Luna",
-      "artist": "DURO MAMBO",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-314152/01-1426797-DURO%20MAMBO-DURO%20MAMBO%20-%20LUNA.mp3"
-    },
-    {
-      "id": "t-pico-morena-giovanny",
-      "name": "Morena",
-      "artist": "Giovanny",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-247555/01-1413255-Giovanny-Morena.mp3"
-    },
-    {
-      "id": "t-pico-mami-chula-duro-mambo",
-      "name": "Mami chula",
-      "artist": "DURO MAMBO",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-270839/01-1333615-DURO%20MAMBO-MAMI%20CHULA.mp3"
-    },
-    {
-      "id": "t-pico-el-mereng-n-rodhen-santos",
-      "name": "El merengón",
-      "artist": "Rodhen Santos",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-129249/01-1084838-Rodhen%20Santos-El%20Merengon.mp3"
-    },
-    {
-      "id": "t-pico-juanita-morel-rodhen-santos",
-      "name": "Juanita Morel",
-      "artist": "Rodhen Santos",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-129249/02-1084839-Rodhen%20Santos-Juanita%20Morel.mp3"
-    },
-    {
-      "id": "t-pico-el-jincao-rodhen-santos",
-      "name": "El jincao",
-      "artist": "Rodhen Santos",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-129249/04-1084841-Rodhen%20Santos-El%20Jincao.mp3"
-    },
-    {
-      "id": "t-pico-la-parranda-rodhen-santos",
-      "name": "La parranda",
-      "artist": "Rodhen Santos",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-129249/06-1084843-Rodhen%20Santos-La%20Parranda.mp3"
-    },
-    {
-      "id": "t-pico-le-a-rodhen-santos",
-      "name": "Leña",
-      "artist": "Rodhen Santos",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-129249/10-1084847-Rodhen%20Santos-Lena.mp3"
-    },
-    {
-      "id": "t-pico-esc-chame-hijo-oscar-silva",
-      "name": "Escúchame hijo",
-      "artist": "Oscar Silva",
-      "genre": "Típico",
-      "url": "https://archive.org/download/jamendo-115705/01-982295-Oscar%20Silva-Escuchame%20Hijo.mp3"
-    },
-    {
-      "id": "mambo-manana-te-quiero-alain-caylus",
-      "name": "Mañana te quiero",
-      "artist": "Alain Caylus",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-634488/01-2320304-Alain%20Caylus-MANANA%20TE%20QUIERO.mp3"
-    },
-    {
-      "id": "mambo-mambo-reggaeton-nikproteus",
-      "name": "Mambo reggaeton",
-      "artist": "nikproteus",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-631358/01-2314233-nikproteus-mambo%20reggaeton.mp3"
-    },
-    {
-      "id": "mambo-el-rumbero-duro-mambo",
-      "name": "El rumbero",
-      "artist": "DURO MAMBO",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-332230/01-1647439-DURO%20MAMBO-EL%20RUMBERO%20-%20DURO%20MAMBO%20_merengue%20-%20mambo%20-%20latin%20-%20salsa_.mp3"
-    },
-    {
-      "id": "mambo-levente-los-intokables-del-reggaeton",
-      "name": "Levente",
-      "artist": "Los Intokables del reggaeton",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-224736/01-1644220-Los%20Intokables%20del%20reggaeton-Levente%20_Los%20Intokables_.mp3"
-    },
-    {
-      "id": "mambo-que-me-lo-suenen-los-intokables-del-reggaeton",
-      "name": "Que me lo suenen",
-      "artist": "Los Intokables del reggaeton",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-273716/01-1644276-Los%20Intokables%20del%20reggaeton-Que%20me%20lo%20suenen.mp3"
-    },
-    {
-      "id": "mambo-bailasalsa-suono-matrice",
-      "name": "Bailasalsa",
-      "artist": "suono matrice",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-355340/01-1584242-suono%20matrice-BAILASALSA-%20mp3.mp3"
-    },
-    {
-      "id": "mambo-mambo-de-la-noche-jazzaria",
-      "name": "Mambo de la noche",
-      "artist": "Jazzaria",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-386224/01-1704511-Jazzaria-Mambo%20de%20la%20Noche.mp3"
-    },
-    {
-      "id": "mambo-sangre-latina-dan-arlov",
-      "name": "Sangre latina",
-      "artist": "Dan Arlov",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-258245/01-1506697-Dan%20Arlov-dan_arlov___sangre_latina.mp3"
-    },
-    {
-      "id": "mambo-levanta-la-copa-codigo-d",
-      "name": "Levanta la copa",
-      "artist": "Codigo d",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-215056/01-1333399-Codigo%20d-LEVANTA%20LA%20COPA.mp3"
-    },
-    {
-      "id": "mambo-espero-jakob-mx",
-      "name": "Espero",
-      "artist": "Jakob MX",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-295015/01-1311307-Jakob%20MX-Espero.mp3"
-    },
-    {
-      "id": "mambo-dame-pica-pollo-version-mambo-duro-mambo",
-      "name": "Dame pica pollo (versión mambo)",
-      "artist": "DURO MAMBO",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-255136/01-1271654-DURO%20MAMBO-DURO%20MAMBO%20-%20DAME%20PICA%20POLLO%20_mambo%20version_.mp3"
-    },
-    {
-      "id": "mambo-el-sentimiento-duro-mambo",
-      "name": "El sentimiento",
-      "artist": "DURO MAMBO",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-230639/01-1186257-DURO%20MAMBO-DURO%20MAMBO%20-%20EL%20SENTIMIENTO%20Prod.%20Marshall%20Aquicci.mp3"
-    },
-    {
-      "id": "mambo-moonlight-club-lele-rambelli",
-      "name": "Moonlight Club",
-      "artist": "LELE RAMBELLI",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-340905/01-1223910-LELE%20RAMBELLI-Moonlight%20Club.mp3"
-    },
-    {
-      "id": "mambo-vamos-pal-agua-alejandro-ft-adrian-gill-eli",
-      "name": "Vamos pal agua",
-      "artist": "Alejandro ft. Adrian Gill & Eli",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-128148/01-1075886-JohannMusic-Vamos%20pal%20agua%20-%20Alejandro%20FT.%20Adrian%20Gill%20_%20Eli.mp3"
-    },
-    {
-      "id": "mambo-2cusco4pisco-cup-pusta",
-      "name": "2Cusco4Pisco",
-      "artist": "Cup Pusta",
-      "genre": "Mambo",
-      "url": "https://archive.org/download/jamendo-384746/01-1734210-Cup%20Pusta-2Cusco4Pisco.mp3"
-    },
-    {
-      "id": "merengue-victoria-victoria-musichouse77",
-      "name": "Victoria Victoria",
-      "artist": "MusicHouse77",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-613626/01-2275908-MusicHouse77-Victoria%20Victoria%20-%20MUSICHOUSE77.mp3"
-    },
-    {
-      "id": "merengue-brillando-sotto-il-sole-yoly-garcia",
-      "name": "Brillando sotto il sole",
-      "artist": "Yoly Garcia",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-525495/01-2040641-Yoly%20Garcia-Brillando%20sotto%20il%20sole.mp3"
-    },
-    {
-      "id": "merengue-me-voy-jean-kamilo",
-      "name": "Me voy",
-      "artist": "Jean Kamilo",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-503338/01-1987754-JEAN%20%20KAMILO-06%20-%20Jean%20Kamilo%20-%20Me%20Voy.mp3"
-    },
-    {
-      "id": "merengue-a-esa-merengue-jean-kamilo",
-      "name": "A esa (merengue)",
-      "artist": "Jean Kamilo",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-503330/01-1987753-JEAN%20%20KAMILO-04%20-%20Jean%20Kamilo%20-%20A%20Esa%20-Merengue.mp3"
-    },
-    {
-      "id": "merengue-sigo-sufriendo-kingyea",
-      "name": "Sigo sufriendo",
-      "artist": "KingYea",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-274729/01-1759939-KingYea-05%20SIGO%20SUFRIENDO%20KingYea.mp3"
-    },
-    {
-      "id": "merengue-tamo-alante-los-intokables-del-reggaeton",
-      "name": "Tamo alante",
-      "artist": "Los Intokables del reggaeton",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-240136/01-1644233-Los%20Intokables%20del%20reggaeton-Tamo%20alante%20_Los%20Intokables_.mp3"
-    },
-    {
-      "id": "merengue-usted-calipso-orquesta",
-      "name": "Usted",
-      "artist": "Calipso Orquesta",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-284311/01-1647692-Calipso%20Orquesta-USTED-%20CALIPSO%20ORQUESTA.mp3"
-    },
-    {
-      "id": "merengue-egoismo-calipso-orquesta",
-      "name": "Egoísmo",
-      "artist": "Calipso Orquesta",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-240200/01-1647686-Calipso%20Orquesta-EGOISMO-%20CALIPSO%20ORQUESTA.mp3"
-    },
-    {
-      "id": "merengue-parrando-en-carnaval-calipso-orquesta",
-      "name": "Parrando en carnaval",
-      "artist": "Calipso Orquesta",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-293136/01-1648371-Calipso%20Orquesta-PARRANDO%20EN%20CARNAVAL.mp3"
-    },
-    {
-      "id": "merengue-la-morena-duro-mambo",
-      "name": "La morena",
-      "artist": "DURO MAMBO",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-311560/01-1426796-DURO%20MAMBO-DURO%20MAMBO%20-%20LA%20MORENA.mp3"
-    },
-    {
-      "id": "merengue-eto-e-pa-baila-duro-mambo",
-      "name": "Eto e pa baila",
-      "artist": "DURO MAMBO",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-299321/01-1426791-DURO%20MAMBO-ETO%20E%20PA%20BAILA.mp3"
-    },
-    {
-      "id": "merengue-no-te-quiero-makkenzie",
-      "name": "No te quiero",
-      "artist": "MAKKENZIE",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-263504/01-1289499-MAKKENZIE-No%20Te%20Quiero.mp3"
-    },
-    {
-      "id": "merengue-para-el-amor-no-hay-edad-ashley",
-      "name": "Para el amor no hay edad",
-      "artist": "Ashley",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-134928/01-1127171-Ashley%20-Ahley%20%20%20para%20el%20amor%20no%20hay%20edad.mp3"
-    },
-    {
-      "id": "merengue-muevete-drago-y-prince",
-      "name": "Muévete",
-      "artist": "Drago Y Prince",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-137145/01-1143837-Drago%20Y%20Prince-Drago%20_%20Prince%20-%20Muevete%20_Prod.%20By%20Space%20De%20La%20Orbita%20Inc._.mp3"
-    },
-    {
-      "id": "merengue-macana-rodhen-santos",
-      "name": "Macana",
-      "artist": "Rodhen Santos",
-      "genre": "Merengue",
-      "url": "https://archive.org/download/jamendo-129249/08-1084845-Rodhen%20Santos-Macana.mp3"
-    },
-    {
-      "id": "regueton-se-te-ve-bien-neycom",
-      "name": "Se te ve bien",
-      "artist": "NEYCOM",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-627956/01-2306742-PUETO%20PA%20LO%20MIO%20RECORDS-SE%20TE%20VE%20BIEN%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
-    },
-    {
-      "id": "regueton-tentadora-danois",
-      "name": "Tentadora",
-      "artist": "DANOIS",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-595553/01-2235600-DANOIS-Tentadora.mp3"
-    },
-    {
-      "id": "regueton-inconcluso-jhank-b",
-      "name": "Inconcluso",
-      "artist": "Jhank-B",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-617044/01-2283400-Jhank-B-Inconcluso%20-%20Jhank-B.mp3"
-    },
-    {
-      "id": "regueton-dejate-llevar-jorly-di-boy",
-      "name": "Déjate llevar",
-      "artist": "Jorly Di Boy",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-578179/01-2197537-Jorly%20Di%20Boy-Dejate%20Llevar.mp3"
-    },
-    {
-      "id": "regueton-diablona-neycom",
-      "name": "Diablona",
-      "artist": "NEYCOM",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-588683/01-2216048-PUETO%20PA%20LO%20MIO%20RECORDS-DIABLONA%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
-    },
-    {
-      "id": "regueton-mi-pueblo-yendry-mundial",
-      "name": "Mi pueblo",
-      "artist": "Yendry Mundial",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-575804/01-2192377-yendry%20y%20letano-Yendry%20Mundial%20-%20Mi%20Pueblo.mp3"
-    },
-    {
-      "id": "regueton-dime-ranquell-ft-bony-anttra",
-      "name": "Dime",
-      "artist": "Ranquell ft. Bony & Anttra",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-547720/01-2130024-Ctoonzmusic-Dime%20-%20Ranquell%20ft.%20Bony%20_amp_%20Anttra.mp3"
-    },
-    {
-      "id": "regueton-soltera-jhoyking",
-      "name": "Soltera",
-      "artist": "JhoyKing",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-482018/01-1943878-JhoyKing-Soltera.mp3"
-    },
-    {
-      "id": "regueton-mi-cuarto-makkenzie",
-      "name": "Mi cuarto",
-      "artist": "MAKKENZIE",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-453003/01-1881192-MAKKENZIE-Mi%20Cuarto.mp3"
-    },
-    {
-      "id": "regueton-la-factura-deivid-rivera",
-      "name": "La factura",
-      "artist": "Deivid Rivera",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-345041/01-1623850-Deivid%20Rivera-La%20Factura.mp3"
-    },
-    {
-      "id": "regueton-tirame-eso-coco-edward-jay-ft-wanchy-nocturno",
-      "name": "Tírame eso coco",
-      "artist": "Edward Jay ft. Wanchy Nocturno",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-303186/01-1528983-Edward%20Jay-Tirame%20eso%20coco%20ft%20Wanchy%20Nocturno.mp3"
-    },
-    {
-      "id": "regueton-brujeria-anttra-ranquell",
-      "name": "Brujería",
-      "artist": "Anttra & Ranquell",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-216468/01-1371904-Anttra%20_amp_%20Ranquell-Brujeria.mp3"
-    },
-    {
-      "id": "regueton-hasta-abajo-mai-ya",
-      "name": "Hasta abajo",
-      "artist": "Mai-Ya",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-233575/01-1306474-Mai-Ya-Mai-Ya%20-%20Hasta%20Abajo.mp3"
-    },
-    {
-      "id": "regueton-me-gustas-tu-kevinmartinez",
-      "name": "Me gustas tú",
-      "artist": "KevinMartinez",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-213445/01-1287374-KevinMartinez-Me%20gustas%20tu.mp3"
-    },
-    {
-      "id": "regueton-anonimo-los-independientes",
-      "name": "Anónimo",
-      "artist": "Los Independientes",
-      "genre": "Reguetón",
-      "url": "https://archive.org/download/jamendo-130935/01-1097911-Ctoonzmusic-Anonimo.mp3"
-    },
-    {
-      "id": "tecno-holiday-song-shor",
-      "name": "Holiday Song",
-      "artist": "SHOR",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-623766/01-2298751-SHOR-HOLIDAY%20SONG.mp3"
-    },
-    {
-      "id": "tecno-sexy-look-pt-1-play-house",
-      "name": "Sexy Look (Pt. 1)",
-      "artist": "Play House",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-625757/01-2302142-Play%20House-Sexy%20Look%20_Pt.1_.mp3"
-    },
-    {
-      "id": "tecno-a-house-summer-edm-anton-vlasov",
-      "name": "A House Summer EDM",
-      "artist": "Anton Vlasov",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-636619/01-2323265-Anton%20Vlasov-A%20House%20Summer%20EDM.mp3"
-    },
-    {
-      "id": "tecno-disco-jack-jack",
-      "name": "Disco",
-      "artist": "Jack Jack",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-597919/01-2241431-Jack%20Jack-Disco.mp3"
-    },
-    {
-      "id": "tecno-call-your-name-igor-pumphonia",
-      "name": "Call Your Name",
-      "artist": "Igor Pumphonia",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-502052/01-1984966-Igor%20Pumphonia-Igor%20Pumphonia%20-%20Call%20Your%20Name.mp3"
-    },
-    {
-      "id": "tecno-the-last-day-of-summer-sevennotes",
-      "name": "The Last Day of Summer",
-      "artist": "Sevennotes",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-444981/01-1862341-Sevennotes-The%20Last%20Day%20Of%20Summer.mp3"
-    },
-    {
-      "id": "tecno-dance-with-me-infraction",
-      "name": "Dance With Me",
-      "artist": "Infraction",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-456423/01-1888510-Infraction-Dance%20With%20Me.mp3"
-    },
-    {
-      "id": "tecno-gladiator-magnet-n",
-      "name": "Gladiator",
-      "artist": "Magnet N",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-183799/01-1636459-Magnet%20N-Gladiator.mp3"
-    },
-    {
-      "id": "tecno-summer-party-kostia-deep",
-      "name": "Summer Party",
-      "artist": "Kostia Deep",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-325002/01-1458107-Kostia%20Deep-Summer%20Party.mp3"
-    },
-    {
-      "id": "tecno-free-your-spirit-oilboy-s-aftersun",
-      "name": "Free Your Spirit",
-      "artist": "Oilboy's Aftersun",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-157794/01-1334553-Oilboy_s%20Aftersun-Free%20your%20spirit.mp3"
-    },
-    {
-      "id": "tecno-stole-my-heart-french-lolita",
-      "name": "Stole My Heart",
-      "artist": "French Lolita",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-148243/01-1236431-French%20Lolita-Stole%20my%20heart.mp3"
-    },
-    {
-      "id": "tecno-running-man-spill",
-      "name": "Running Man",
-      "artist": "SPILL",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-137158/01-1143987-SPILL-running%20man.mp3"
-    },
-    {
-      "id": "tecno-what-you-feel-hasenchat",
-      "name": "What You Feel",
-      "artist": "Hasenchat",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-128922/02-1082154-Hasenchat-What%20you%20Feel.mp3"
-    },
-    {
-      "id": "tecno-eternity-2010-dj-kubi",
-      "name": "Eternity 2010",
-      "artist": "DJ Kubi",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-209951/01-1206889-DJ%20Kubi-Eternity%202010.mp3"
-    },
-    {
-      "id": "tecno-accidental-inspiration-dj-frankie-holmes",
-      "name": "Accidental Inspiration",
-      "artist": "DJ Frankie Holmes",
-      "genre": "Tecno",
-      "url": "https://archive.org/download/jamendo-153457/01-1287293-DJ%20Frankie%20Holmes-Accidental%20Inspiration.mp3"
-    }
-  ]
+ "version": 4,
+ "updated": "2026-12-29",
+ "songs": [
+  {
+   "id": "dembow-que-se-arme-el-teteo-marshall-aquicci",
+   "name": "Que se arme el teteo",
+   "artist": "Marshall Aquicci",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-634214/01-2319938-PUETO%20PA%20LO%20MIO%20RECORDS-QUE%20SE%20ARME%20EL%20TETEO%20-%20Marshall%20Aquicci%20by%20Pueto%20pa%20lo%20mio%20records.mp3"
+  },
+  {
+   "id": "dembow-hoy-e-vierne-hoy-es-viernes-marshall-aquicci",
+   "name": "Hoy e vierne (Hoy es viernes)",
+   "artist": "Marshall Aquicci",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-634220/01-2319935-PUETO%20PA%20LO%20MIO%20RECORDS-HOY%20E%20VIERNE%20_HOY%20ES%20VIERNES_%20-%20MARSHALL%20AQUICCI.mp3"
+  },
+  {
+   "id": "dembow-no-te-lo-niego-danois",
+   "name": "No te lo niego",
+   "artist": "DANOIS",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-632725/01-2317097-DANOIS-No%20Te%20Lo%20Niego.mp3"
+  },
+  {
+   "id": "dembow-la-fruta-la-yary-rd",
+   "name": "La fruta",
+   "artist": "La Yary RD",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-579257/01-2202237-la%20yary%20rd-LA%20YARY%20RD-%20LA%20FRUTA.mp3"
+  },
+  {
+   "id": "dembow-si-decides-volver-jorly-di-boy",
+   "name": "Si decides volver",
+   "artist": "Jorly Di Boy",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-550840/01-2136683-Jorly%20Di%20Boy-Si%20Decides%20Volver.mp3"
+  },
+  {
+   "id": "dembow-los-benjamins-kali-d-ft-a-one-bufalo-el-fuerte-minor-tunez-y-alberk",
+   "name": "Los Benjamins",
+   "artist": "Kali D ft. A-One, Bufalo El Fuerte, Minor Tunez y Alberk",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/01-2130013-Ctoonzmusic-Los%20Benjamins%20-%20Kali%20D%20ft%20A-one%2C%20Bufalo%20El%20Fuerte%2C%20Minor%20Tunez%20_amp_%20Alberk.mp3"
+  },
+  {
+   "id": "dembow-tiemblalo-minor-tunez-accento-y-soriano",
+   "name": "Tiemblalo",
+   "artist": "Minor Tunez, Accento y Soriano",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/04-2130012-Ctoonzmusic-Tiemblalo%20-%20Minor%20Tunez%2C%20Accento%20_amp_%20Soriano.mp3"
+  },
+  {
+   "id": "dembow-bobo-minor-tunez-ft-papicherry",
+   "name": "Bobo",
+   "artist": "Minor Tunez ft. Papicherry",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/11-2130010-Ctoonzmusic-Bobo%20-%20Minor%20Tunez%20ft%20Papicherry.mp3"
+  },
+  {
+   "id": "dembow-no-te-apeche-accento-y-soriano",
+   "name": "No te apeche",
+   "artist": "Accento y Soriano",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/01-1371417-Various%20Artists-No%20te%20Apeche%20-%20Accento%20_amp_%20Soriano.mp3"
+  },
+  {
+   "id": "dembow-toy-claro-el-cotize",
+   "name": "Toy claro",
+   "artist": "El Cotize",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/03-1371419-Various%20Artists-Toy%20Claro%20-%20El%20Cotize.mp3"
+  },
+  {
+   "id": "dembow-mariajuana-bambam-y-f30",
+   "name": "Mariajuana",
+   "artist": "Bambam y F30",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/05-1371435-Various%20Artists-Mariajuana%20-%20Bambam%20_amp_%20F30.mp3"
+  },
+  {
+   "id": "dembow-la-percha-mr-mj-la-mente",
+   "name": "La percha",
+   "artist": "Mr. MJ La Mente",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/08-1371429-Various%20Artists-La%20Percha%20%20-%20Mr.%20MJ%20La%20Mente.mp3"
+  },
+  {
+   "id": "dembow-abatida-a-one",
+   "name": "Abatida",
+   "artist": "A-One",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/11-1371425-Various%20Artists-Abatida%20-%20A-One.mp3"
+  },
+  {
+   "id": "dembow-celosa-minor-tunez",
+   "name": "Celosa",
+   "artist": "Minor Tunez",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-131371/01-1099092-Ctoonzmusic-Celosa%20-%20Minor%20Tunez%20.mp3"
+  },
+  {
+   "id": "dembow-prende-la-hookah-minor-tunez-ft-jtoonz",
+   "name": "Prende la hookah",
+   "artist": "Minor Tunez ft. Jtoonz",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-131371/02-1099093-Ctoonzmusic-Prende%20La%20Hookah%20-%20Minor%20Tunez%20ft%20Jtoonz%20.mp3"
+  },
+  {
+   "id": "dembow-una-noche-bony",
+   "name": "Una noche",
+   "artist": "Bony",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-300042/01-1558725-Bony-Una%20Noche%20-%20Bony.mp3"
+  },
+  {
+   "id": "dembow-te-llevaste-mi-vida-la-talentosa",
+   "name": "Te llevaste mi vida",
+   "artist": "La Talentosa",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-234893/01-1368896-LA%20TALENTOSA-LA%20TALENTOSA-Te%20llevaste%20Mi%20vida.mp3"
+  },
+  {
+   "id": "dembow-solicitud-de-amistad-lfdg",
+   "name": "Solicitud de amistad",
+   "artist": "LFDG",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-335880/01-1341720-LFDG-LFDG%20-%20SOLICITUD%20DE%20AMISTAD%20_PROD.mp3"
+  },
+  {
+   "id": "bachata-bailando-bachota-random-forros",
+   "name": "Bailando bachota",
+   "artist": "RaNdOm FoRRoS",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-613055/01-2274765-RaNdOm%20FoRRoS-Bailando-Bachota.mp3"
+  },
+  {
+   "id": "bachata-dance-with-me-to-bachata-club-mix-hasenchat",
+   "name": "Dance with me to bachata (Club Mix)",
+   "artist": "Hasenchat",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-565105/01-2167385-Hasenchat-Dance%20With%20Me%20to%20Bachata%20_Club%20Mix_.mp3"
+  },
+  {
+   "id": "bachata-bachata-1-hasenchat",
+   "name": "Bachata 1",
+   "artist": "Hasenchat",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-565105/02-2167382-Hasenchat-Bachata%201.mp3"
+  },
+  {
+   "id": "bachata-bachata-6-hasenchat",
+   "name": "Bachata 6",
+   "artist": "Hasenchat",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-565105/07-2167384-Hasenchat-Bachata%206.mp3"
+  },
+  {
+   "id": "bachata-red-lips-calm-latin-whistle-davide-bozzaro",
+   "name": "Red lips - Calm latin whistle",
+   "artist": "Davide Bozzaro",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-556753/01-2141370-Davide%20Bozzaro-Red%20Lips%20-%20Calm%20Latin%20Whistle.mp3"
+  },
+  {
+   "id": "bachata-quisiera-jean-kamilo",
+   "name": "Quisiera",
+   "artist": "Jean Kamilo",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-503339/01-1987733-JEAN%20%20KAMILO-01-%20Jean%20Kamilo%20-%20Quisera.mp3"
+  },
+  {
+   "id": "bachata-ahora-no-jean-kamilo",
+   "name": "Ahora no",
+   "artist": "Jean Kamilo",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-503334/01-1987730-JEAN%20%20KAMILO-03%20-%20Jean%20Kamilo%20-%20%20Ahora%20No.mp3"
+  },
+  {
+   "id": "bachata-yo-sin-ti-jean-kamilo",
+   "name": "Yo sin ti",
+   "artist": "Jean Kamilo",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-503333/01-1987760-JEAN%20%20KAMILO-05%20-%20Jean%20Kamilo%20-%20Yo%20Sin%20Ti.mp3"
+  },
+  {
+   "id": "bachata-un-coraz-n-enamorado-jean-kamilo",
+   "name": "Un corazón enamorado",
+   "artist": "Jean Kamilo",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-503337/01-1987732-JEAN%20%20KAMILO-07%20-%20Jean%20Kamilo%20-%20%20Un%20Corazon%20Enamorado.mp3"
+  },
+  {
+   "id": "bachata-m-s-que-amar-jean-kamilo",
+   "name": "Más que amar",
+   "artist": "Jean Kamilo",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-503331/01-1987755-JEAN%20%20KAMILO-09%20-%20Jean%20Kamilo%20-%20%20Mas%20Que%20Amar.mp3"
+  },
+  {
+   "id": "bachata-ahora-dices-t-jean-kamilo",
+   "name": "Ahora dices tú",
+   "artist": "Jean Kamilo",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-503336/01-1987731-JEAN%20%20KAMILO-10%20-%20Jean%20Kamilo%20-%20%20Ahora%20Dices%20Tu.mp3"
+  },
+  {
+   "id": "bachata-under-the-hot-sun-nargo",
+   "name": "Under the hot sun",
+   "artist": "Nargo",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-493063/01-1967941-Nargo-Under%20the%20Hot%20Sun.mp3"
+  },
+  {
+   "id": "bachata-antes-de-irte-martin-doriand",
+   "name": "Antes de irte",
+   "artist": "Martin Doriand",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-329305/01-1738741-Martin%20Doriand-Antes%20de%20irte.mp3"
+  },
+  {
+   "id": "bachata-est-s-ah-mario-el-remitente",
+   "name": "Estás ahí",
+   "artist": "Mario El Remitente",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-288233/01-1546602-Mario%20El%20Remitente-Estas%20Ahi.mp3"
+  },
+  {
+   "id": "bachata-bachata-al-chiaro-di-luna-mbesil",
+   "name": "Bachata al chiaro di luna",
+   "artist": "Mbesil",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-284020/01-1606502-Mbesil-2_Bachata_al_chiaro_di_luna_.mp3"
+  },
+  {
+   "id": "bachata-improvvisazione-bachata-piero-b",
+   "name": "Improvvisazione bachata",
+   "artist": "Piero B.",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-316597/01-1434161-Piero%20B.-Improvvisazione%20Bachata.mp3"
+  },
+  {
+   "id": "bachata-perd-n-y-olvido-victor-chris",
+   "name": "Perdón y olvido",
+   "artist": "Victor & Chris",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-125325/01-1061736-Victor%20_%20Chris-Perdon_Y_olvido.mp3"
+  },
+  {
+   "id": "bachata-la-vida-nos-sonr-e-ashley",
+   "name": "La vida nos sonríe",
+   "artist": "Ashley",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-121729/03-1033937-Ashley%20-Ashley%20La%20Vida%20Nos%20Sonrie.mp3"
+  },
+  {
+   "id": "salsa-salsa-de-marivos-alain-caylus",
+   "name": "Salsa de marivos",
+   "artist": "Alain Caylus",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-633352/01-2318581-Alain%20Caylus-SALSA%20DE%20MARIVOS.mp3"
+  },
+  {
+   "id": "salsa-esperando-a-mar-a-manuelo-co",
+   "name": "Esperando a María",
+   "artist": "Manuelo & Co.",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-633131/01-2318140-Manuelo%20_amp_%20Co.-Esperando%20a%20Maria.mp3"
+  },
+  {
+   "id": "salsa-soy-boricua-rewel-acosta-rivera",
+   "name": "Soy boricua",
+   "artist": "Rewel Acosta Rivera",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-597449/01-2240554-Rewel%20Acosta%20Rivera-04%20SOY%20BORICUA.mp3"
+  },
+  {
+   "id": "salsa-la-lavandera-en-el-r-o-rewel-acosta-rivera",
+   "name": "La lavandera en el río",
+   "artist": "Rewel Acosta Rivera",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-595091/03-2235888-Rewel%20Acosta%20Rivera-01%20LA%20LAVANDERA%20EN%20EL%20RIO.mp3"
+  },
+  {
+   "id": "salsa-tu-ltima-canci-n-duro-mambo",
+   "name": "Tu última canción",
+   "artist": "DURO MAMBO",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-572031/01-2184749-DURO%20MAMBO-TU%20ULTIMA%20CANCION.mp3"
+  },
+  {
+   "id": "salsa-dios-bendiga-nuestro-amor-duro-mambo",
+   "name": "Dios bendiga nuestro amor",
+   "artist": "DURO MAMBO",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-572032/01-2184750-DURO%20MAMBO-DIOS%20BENDIGA%20NUESTRO%20AMOR.mp3"
+  },
+  {
+   "id": "salsa-dancing-in-the-rhythm-of-salsa-hasenchat",
+   "name": "Dancing in the rhythm of salsa",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/01-2167823-Hasenchat-Dancing%20in%20the%20Rhythm%20of%20Salsa.mp3"
+  },
+  {
+   "id": "salsa-salsa-love-hasenchat",
+   "name": "Salsa love",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/02-2167830-Hasenchat-Salsa%20Love.mp3"
+  },
+  {
+   "id": "salsa-outgoing-shoes-jazzaria",
+   "name": "Outgoing shoes",
+   "artist": "Jazzaria",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-479773/01-1938681-Jazzaria-Outgoing%20Shoes.mp3"
+  },
+  {
+   "id": "salsa-salsero-mu-vete-jazzaria",
+   "name": "Salsero muévete",
+   "artist": "Jazzaria",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-461597/01-1899396-Jazzaria-Salsero%20Muevete.mp3"
+  },
+  {
+   "id": "salsa-salsa-dee-yan-key",
+   "name": "Salsa",
+   "artist": "Dee Yan-Key",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-395576/01-1702379-Dee%20Yan-Key-salsa.mp3"
+  },
+  {
+   "id": "salsa-latin-salsa-gegedemusicproduction",
+   "name": "Latin salsa",
+   "artist": "gegedemusicproduction",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-251703/01-1689641-gegedemusicproduction-Latin%20Salsa.mp3"
+  },
+  {
+   "id": "salsa-seguir-viviendo-harveys",
+   "name": "Seguir viviendo",
+   "artist": "Harveys",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168168/02-1446360-Harveys-Seguir%20viviendo.mp3"
+  },
+  {
+   "id": "salsa-enti-ndeme-harveys",
+   "name": "Entiéndeme",
+   "artist": "Harveys",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168168/06-1446346-Harveys-Entiendeme.mp3"
+  },
+  {
+   "id": "salsa-reg-lame-una-noche-jan-y-su-son-latino",
+   "name": "Regálame una noche",
+   "artist": "Jan y Su Son Latino",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-169133/01-1456856-Jan%20y%20Su%20Son%20Latino-Jan%20Acendra%20Y%20Su%20Son%20Latino%20-%20Regalame%20Una%20Noche.mp3"
+  },
+  {
+   "id": "salsa-rec-clate-evap-rate-rema-que-aqu-no-pican-los-cuban-boys",
+   "name": "Recíclate, evapórate, rema que aquí no pican",
+   "artist": "Los Cuban Boys",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-217102/01-1389077-Los%20Cuban%20Boys-Reciclate%2C%20evaporate%2C%20Rema%20que%20aqui%20no%20pican.mp3"
+  },
+  {
+   "id": "salsa-salsa-hits-golden-boy-fospassin",
+   "name": "Salsa hits",
+   "artist": "Golden Boy (Fospassin)",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-316014/01-1268564-Golden%20Boy%20_Fospassin_-Salsa%20Hits.mp3"
+  },
+  {
+   "id": "salsa-let-s-dance-salsa-golden-boy-fospassin",
+   "name": "Let's dance salsa",
+   "artist": "Golden Boy (Fospassin)",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-305126/01-1268558-Golden%20Boy%20_Fospassin_-Let_s%20dance%20Salsa.mp3"
+  },
+  {
+   "id": "t-pico-el-acorde-n-ta-prend-o-pueto-pa-lo-m-o-records",
+   "name": "El acordeón ta prendío",
+   "artist": "Pueto Pa Lo Mío Records",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-634222/01-2319934-PUETO%20PA%20LO%20MIO%20RECORDS-EL%20ACORDEON%20TA%20PRENDIO%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
+  },
+  {
+   "id": "t-pico-su-ltame-pueto-pa-lo-m-o-records-ft-emfive",
+   "name": "Suéltame",
+   "artist": "Pueto Pa Lo Mío Records ft. EMFIVE",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-604043/01-2255286-PUETO%20PA%20LO%20MIO%20RECORDS-SUELTAME%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20EMFIVE.mp3"
+  },
+  {
+   "id": "t-pico-dime-si-t-quieres-pueto-pa-lo-m-o-records-ft-emfive",
+   "name": "Dime si tú quieres",
+   "artist": "Pueto Pa Lo Mío Records ft. EMFIVE",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-601402/01-2248464-PUETO%20PA%20LO%20MIO%20RECORDS-DIME%20SI%20TU%20QUIERES%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20EMFIVE.mp3"
+  },
+  {
+   "id": "t-pico-te-dej-lo-cualto-versi-n-mambo-pueto-pa-lo-m-o-records-ft-neycom",
+   "name": "Te dejé lo cualto (versión mambo)",
+   "artist": "Pueto Pa Lo Mío Records ft. NEYCOM",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-581717/01-2207786-PUETO%20PA%20LO%20MIO%20RECORDS-TE%20DEJE%20LO%20CUALTO%20_Version%20Mambo_%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
+  },
+  {
+   "id": "t-pico-bolol-makkenzie",
+   "name": "Bololó",
+   "artist": "MAKKENZIE",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-584122/01-2212257-MAKKENZIE-BOLOLO.mp3"
+  },
+  {
+   "id": "t-pico-el-bobo-duro-mambo",
+   "name": "El bobo",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-476300/01-1930282-DURO%20MAMBO-DURO%20%20MAMBO%20-EL%20BOBO.mp3"
+  },
+  {
+   "id": "t-pico-la-farsante-calipso-orquesta",
+   "name": "La farsante",
+   "artist": "Calipso Orquesta",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-259956/01-1647688-Calipso%20Orquesta-LA%20FARSANTE-%20CALIPSO%20ORQUESTA.mp3"
+  },
+  {
+   "id": "t-pico-la-mo-a-duro-mambo",
+   "name": "La moña",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-328666/01-1499746-DURO%20MAMBO-La%20Mon_a%20-%20Duro%20Mambo%20_merengue%20-%20mambo%20-%20latin%20-%20salsa_.mp3"
+  },
+  {
+   "id": "t-pico-mambo-y-swing-duro-mambo",
+   "name": "Mambo y swing",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-316564/01-1426798-DURO%20MAMBO-DURO%20MAMBO%20-%20MAMBO%20Y%20SWING.mp3"
+  },
+  {
+   "id": "t-pico-luna-duro-mambo",
+   "name": "Luna",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-314152/01-1426797-DURO%20MAMBO-DURO%20MAMBO%20-%20LUNA.mp3"
+  },
+  {
+   "id": "t-pico-morena-giovanny",
+   "name": "Morena",
+   "artist": "Giovanny",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-247555/01-1413255-Giovanny-Morena.mp3"
+  },
+  {
+   "id": "t-pico-mami-chula-duro-mambo",
+   "name": "Mami chula",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-270839/01-1333615-DURO%20MAMBO-MAMI%20CHULA.mp3"
+  },
+  {
+   "id": "t-pico-el-mereng-n-rodhen-santos",
+   "name": "El merengón",
+   "artist": "Rodhen Santos",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-129249/01-1084838-Rodhen%20Santos-El%20Merengon.mp3"
+  },
+  {
+   "id": "t-pico-juanita-morel-rodhen-santos",
+   "name": "Juanita Morel",
+   "artist": "Rodhen Santos",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-129249/02-1084839-Rodhen%20Santos-Juanita%20Morel.mp3"
+  },
+  {
+   "id": "t-pico-el-jincao-rodhen-santos",
+   "name": "El jincao",
+   "artist": "Rodhen Santos",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-129249/04-1084841-Rodhen%20Santos-El%20Jincao.mp3"
+  },
+  {
+   "id": "t-pico-la-parranda-rodhen-santos",
+   "name": "La parranda",
+   "artist": "Rodhen Santos",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-129249/06-1084843-Rodhen%20Santos-La%20Parranda.mp3"
+  },
+  {
+   "id": "t-pico-le-a-rodhen-santos",
+   "name": "Leña",
+   "artist": "Rodhen Santos",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-129249/10-1084847-Rodhen%20Santos-Lena.mp3"
+  },
+  {
+   "id": "t-pico-esc-chame-hijo-oscar-silva",
+   "name": "Escúchame hijo",
+   "artist": "Oscar Silva",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-115705/01-982295-Oscar%20Silva-Escuchame%20Hijo.mp3"
+  },
+  {
+   "id": "mambo-manana-te-quiero-alain-caylus",
+   "name": "Mañana te quiero",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-634488/01-2320304-Alain%20Caylus-MANANA%20TE%20QUIERO.mp3"
+  },
+  {
+   "id": "mambo-mambo-reggaeton-nikproteus",
+   "name": "Mambo reggaeton",
+   "artist": "nikproteus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-631358/01-2314233-nikproteus-mambo%20reggaeton.mp3"
+  },
+  {
+   "id": "mambo-el-rumbero-duro-mambo",
+   "name": "El rumbero",
+   "artist": "DURO MAMBO",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-332230/01-1647439-DURO%20MAMBO-EL%20RUMBERO%20-%20DURO%20MAMBO%20_merengue%20-%20mambo%20-%20latin%20-%20salsa_.mp3"
+  },
+  {
+   "id": "mambo-levente-los-intokables-del-reggaeton",
+   "name": "Levente",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-224736/01-1644220-Los%20Intokables%20del%20reggaeton-Levente%20_Los%20Intokables_.mp3"
+  },
+  {
+   "id": "mambo-que-me-lo-suenen-los-intokables-del-reggaeton",
+   "name": "Que me lo suenen",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-273716/01-1644276-Los%20Intokables%20del%20reggaeton-Que%20me%20lo%20suenen.mp3"
+  },
+  {
+   "id": "mambo-bailasalsa-suono-matrice",
+   "name": "Bailasalsa",
+   "artist": "suono matrice",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-355340/01-1584242-suono%20matrice-BAILASALSA-%20mp3.mp3"
+  },
+  {
+   "id": "mambo-mambo-de-la-noche-jazzaria",
+   "name": "Mambo de la noche",
+   "artist": "Jazzaria",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-386224/01-1704511-Jazzaria-Mambo%20de%20la%20Noche.mp3"
+  },
+  {
+   "id": "mambo-sangre-latina-dan-arlov",
+   "name": "Sangre latina",
+   "artist": "Dan Arlov",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-258245/01-1506697-Dan%20Arlov-dan_arlov___sangre_latina.mp3"
+  },
+  {
+   "id": "mambo-levanta-la-copa-codigo-d",
+   "name": "Levanta la copa",
+   "artist": "Codigo d",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-215056/01-1333399-Codigo%20d-LEVANTA%20LA%20COPA.mp3"
+  },
+  {
+   "id": "mambo-espero-jakob-mx",
+   "name": "Espero",
+   "artist": "Jakob MX",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-295015/01-1311307-Jakob%20MX-Espero.mp3"
+  },
+  {
+   "id": "mambo-dame-pica-pollo-version-mambo-duro-mambo",
+   "name": "Dame pica pollo (versión mambo)",
+   "artist": "DURO MAMBO",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-255136/01-1271654-DURO%20MAMBO-DURO%20MAMBO%20-%20DAME%20PICA%20POLLO%20_mambo%20version_.mp3"
+  },
+  {
+   "id": "mambo-el-sentimiento-duro-mambo",
+   "name": "El sentimiento",
+   "artist": "DURO MAMBO",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-230639/01-1186257-DURO%20MAMBO-DURO%20MAMBO%20-%20EL%20SENTIMIENTO%20Prod.%20Marshall%20Aquicci.mp3"
+  },
+  {
+   "id": "mambo-moonlight-club-lele-rambelli",
+   "name": "Moonlight Club",
+   "artist": "LELE RAMBELLI",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-340905/01-1223910-LELE%20RAMBELLI-Moonlight%20Club.mp3"
+  },
+  {
+   "id": "mambo-vamos-pal-agua-alejandro-ft-adrian-gill-eli",
+   "name": "Vamos pal agua",
+   "artist": "Alejandro ft. Adrian Gill & Eli",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-128148/01-1075886-JohannMusic-Vamos%20pal%20agua%20-%20Alejandro%20FT.%20Adrian%20Gill%20_%20Eli.mp3"
+  },
+  {
+   "id": "mambo-2cusco4pisco-cup-pusta",
+   "name": "2Cusco4Pisco",
+   "artist": "Cup Pusta",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-384746/01-1734210-Cup%20Pusta-2Cusco4Pisco.mp3"
+  },
+  {
+   "id": "merengue-victoria-victoria-musichouse77",
+   "name": "Victoria Victoria",
+   "artist": "MusicHouse77",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-613626/01-2275908-MusicHouse77-Victoria%20Victoria%20-%20MUSICHOUSE77.mp3"
+  },
+  {
+   "id": "merengue-brillando-sotto-il-sole-yoly-garcia",
+   "name": "Brillando sotto il sole",
+   "artist": "Yoly Garcia",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-525495/01-2040641-Yoly%20Garcia-Brillando%20sotto%20il%20sole.mp3"
+  },
+  {
+   "id": "merengue-me-voy-jean-kamilo",
+   "name": "Me voy",
+   "artist": "Jean Kamilo",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-503338/01-1987754-JEAN%20%20KAMILO-06%20-%20Jean%20Kamilo%20-%20Me%20Voy.mp3"
+  },
+  {
+   "id": "merengue-a-esa-merengue-jean-kamilo",
+   "name": "A esa (merengue)",
+   "artist": "Jean Kamilo",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-503330/01-1987753-JEAN%20%20KAMILO-04%20-%20Jean%20Kamilo%20-%20A%20Esa%20-Merengue.mp3"
+  },
+  {
+   "id": "merengue-sigo-sufriendo-kingyea",
+   "name": "Sigo sufriendo",
+   "artist": "KingYea",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-274729/01-1759939-KingYea-05%20SIGO%20SUFRIENDO%20KingYea.mp3"
+  },
+  {
+   "id": "merengue-tamo-alante-los-intokables-del-reggaeton",
+   "name": "Tamo alante",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-240136/01-1644233-Los%20Intokables%20del%20reggaeton-Tamo%20alante%20_Los%20Intokables_.mp3"
+  },
+  {
+   "id": "merengue-usted-calipso-orquesta",
+   "name": "Usted",
+   "artist": "Calipso Orquesta",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-284311/01-1647692-Calipso%20Orquesta-USTED-%20CALIPSO%20ORQUESTA.mp3"
+  },
+  {
+   "id": "merengue-egoismo-calipso-orquesta",
+   "name": "Egoísmo",
+   "artist": "Calipso Orquesta",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-240200/01-1647686-Calipso%20Orquesta-EGOISMO-%20CALIPSO%20ORQUESTA.mp3"
+  },
+  {
+   "id": "merengue-parrando-en-carnaval-calipso-orquesta",
+   "name": "Parrando en carnaval",
+   "artist": "Calipso Orquesta",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-293136/01-1648371-Calipso%20Orquesta-PARRANDO%20EN%20CARNAVAL.mp3"
+  },
+  {
+   "id": "merengue-la-morena-duro-mambo",
+   "name": "La morena",
+   "artist": "DURO MAMBO",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-311560/01-1426796-DURO%20MAMBO-DURO%20MAMBO%20-%20LA%20MORENA.mp3"
+  },
+  {
+   "id": "merengue-eto-e-pa-baila-duro-mambo",
+   "name": "Eto e pa baila",
+   "artist": "DURO MAMBO",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-299321/01-1426791-DURO%20MAMBO-ETO%20E%20PA%20BAILA.mp3"
+  },
+  {
+   "id": "merengue-no-te-quiero-makkenzie",
+   "name": "No te quiero",
+   "artist": "MAKKENZIE",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-263504/01-1289499-MAKKENZIE-No%20Te%20Quiero.mp3"
+  },
+  {
+   "id": "merengue-para-el-amor-no-hay-edad-ashley",
+   "name": "Para el amor no hay edad",
+   "artist": "Ashley",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-134928/01-1127171-Ashley%20-Ahley%20%20%20para%20el%20amor%20no%20hay%20edad.mp3"
+  },
+  {
+   "id": "merengue-muevete-drago-y-prince",
+   "name": "Muévete",
+   "artist": "Drago Y Prince",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-137145/01-1143837-Drago%20Y%20Prince-Drago%20_%20Prince%20-%20Muevete%20_Prod.%20By%20Space%20De%20La%20Orbita%20Inc._.mp3"
+  },
+  {
+   "id": "merengue-macana-rodhen-santos",
+   "name": "Macana",
+   "artist": "Rodhen Santos",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-129249/08-1084845-Rodhen%20Santos-Macana.mp3"
+  },
+  {
+   "id": "regueton-se-te-ve-bien-neycom",
+   "name": "Se te ve bien",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-627956/01-2306742-PUETO%20PA%20LO%20MIO%20RECORDS-SE%20TE%20VE%20BIEN%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
+  },
+  {
+   "id": "regueton-tentadora-danois",
+   "name": "Tentadora",
+   "artist": "DANOIS",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-595553/01-2235600-DANOIS-Tentadora.mp3"
+  },
+  {
+   "id": "regueton-inconcluso-jhank-b",
+   "name": "Inconcluso",
+   "artist": "Jhank-B",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-617044/01-2283400-Jhank-B-Inconcluso%20-%20Jhank-B.mp3"
+  },
+  {
+   "id": "regueton-dejate-llevar-jorly-di-boy",
+   "name": "Déjate llevar",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-578179/01-2197537-Jorly%20Di%20Boy-Dejate%20Llevar.mp3"
+  },
+  {
+   "id": "regueton-diablona-neycom",
+   "name": "Diablona",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-588683/01-2216048-PUETO%20PA%20LO%20MIO%20RECORDS-DIABLONA%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
+  },
+  {
+   "id": "regueton-mi-pueblo-yendry-mundial",
+   "name": "Mi pueblo",
+   "artist": "Yendry Mundial",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-575804/01-2192377-yendry%20y%20letano-Yendry%20Mundial%20-%20Mi%20Pueblo.mp3"
+  },
+  {
+   "id": "regueton-dime-ranquell-ft-bony-anttra",
+   "name": "Dime",
+   "artist": "Ranquell ft. Bony & Anttra",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-547720/01-2130024-Ctoonzmusic-Dime%20-%20Ranquell%20ft.%20Bony%20_amp_%20Anttra.mp3"
+  },
+  {
+   "id": "regueton-soltera-jhoyking",
+   "name": "Soltera",
+   "artist": "JhoyKing",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-482018/01-1943878-JhoyKing-Soltera.mp3"
+  },
+  {
+   "id": "regueton-mi-cuarto-makkenzie",
+   "name": "Mi cuarto",
+   "artist": "MAKKENZIE",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-453003/01-1881192-MAKKENZIE-Mi%20Cuarto.mp3"
+  },
+  {
+   "id": "regueton-la-factura-deivid-rivera",
+   "name": "La factura",
+   "artist": "Deivid Rivera",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-345041/01-1623850-Deivid%20Rivera-La%20Factura.mp3"
+  },
+  {
+   "id": "regueton-tirame-eso-coco-edward-jay-ft-wanchy-nocturno",
+   "name": "Tírame eso coco",
+   "artist": "Edward Jay ft. Wanchy Nocturno",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-303186/01-1528983-Edward%20Jay-Tirame%20eso%20coco%20ft%20Wanchy%20Nocturno.mp3"
+  },
+  {
+   "id": "regueton-brujeria-anttra-ranquell",
+   "name": "Brujería",
+   "artist": "Anttra & Ranquell",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-216468/01-1371904-Anttra%20_amp_%20Ranquell-Brujeria.mp3"
+  },
+  {
+   "id": "regueton-hasta-abajo-mai-ya",
+   "name": "Hasta abajo",
+   "artist": "Mai-Ya",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-233575/01-1306474-Mai-Ya-Mai-Ya%20-%20Hasta%20Abajo.mp3"
+  },
+  {
+   "id": "regueton-me-gustas-tu-kevinmartinez",
+   "name": "Me gustas tú",
+   "artist": "KevinMartinez",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-213445/01-1287374-KevinMartinez-Me%20gustas%20tu.mp3"
+  },
+  {
+   "id": "regueton-anonimo-los-independientes",
+   "name": "Anónimo",
+   "artist": "Los Independientes",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-130935/01-1097911-Ctoonzmusic-Anonimo.mp3"
+  },
+  {
+   "id": "tecno-holiday-song-shor",
+   "name": "Holiday Song",
+   "artist": "SHOR",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-623766/01-2298751-SHOR-HOLIDAY%20SONG.mp3"
+  },
+  {
+   "id": "tecno-sexy-look-pt-1-play-house",
+   "name": "Sexy Look (Pt. 1)",
+   "artist": "Play House",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-625757/01-2302142-Play%20House-Sexy%20Look%20_Pt.1_.mp3"
+  },
+  {
+   "id": "tecno-a-house-summer-edm-anton-vlasov",
+   "name": "A House Summer EDM",
+   "artist": "Anton Vlasov",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-636619/01-2323265-Anton%20Vlasov-A%20House%20Summer%20EDM.mp3"
+  },
+  {
+   "id": "tecno-disco-jack-jack",
+   "name": "Disco",
+   "artist": "Jack Jack",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-597919/01-2241431-Jack%20Jack-Disco.mp3"
+  },
+  {
+   "id": "tecno-call-your-name-igor-pumphonia",
+   "name": "Call Your Name",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-502052/01-1984966-Igor%20Pumphonia-Igor%20Pumphonia%20-%20Call%20Your%20Name.mp3"
+  },
+  {
+   "id": "tecno-the-last-day-of-summer-sevennotes",
+   "name": "The Last Day of Summer",
+   "artist": "Sevennotes",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-444981/01-1862341-Sevennotes-The%20Last%20Day%20Of%20Summer.mp3"
+  },
+  {
+   "id": "tecno-dance-with-me-infraction",
+   "name": "Dance With Me",
+   "artist": "Infraction",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-456423/01-1888510-Infraction-Dance%20With%20Me.mp3"
+  },
+  {
+   "id": "tecno-gladiator-magnet-n",
+   "name": "Gladiator",
+   "artist": "Magnet N",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-183799/01-1636459-Magnet%20N-Gladiator.mp3"
+  },
+  {
+   "id": "tecno-summer-party-kostia-deep",
+   "name": "Summer Party",
+   "artist": "Kostia Deep",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-325002/01-1458107-Kostia%20Deep-Summer%20Party.mp3"
+  },
+  {
+   "id": "tecno-free-your-spirit-oilboy-s-aftersun",
+   "name": "Free Your Spirit",
+   "artist": "Oilboy's Aftersun",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-157794/01-1334553-Oilboy_s%20Aftersun-Free%20your%20spirit.mp3"
+  },
+  {
+   "id": "tecno-stole-my-heart-french-lolita",
+   "name": "Stole My Heart",
+   "artist": "French Lolita",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-148243/01-1236431-French%20Lolita-Stole%20my%20heart.mp3"
+  },
+  {
+   "id": "tecno-running-man-spill",
+   "name": "Running Man",
+   "artist": "SPILL",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-137158/01-1143987-SPILL-running%20man.mp3"
+  },
+  {
+   "id": "tecno-what-you-feel-hasenchat",
+   "name": "What You Feel",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-128922/02-1082154-Hasenchat-What%20you%20Feel.mp3"
+  },
+  {
+   "id": "tecno-eternity-2010-dj-kubi",
+   "name": "Eternity 2010",
+   "artist": "DJ Kubi",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-209951/01-1206889-DJ%20Kubi-Eternity%202010.mp3"
+  },
+  {
+   "id": "tecno-accidental-inspiration-dj-frankie-holmes",
+   "name": "Accidental Inspiration",
+   "artist": "DJ Frankie Holmes",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-153457/01-1287293-DJ%20Frankie%20Holmes-Accidental%20Inspiration.mp3"
+  },
+  {
+   "id": "tipico-anamile-duro-mambo",
+   "name": "Anamile",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-568405/01-2176156-DURO%20MAMBO-ANAMILE%20-%20DURO%20MAMBO.mp3"
+  },
+  {
+   "id": "tipico-son-caliente-duro-mambo",
+   "name": "Son caliente",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-485527/01-1949055-DURO%20MAMBO-DURO%20MAMBO%20-%20%20SON%20CALIENTE.mp3"
+  },
+  {
+   "id": "tipico-yo-no-quiero-casarme-duro-mambo",
+   "name": "Yo no quiero casarme",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-334110/01-1787054-DURO%20MAMBO-YO%20NO%20QUIERO%20CASARME%20-%20DURO%20MAMBO%20_SALSA%20-%20merengue%20-%20mambo%20-%20latin%20-%20salsa_.mp3"
+  },
+  {
+   "id": "tipico-a-ritmo-e-lo-cuero-duro-mambo",
+   "name": "A ritmo e' lo cuero",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-330626/01-1620308-DURO%20MAMBO-A%20RITMO%20E%20LO%20CUERO%20-%20%20DURO%20MAMBO%20_merengue%20-%20mambo%20-%20latin%20-%20salsa_.mp3"
+  },
+  {
+   "id": "tipico-mi-salsa-tiene-melao-duro-mambo",
+   "name": "Mi salsa tiene melao",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-326921/01-1495218-DURO%20MAMBO-MI%20SALSA%20TIENE%20MELAO.mp3"
+  },
+  {
+   "id": "tipico-ya-yo-no-vuelvo-a-creer-duro-mambo",
+   "name": "Ya yo no vuelvo a creer",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-324910/01-1426803-DURO%20MAMBO-DURO%20MAMBO%20-%20YA%20YO%20NO%20VUELVO%20A%20CREER.mp3"
+  },
+  {
+   "id": "tipico-dame-un-chin-duro-mambo",
+   "name": "Dame un chin",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-291747/01-1426789-DURO%20MAMBO-DURO%20MAMBO%20-%20DAME%20UN%20CHIN.mp3"
+  },
+  {
+   "id": "tipico-que-buena-que-esta-duro-mambo",
+   "name": "Qué buena que está",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-323001/01-1426802-DURO%20MAMBO-DURO%20MAMBO%20-%20QUE%20BUENA%20QUE%20ESTA.mp3"
+  },
+  {
+   "id": "tipico-mami-tu-ta-duro-mambo",
+   "name": "Mami tú ta",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-318835/01-1426799-DURO%20MAMBO-DURO%20MAMBO%20-%20MAMI%20TU%20TA.mp3"
+  },
+  {
+   "id": "tipico-el-toston-duro-mambo",
+   "name": "El tostón",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-295676/01-1426790-DURO%20MAMBO-DURO%20MAMBO%20-%20EL%20TOSTON.mp3"
+  },
+  {
+   "id": "tipico-kefu-yin-duro-mambo",
+   "name": "Kefu yin",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-208772/01-1183145-DURO%20MAMBO-DURO%20MAMBO%20-%20KEFU%20YIN%20Prod%20by%20Marshall%20Aquicci.mp3"
+  },
+  {
+   "id": "tipico-si-no-le-contesto-duro-mambo",
+   "name": "Si no le contesto",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-145303/03-1209912-DURO%20MAMBO-5%20%20DURO%20MAMBO%20-%20SI%20NO%20LE%20CONTESTO.mp3"
+  },
+  {
+   "id": "tipico-el-sentimiento-version-salsa-duro-mambo",
+   "name": "El sentimiento (versión salsa)",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-145303/05-1209911-DURO%20MAMBO-4%20DURO%20MAMBO%20-%20EL%20SENTIMIENTO%20_SALSA%20VERSION_.mp3"
+  },
+  {
+   "id": "tipico-las-mujeres-modernas-duro-mambo",
+   "name": "Las mujeres modernas",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-145303/06-1209913-DURO%20MAMBO-6%20DURO%20MAMBO%20-%20LAS%20MUJERES%20MODERNAS.mp3"
+  },
+  {
+   "id": "tipico-se-que-te-dijeron-duro-mambo",
+   "name": "Sé que te dijeron",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-145303/07-1209908-DURO%20MAMBO-2%20DURO%20MAMBO%20-%20SE%20QUE%20TE%20DIJERON.mp3"
+  },
+  {
+   "id": "tipico-acabando-duro-mambo",
+   "name": "Acabando",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-145303/08-1209916-DURO%20MAMBO-7%20DURO%20MAMBO%20-%20ACABANDO.mp3"
+  },
+  {
+   "id": "tipico-el-control-duro-mambo",
+   "name": "El control",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-145303/10-1209918-DURO%20MAMBO-11%20DURO%20MAMBO%20-%20EL%20CONTROL.mp3"
+  },
+  {
+   "id": "tipico-arrasando-duro-mambo",
+   "name": "Arrasando",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-145303/11-1209915-DURO%20MAMBO-9%20DURO%20MAMBO%20-%20ARRASANDO.mp3"
+  },
+  {
+   "id": "tipico-baila-duro-mambo",
+   "name": "Baila",
+   "artist": "DURO MAMBO",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-145303/12-1209917-DURO%20MAMBO-10%20DURO%20MAMBO%20-%20BAILA.mp3"
+  },
+  {
+   "id": "tipico-piel-canela-calipso-orquesta",
+   "name": "Piel canela",
+   "artist": "Calipso Orquesta",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-273749/01-1647690-Calipso%20Orquesta-PIEL%20CANELA-%20CALIPSO%20ORQUESTA.mp3"
+  },
+  {
+   "id": "tipico-llanerazo-calipso-orquesta",
+   "name": "Llanerazo",
+   "artist": "Calipso Orquesta",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-267366/01-1647689-Calipso%20Orquesta-LLANERAZO-%20CALIPSO%20ORQUESTA.mp3"
+  },
+  {
+   "id": "tipico-ya-no-le-camino-mas-calipso-orquesta",
+   "name": "Ya no le camino más",
+   "artist": "Calipso Orquesta",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-288902/01-1647693-Calipso%20Orquesta-YA%20NO%20LE%20CAMINO%20MAS-%20CALIPSO%20ORQUESTA.mp3"
+  },
+  {
+   "id": "tipico-una-casita-bella-calipso-orquesta",
+   "name": "Una casita bella",
+   "artist": "Calipso Orquesta",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-279294/01-1647691-Calipso%20Orquesta-UNA%20CASITA%20BELLA-%20CALIPSO%20ORQUESTA.mp3"
+  },
+  {
+   "id": "tipico-en-carne-viva-calipso-orquesta",
+   "name": "En carne viva",
+   "artist": "Calipso Orquesta",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-251055/01-1647687-Calipso%20Orquesta-EN%20CARNE%20VIVA-%20CALIPSO%20ORQUESTA.mp3"
+  },
+  {
+   "id": "tipico-hombre-de-mil-caminos-calipso-orquesta",
+   "name": "Hombre de mil caminos",
+   "artist": "Calipso Orquesta",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-224842/01-1647685-Calipso%20Orquesta-HOMBRE%20DE%20MIL%20CAMINOS.mp3"
+  },
+  {
+   "id": "tipico-macana-las-aguilas-rodhen-santos",
+   "name": "Macana Las Águilas",
+   "artist": "Rodhen Santos",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-129249/03-1084840-Rodhen%20Santos-MACANA%20LAS%20AGUILAS.mp3"
+  },
+  {
+   "id": "tipico-salve-los-prado-rodhen-santos",
+   "name": "Salve los Prado",
+   "artist": "Rodhen Santos",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-129249/13-1084850-Rodhen%20Santos-Salve%20Los%20Prado.mp3"
+  },
+  {
+   "id": "tipico-aquel-instante-oscar-silva",
+   "name": "Aquel instante",
+   "artist": "Oscar Silva",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-115705/02-982293-Oscar%20Silva-Aquel%20Instante.mp3"
+  },
+  {
+   "id": "tipico-clavel-rojo-oscar-silva",
+   "name": "Clavel rojo",
+   "artist": "Oscar Silva",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-115705/03-982294-Oscar%20Silva-Clavel%20Rojo.mp3"
+  },
+  {
+   "id": "mambo-i-hope-ever-alain-caylus",
+   "name": "I hope ever",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-401116/01-1534086-Alain%20Caylus-I%20HOPE%20EVER.mp3"
+  },
+  {
+   "id": "mambo-jams-express-alain-caylus",
+   "name": "Jams express",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-398978/01-1530002-Alain%20Caylus-JAMS%20EXPRESS.mp3"
+  },
+  {
+   "id": "mambo-todos-las-noches-alain-caylus",
+   "name": "Todos las noches",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-404438/01-1539653-Alain%20Caylus-Todos%20las%20noches.mp3"
+  },
+  {
+   "id": "mambo-donde-el-oro-alain-caylus",
+   "name": "Donde el oro",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-408690/01-1550935-Alain%20Caylus-Donde%20el%20oro.mp3"
+  },
+  {
+   "id": "mambo-full-brazil-alain-caylus",
+   "name": "Full Brazil",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-402245/01-1535396-Alain%20Caylus-Full%20Brazil.mp3"
+  },
+  {
+   "id": "mambo-get-ramat-en-tierra-alain-caylus",
+   "name": "Get Ramat en tierra",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-413007/01-1745003-Alain%20Caylus-GET%20RAMAT%20EN%20TIERRA.mp3"
+  },
+  {
+   "id": "mambo-latino-love-alain-caylus",
+   "name": "Latino love",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-341007/01-1310548-Alain%20Caylus-Latino%20love.mp3"
+  },
+  {
+   "id": "mambo-barbara-alain-caylus",
+   "name": "Barbara",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-566317/01-2170163-Alain%20Caylus-BARBARA.mp3"
+  },
+  {
+   "id": "mambo-rio-passa-alain-caylus",
+   "name": "Rio passa",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-407724/01-1548301-Alain%20Caylus-RIO%20PASSA.mp3"
+  },
+  {
+   "id": "mambo-para-la-calle-alain-caylus",
+   "name": "Para la calle",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-474035/01-1925164-Alain%20Caylus-PARA%20LA%20CALLE.mp3"
+  },
+  {
+   "id": "mambo-latino-per-cantar-alain-caylus",
+   "name": "Latino per cantar",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-361062/01-1312027-Alain%20Caylus-Latino%20per%20cantar.mp3"
+  },
+  {
+   "id": "mambo-salsa-brass-alain-caylus",
+   "name": "Salsa brass",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-331416/01-1309655-Alain%20Caylus-Salsa%20brass.mp3"
+  },
+  {
+   "id": "mambo-horns-and-flutes-salsa-alain-caylus",
+   "name": "Horns and flutes salsa",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-355010/01-1311144-Alain%20Caylus-Horns%20and%20flutes%20salsa.mp3"
+  },
+  {
+   "id": "mambo-funny-jams-alain-caylus",
+   "name": "Funny jams",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-417440/01-1860041-Alain%20Caylus-FUNNY%20JAMS.mp3"
+  },
+  {
+   "id": "mambo-flatt-domigo-alain-caylus",
+   "name": "Flatt domigo",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-415636/01-1849345-Alain%20Caylus-FLATT%20DOMIGO.mp3"
+  },
+  {
+   "id": "mambo-salsa-exposed-alain-caylus",
+   "name": "Salsa exposed",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-416989/01-1856841-Alain%20Caylus-SALSA%20EXPOSED.mp3"
+  },
+  {
+   "id": "mambo-soria-for-now-alain-caylus",
+   "name": "Soria for now",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-632779/01-2317226-Alain%20Caylus-SORIA%20FOR%20NOW.mp3"
+  },
+  {
+   "id": "mambo-i-know-karolyn-alain-caylus",
+   "name": "I know Karolyn",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-636194/01-2322602-Alain%20Caylus-I%20KNOW%20KAROLYN.mp3"
+  },
+  {
+   "id": "mambo-passionnata-latina-alain-caylus",
+   "name": "Passionnata latina",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-415836/01-1850535-Alain%20Caylus-PASSIONNATA%20LATINA.mp3"
+  },
+  {
+   "id": "mambo-rapid-salsa-diablo-alain-caylus",
+   "name": "Rapid salsa diablo",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-391846/01-1354528-Alain%20Caylus-Rapid%20salsa%20diablo.mp3"
+  },
+  {
+   "id": "mambo-salsa-from-south-alain-caylus",
+   "name": "Salsa from south",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-390387/01-1333952-Alain%20Caylus-Salsa_from_south.mp3"
+  },
+  {
+   "id": "mambo-como-te-alain-caylus",
+   "name": "Como te",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-501706/01-1984088-Alain%20Caylus-COMO%20TE.mp3"
+  },
+  {
+   "id": "mambo-latino-amazing-alain-caylus",
+   "name": "Latino amazing",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-400242/01-1533222-Alain%20Caylus-Latino%20amazing.mp3"
+  },
+  {
+   "id": "mambo-quoi-de-neuf-sous-le-soleil-alain-caylus",
+   "name": "Quoi de neuf sous le soleil",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-506728/01-1995334-Alain%20Caylus-01-QUOI-DE-NEUF-SOUS-LE-SOLEIL2.mp3"
+  },
+  {
+   "id": "mambo-macarey-dance-alain-caylus",
+   "name": "Macarey dance",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-397650/01-1528490-Alain%20Caylus-Macarey%20dance.mp3"
+  },
+  {
+   "id": "mambo-samba-da-da-da-alain-caylus",
+   "name": "Samba da da da",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-407614/01-1547954-Alain%20Caylus-Samba%20da%20da%20da.mp3"
+  },
+  {
+   "id": "mambo-pampa-del-sol-alain-caylus",
+   "name": "Pampa del sol",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-407833/01-1548721-Alain%20Caylus-PAMPA%20DEL%20SOL.mp3"
+  },
+  {
+   "id": "mambo-brittany-chair-alain-caylus",
+   "name": "Brittany chair",
+   "artist": "Alain Caylus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-632815/01-2317338-Alain%20Caylus-BRITTANY%20CHAIR.mp3"
+  },
+  {
+   "id": "mambo-el-colale-los-intokables-del-reggaeton",
+   "name": "El colale",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-279258/01-1644277-Los%20Intokables%20del%20reggaeton-El%20Colale%20_Los%20Intokables_.mp3"
+  },
+  {
+   "id": "mambo-mami-dale-los-intokables-del-reggaeton",
+   "name": "Mami dale",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-284283/01-1644282-Los%20Intokables%20del%20reggaeton-Mami%20dale%20_Los%20Intokables_.mp3"
+  },
+  {
+   "id": "mambo-chikunkunya-los-intokables-del-reggaeton",
+   "name": "Chikunkunya",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-224735/01-1644210-Los%20Intokables%20del%20reggaeton-Chikunkunya%20_Los%20Intokables_.mp3"
+  },
+  {
+   "id": "mambo-vamo-a-dale-los-intokables-del-reggaeton",
+   "name": "Vamo a dale",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-018788/08.mp3"
+  },
+  {
+   "id": "merengue-cambia-papa-ashley-ft-juanga",
+   "name": "Cambia papá",
+   "artist": "Ashley ft. Juanga",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-121729/01-1033935-Ashley%20-Ashley%20Ft%20Juanga%20Cambia%20Papa.mp3"
+  },
+  {
+   "id": "merengue-llego-navidad-ashley",
+   "name": "Llegó Navidad",
+   "artist": "Ashley",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-121729/02-1033936-Ashley%20-Ashley%20Llego%20Navidad.mp3"
+  },
+  {
+   "id": "merengue-no-te-pares-de-mover-ashley",
+   "name": "No te pares de mover",
+   "artist": "Ashley",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-121729/04-1033938-Ashley%20-Ashley%20No%20te%20Pares%20de%20Mover.mp3"
+  },
+  {
+   "id": "merengue-sube-el-volumen-ashley",
+   "name": "Sube el volumen",
+   "artist": "Ashley",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-134928/02-1127169-Ashley%20-Ashley%20Sube%20El%20Volumen.mp3"
+  },
+  {
+   "id": "merengue-soy-feliz-ashley-ft-nicole",
+   "name": "Soy feliz",
+   "artist": "Ashley ft. Nicole",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-134928/03-1127172-Ashley%20-Ashley%20%20%20Soy%20Feliz%20ft%20Nicole.mp3"
+  },
+  {
+   "id": "merengue-baul-de-los-recuerdos-romulo",
+   "name": "Baúl de los recuerdos",
+   "artist": "Romulo",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-113724/01-966831-Romulo-BAUL%20DE%20LOS%20RECUERDOS.mp3"
+  },
+  {
+   "id": "merengue-cara-bonita-romulo",
+   "name": "Cara bonita",
+   "artist": "Romulo",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-113724/02-966832-Romulo-CARA%20BONITA%20.mp3"
+  },
+  {
+   "id": "merengue-de-madrugada-romulo",
+   "name": "De madrugada",
+   "artist": "Romulo",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-113724/03-966833-Romulo-%20DE%20MADRUGADA%201.mp3"
+  },
+  {
+   "id": "merengue-para-poderte-olvidar-romulo",
+   "name": "Para poderte olvidar",
+   "artist": "Romulo",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-113724/04-966834-Romulo-PARA%20PODERTE%20OLVIDAR.mp3"
+  },
+  {
+   "id": "dembow-tu-eres-mala-ft-hey-julio-lora-neycom",
+   "name": "Tu eres mala (ft. Hey Julio Lora)",
+   "artist": "NEYCOM",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-414933/01-1836574-PUETO%20PA%20LO%20MIO%20RECORDS-TU%20ERES%20MALA%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20Neycom%20ft.%20Hey%20Julio%20Lora%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20reggaeton%2C%20dembow_.mp3"
+  },
+  {
+   "id": "dembow-juan-soto-neycom",
+   "name": "Juan Soto",
+   "artist": "NEYCOM",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-589439/01-2222408-PUETO%20PA%20LO%20MIO%20RECORDS-JUAN%20SOTO%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
+  },
+  {
+   "id": "dembow-dembow-neycom",
+   "name": "Dembow",
+   "artist": "NEYCOM",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-415353/01-1838730-PUETO%20PA%20LO%20MIO%20RECORDS-DEMBOW%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "dembow-los-money-ft-choque-dineral-neycom",
+   "name": "Los money (ft. Choque Dineral)",
+   "artist": "NEYCOM",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-470389/01-1916728-PUETO%20PA%20LO%20MIO%20RECORDS-Los%20money%20-%20Pueto%20pa%20lo%20mio%20records%20presenta%20Neycom%20Ft%20Choque%20Dineral.mp3"
+  },
+  {
+   "id": "dembow-baja-pal-bloque-minor-tunez-ft-ronal-jda-ctoonzmusic",
+   "name": "Baja Pal Bloque (Minor Tunez ft Ronal JDA)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-131371/03-1099094-Ctoonzmusic-Baja%20Pal%20Bloque%20-%20Minor%20Tunez%20%20ft%20Ronal%20JDA%20.mp3"
+  },
+  {
+   "id": "dembow-tu-no-brilla-minor-tunez-ctoonzmusic",
+   "name": "Tu No Brilla (Minor Tunez)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-131371/04-1099095-Ctoonzmusic-Tu%20No%20Brilla%20-%20Minor%20Tunez%20.mp3"
+  },
+  {
+   "id": "dembow-no-te-oigo-minor-tunez-ctoonzmusic",
+   "name": "No Te Oigo (Minor Tunez)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-131371/05-1099096-Ctoonzmusic-No%20Te%20Oigo%20-%20Minor%20Tunez%20.mp3"
+  },
+  {
+   "id": "dembow-el-tikki-tikki-minor-tunez-ft-ronal-jda-ctoonzmusic",
+   "name": "El Tikki Tikki (Minor Tunez ft Ronal JDA)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-131371/06-1099097-Ctoonzmusic-El%20Tikki%20Tikki%20-%20Minor%20Tunez%20ft%20Ronal%20JDA.mp3"
+  },
+  {
+   "id": "dembow-mi-mor-minor-tunez-ft-los-independientes-ctoonzmusic",
+   "name": "Mi mor (Minor Tunez ft. Los Independientes)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-131371/07-1099098-Ctoonzmusic-Mi%20Mor-%20e%20Minor%20Tunez%20ft%20Los%20Independientes%20.mp3"
+  },
+  {
+   "id": "dembow-chica-fotogenica-minor-tunez-ft-cmelody-ctoonzmusic",
+   "name": "Chica Fotogenica (Minor Tunez ft Cmelody)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-131371/08-1099100-Ctoonzmusic-Chica%20Fotogenica%20-%20Minor%20Tunez%20ft%20Cmelody%20.mp3"
+  },
+  {
+   "id": "dembow-con-lo-deo-bufalo-minor-tunez-bloonel-alberk-soriano-ctoonzmusic",
+   "name": "Con Lo Deo (Bufalo, Minor Tunez, Bloonel, Alberk, Soriano)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/02-2130016-Ctoonzmusic-Con%20Lo%20Deo%20-%20Bufalo%2C%20Minor%20Tunez%2C%20Bloonel%2C%20Alberk%2C%20Soriano.mp3"
+  },
+  {
+   "id": "dembow-del-norte-minor-tunez-ft-bufalo-el-fuerte-anttra-ctoonzmusic",
+   "name": "Del Norte (Minor Tunez, ft Bufalo El Fuerte & Anttra)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/03-2130014-Ctoonzmusic-Del%20Norte%20-%20Minor%20Tunez%2C%20ft%20Bufalo%20El%20Fuerte%20_amp_%20Anttra.mp3"
+  },
+  {
+   "id": "dembow-putona-minor-tunez-ctoonzmusic",
+   "name": "Putona (Minor Tunez)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/05-2130017-Ctoonzmusic-Putona%20-%20Minor%20Tunez.mp3"
+  },
+  {
+   "id": "dembow-kitipo-kali-d-bufalo-el-fuerte-minor-tunez-locobru-ctoonzmusic",
+   "name": "Kitipo (Kali D, Bufalo El Fuerte, Minor Tunez & Locobru)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/06-2130015-Ctoonzmusic-Kitipo%20-%20Kali%20D%2C%20Bufalo%20El%20Fuerte%2C%20Minor%20Tunez%20_amp_%20Locobru.mp3"
+  },
+  {
+   "id": "dembow-kimbamba-papicherry-ctoonzmusic",
+   "name": "Kimbamba (Papicherry)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/07-2130018-Ctoonzmusic-Kimbamba%20-%20Papicherry.mp3"
+  },
+  {
+   "id": "dembow-laila-locobru-ft-bufalo-ctoonzmusic",
+   "name": "Laila (Locobru ft Bufalo)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/08-2130022-Ctoonzmusic-Laila%20-%20Locobru%20ft%20Bufalo.mp3"
+  },
+  {
+   "id": "dembow-mareadora-papicherry-ft-bony-ctoonzmusic",
+   "name": "Mareadora (Papicherry ft Bony)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/09-2130011-Ctoonzmusic-Mareadora%20-%20Papicherry%20ft%20Bony.mp3"
+  },
+  {
+   "id": "dembow-pikete-bufalo-el-fuerte-ctoonzmusic",
+   "name": "Pikete (Bufalo El Fuerte)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/10-2130023-Ctoonzmusic-Pikete%20-%20Bufalo%20El%20Fuerte.mp3"
+  },
+  {
+   "id": "dembow-con-lo-deo-remix-armany-leo-ft-bufalo-minor-tunez-bloonel-alberk-soriano-ctoonzmusi",
+   "name": "Con Lo Deo Remix (Armany Leo ft Bufalo, Minor Tunez, Bloonel, Alberk, Soriano)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547718/12-2130009-Ctoonzmusic-Con%20Lo%20Deo%20Remix%20-%20%20Armany%20Leo%20ft%20Bufalo%2C%20Minor%20Tunez%2C%20Bloonel%2C%20Alberk%2C%20Soriano.mp3"
+  },
+  {
+   "id": "dembow-ego-kali-d-ft-armany-leo-ctoonzmusic",
+   "name": "Ego (Kali D ft. Armany Leo)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/08-2130053-Ctoonzmusic-Ego%20-%20Kali%20D%20ft.%20Armany%20Leo.mp3"
+  },
+  {
+   "id": "dembow-lento-accento-soriano-ctoonzmusic",
+   "name": "Lento (Accento & Soriano)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/02-2130051-Ctoonzmusic-Lento%20-%20Accento%20_amp_%20Soriano.mp3"
+  },
+  {
+   "id": "dembow-xotica-papicherry-ctoonzmusic",
+   "name": "Xotica (Papicherry)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/03-2130047-Ctoonzmusic-Xotica%20-%20Papicherry.mp3"
+  },
+  {
+   "id": "dembow-otra-vez-kali-d-ft-armany-leo-papicherry-ctoonzmusic",
+   "name": "Otra Vez (Kali D ft. Armany Leo, Papicherry)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/04-2130044-Ctoonzmusic-Otra%20Vez%20-%20Kali%20D%20ft.%20Armany%20Leo%2C%20Papicherry.mp3"
+  },
+  {
+   "id": "dembow-mor-alberk-ctoonzmusic",
+   "name": "Mor (Alberk)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/05-2130054-Ctoonzmusic-Mor%20-%20Alberk.mp3"
+  },
+  {
+   "id": "dembow-la-passion-anttra-ft-ranquell-ctoonzmusic",
+   "name": "La Passion (Anttra ft Ranquell)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/06-2130052-Ctoonzmusic-La%20Passion%20-%20Anttra%20ft%20Ranquell.mp3"
+  },
+  {
+   "id": "dembow-mmn-papicherry-ctoonzmusic",
+   "name": "MMÑ (Papicherry)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/07-2130041-Ctoonzmusic-MMN%20-%20Papicherry.mp3"
+  },
+  {
+   "id": "dembow-xplicale-ranquell-ctoonzmusic",
+   "name": "Xplicale (Ranquell)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/09-2130049-Ctoonzmusic-Xplicale%20-%20Ranquell.mp3"
+  },
+  {
+   "id": "dembow-la-verdad-accento-ft-soriano-ctoonzmusic",
+   "name": "La Verdad (Accento ft Soriano)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/10-2130040-Ctoonzmusic-La%20Verdad%20-%20Accento%20ft%20Soriano.mp3"
+  },
+  {
+   "id": "dembow-solito-anttra-ft-ranquell-ctoonzmusic",
+   "name": "Solito (Anttra ft Ranquell)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/12-2130046-Ctoonzmusic-Solito%20-%20Anttra%20ft%20Ranquell.mp3"
+  },
+  {
+   "id": "dembow-na-e-na-papicherry-ctoonzmusic",
+   "name": "Na e Na (Papicherry)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/13-2130042-Ctoonzmusic-Na%20e%20Na%20-%20Papicherry.mp3"
+  },
+  {
+   "id": "dembow-olvidar-ranquell-ctoonzmusic",
+   "name": "Olvidar (Ranquell)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-547720/14-2130050-Ctoonzmusic-Olvidar%20-%20Ranquell.mp3"
+  },
+  {
+   "id": "dembow-no-me-apecho-kali-d-ft-wiltsinpa-bufalo-ctoonzmusic",
+   "name": "No me apecho (Kali D ft. Wiltsinpa & Bufalo)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-241960/01-1747053-Ctoonzmusic-No%20me%20Apecho%20-%20Kali%20D%20ft.%20Wiltsinpa%20_amp_%20Bufalo.mp3"
+  },
+  {
+   "id": "dembow-dominican-for-life-ctoonz-ctoonzmusic",
+   "name": "Dominican for life (Ctoonz)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-548223/01-2131378-Ctoonzmusic-Dominican%20for%20Life%20-%20Ctoonz.mp3"
+  },
+  {
+   "id": "dembow-amor-puro-ronald-jda-ctoonzmusic",
+   "name": "Amor puro (Ronald JDA)",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-136110/01-1134316-Ctoonzmusic-Amor%20Puro%20-%20Ronald%20JDA.mp3"
+  },
+  {
+   "id": "dembow-party-de-casa-ctoonzmusic",
+   "name": "Party de Casa",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-139918/02-1164278-Ctoonzmusic-Party%20de%20Casa.mp3"
+  },
+  {
+   "id": "dembow-te-vas-conmigo-ctoonzmusic",
+   "name": "Te vas conmigo",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-139918/03-1164289-Ctoonzmusic-Te%20vas%20conmigo.mp3"
+  },
+  {
+   "id": "dembow-bebetelo-de-un-shot-ctoonzmusic",
+   "name": "Bebetelo de un Shot",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-139918/04-1164288-Ctoonzmusic-Bebetelo%20de%20un%20Shot.mp3"
+  },
+  {
+   "id": "dembow-claro-de-to-ctoonzmusic",
+   "name": "Claro de To'",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-139918/07-1164285-Ctoonzmusic-Claro%20de%20To_.mp3"
+  },
+  {
+   "id": "dembow-tu-me-encantas-ctoonzmusic",
+   "name": "Tu me encantas",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-139918/08-1164284-Ctoonzmusic-Tu%20me%20encantas.mp3"
+  },
+  {
+   "id": "dembow-playboy-ctoonzmusic",
+   "name": "Playboy",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-139918/11-1164281-Ctoonzmusic-Playboy.mp3"
+  },
+  {
+   "id": "dembow-prende-la-hookah-2-ctoonzmusic",
+   "name": "Prende la Hookah 2",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-139918/12-1164279-Ctoonzmusic-Prende%20la%20Hookah%202.mp3"
+  },
+  {
+   "id": "dembow-vamo-a-beber-ctoonzmusic",
+   "name": "Vamo a Beber",
+   "artist": "Ctoonzmusic",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-139918/13-1164280-Ctoonzmusic-Vamo%20a%20Beber.mp3"
+  },
+  {
+   "id": "dembow-no-te-tire-los-intokables-del-reggaeton",
+   "name": "No te tire",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-224734/01-1644208-Los%20Intokables%20del%20reggaeton-No%20te%20tire%20_Los%20Intokables_.mp3"
+  },
+  {
+   "id": "dembow-liquido-special-los-intokables-del-reggaeton",
+   "name": "Liquido special",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-293111/01-1644288-Los%20Intokables%20del%20reggaeton-Liquido%20Special.mp3"
+  },
+  {
+   "id": "dembow-te-killaste-los-intokables-del-reggaeton",
+   "name": "Te killaste",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-259903/01-1644274-Los%20Intokables%20del%20reggaeton-Te%20Killaste%20_Los%20Intokables_.mp3"
+  },
+  {
+   "id": "dembow-baila-baila-marshall-aquicci",
+   "name": "Baila baila",
+   "artist": "Marshall Aquicci",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-599768/01-2243916-PUETO%20PA%20LO%20MIO%20RECORDS-BAILA%20BAILA%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20MARSHALL%20AQUICCI.mp3"
+  },
+  {
+   "id": "dembow-yo-quiero-beber-ft-allgenius-marshall-aquicci",
+   "name": "Yo quiero beber (ft. AllGenius)",
+   "artist": "Marshall Aquicci",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-451723/01-1876747-PUETO%20PA%20LO%20MIO%20RECORDS-YO%20QUIERO%20BEBER%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Marshall%20Aquicci%20ft%20AllGenius%20-%20_Musica%20urbana%2C%20latin%2C%20latin%20urban%2C%20bass_.mp3"
+  },
+  {
+   "id": "dembow-al-infinito-y-mas-alla-choque-dineral",
+   "name": "Al infinito y mas alla",
+   "artist": "Choque Dineral",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-478001/01-1934437-PUETO%20PA%20LO%20MIO%20RECORDS-AL%20INFINITO%20Y%20MAS%20ALLA%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Choque%20Dineral%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow_.mp3"
+  },
+  {
+   "id": "dembow-delincuente-choque-dineral",
+   "name": "Delincuente",
+   "artist": "Choque Dineral",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-415900/01-1841815-PUETO%20PA%20LO%20MIO%20RECORDS-Delincuente%20-%20Pueto%20pa%20lo%20mio%20records%20-%20Choque%20Dineral%20-%20Delincuente%20ft%20Neto%20sorpresa%20x%20El%20mega%20x%20Neycom%20x%20Mj%20urbano.mp3"
+  },
+  {
+   "id": "dembow-hay-mama-minor-tunez",
+   "name": "Hay mama",
+   "artist": "Minor Tunez",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-265148/01-1441081-Minor%20Tunez-Hay%20Mama%20-%20Minor%20Tunez%20_Prod.%20by%20Kali%20D%20En%20La%20%20%20Biitrola_.mp3"
+  },
+  {
+   "id": "dembow-el-aceite-minor-tunez",
+   "name": "El aceite",
+   "artist": "Minor Tunez",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-257221/01-1430749-Minor%20Tunez-Minor%20Tunez%20-%20El%20Aceite.mp3"
+  },
+  {
+   "id": "dembow-mata-ft-soriano-accento-locobru-bufalo-minor-tunez",
+   "name": "Mata (ft. Soriano & Accento, Locobru, Bufalo)",
+   "artist": "Minor Tunez",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-273760/01-1649474-Minor%20Tunez-Mata%20-%20Minor%20Tunez%20ft.%20Soriano%20_amp_%20Accento%2C%20Locobru%2C%20Bufalo.mp3"
+  },
+  {
+   "id": "dembow-millonaro-minor-tunez",
+   "name": "Millonaro",
+   "artist": "Minor Tunez",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-279760/01-1702444-Minor%20Tunez-Millonaro%20-%20%20Minor%20Tunez.mp3"
+  },
+  {
+   "id": "dembow-le-dio-pa-mi-papicherry",
+   "name": "Le dio pa mi",
+   "artist": "Papicherry",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/07-1371432-Various%20Artists-Le%20Dio%20Pa%20Mi%20-%20Papicherry.mp3"
+  },
+  {
+   "id": "dembow-nadie-como-yo-papicherry",
+   "name": "Nadie como yo",
+   "artist": "Papicherry",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-283517/01-1538749-Papicherry-Nadie%20Como%20Yo%20-%20Papicherry%20_Prod.%20by%20Kali%20D%20En%20La%20Biitrola_.mp3"
+  },
+  {
+   "id": "dembow-la-llave-bony",
+   "name": "La llave",
+   "artist": "Bony",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/12-1371424-Various%20Artists-La%20Llave%20-%20Bony.mp3"
+  },
+  {
+   "id": "dembow-quiero-bebe-a-one",
+   "name": "Quiero bebe",
+   "artist": "A-One",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/16-1371420-Various%20Artists-Quiero%20Bebe%20-%20A-One.mp3"
+  },
+  {
+   "id": "dembow-amigos-con-derechos-katalino",
+   "name": "Amigos con derechos",
+   "artist": "Katalino",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/15-1371421-Various%20Artists-Amigos%20con%20Derechos%20-%20Katalino.mp3"
+  },
+  {
+   "id": "dembow-me-dijo-bufalo-el-fuete",
+   "name": "Me dijo",
+   "artist": "Bufalo El Fuete",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-161361/06-1371433-Various%20Artists-Me%20Dijo%20-%20%20%20Bufalo%20El%20Fuete.mp3"
+  },
+  {
+   "id": "dembow-lo-vuelvo-hacer-edward-jay",
+   "name": "Lo vuelvo hacer",
+   "artist": "Edward Jay",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-314870/01-1612223-Edward%20Jay-Edward%20Jay%20-Lo%20Vuelvo%20Hacer.mp3"
+  },
+  {
+   "id": "dembow-eh-kaki-dembow-totally-urban",
+   "name": "Eh kaki (dembow)",
+   "artist": "Totally Urban",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-478961/01-1936239-Totally%20Urban-Eh%20Kaki%20_Dembow_.mp3"
+  },
+  {
+   "id": "dembow-guayeteo-dembow-jokriss",
+   "name": "Guayeteo (dembow)",
+   "artist": "Jokriss",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-295238/01-1349268-Jokriss-Jokriss%20-%20Guayeteo%20_Dembow_.mp3"
+  },
+  {
+   "id": "dembow-verte-en-panty-de-bolita-shortylove",
+   "name": "Verte en panty de bolita",
+   "artist": "Shortylove",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-119664/02-1016173-Shortylove-verte%20en%20panty%20de%20bolita%20_%20by%20shortylove%20_.mp3"
+  },
+  {
+   "id": "dembow-engolilla-wes-javier",
+   "name": "Engolilla",
+   "artist": "Wes Javier",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-241159/01-1695299-Wes%20Javier-Engolilla.mp3"
+  },
+  {
+   "id": "dembow-el-tamano-wes-javier",
+   "name": "El tamaño",
+   "artist": "Wes Javier",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-251825/01-1695300-Wes%20Javier-El%20Tamano.mp3"
+  },
+  {
+   "id": "dembow-tirame-por-whatsapp-marshall-aquicci",
+   "name": "Tirame por WhatsApp",
+   "artist": "Marshall Aquicci",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-634213/01-2319930-PUETO%20PA%20LO%20MIO%20RECORDS-TIRAME%20POR%20WHATSAPP%20by%20PUETO%20PA%20LO%20MIO%20RECORDS%20-%20MARSHALL%20AQUICCI.mp3"
+  },
+  {
+   "id": "dembow-se-tiro-el-dicrim-allgenius-music",
+   "name": "Se tiro el Dicrim",
+   "artist": "AllGenius Music",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-580068/01-2203662-PUETO%20PA%20LO%20MIO%20RECORDS-SE%20TIRO%20EL%20DICRIM%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20ALLGENIUS%20MUSIC%20_Prod%20by%20R%20O%20Beatz_.mp3"
+  },
+  {
+   "id": "dembow-rap-pava-la-rapava-allgenius-music",
+   "name": "Rap pava (la rapava)",
+   "artist": "AllGenius Music",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-577421/01-2195801-PUETO%20PA%20LO%20MIO%20RECORDS-RAP%20PAVA%20_LA%20RAPAVA_%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20ALLGENIUS%20MUSIC%20_Prod%20by%20R%20O%20Beatz_.mp3"
+  },
+  {
+   "id": "dembow-dame-pica-pollo-dembow-version-duro-mambo",
+   "name": "Dame pica pollo (dembow version)",
+   "artist": "DURO MAMBO",
+   "genre": "Dembow",
+   "url": "https://archive.org/download/jamendo-263290/01-1271655-DURO%20MAMBO-DURO%20MAMBO%20-%20DAME%20PICA%20POLLO%20_dembow%20version_.mp3"
+  },
+  {
+   "id": "bachata-como-le-haces-jean-kamilo",
+   "name": "Como le haces",
+   "artist": "Jean Kamilo",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-503335/01-1987729-JEAN%20%20KAMILO-02%20-Jean%20Kamilo%20-%20Como%20le%20haces.mp3"
+  },
+  {
+   "id": "bachata-ahora-que-estas-con-el-jean-kamilo",
+   "name": "Ahora que estas con el",
+   "artist": "Jean Kamilo",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-503332/01-1987759-JEAN%20%20KAMILO-08%20-%20Jean%20Kamilo%20-%20%20Ahora%20Que%20Estas%20Con%20El.mp3"
+  },
+  {
+   "id": "bachata-bachata-2-hasenchat",
+   "name": "Bachata 2",
+   "artist": "Hasenchat",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-565105/03-2167380-Hasenchat-Bachata%202.mp3"
+  },
+  {
+   "id": "bachata-bachata-3-hasenchat",
+   "name": "Bachata 3",
+   "artist": "Hasenchat",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-565105/04-2167381-Hasenchat-Bachata%203.mp3"
+  },
+  {
+   "id": "bachata-bachata-4-hasenchat",
+   "name": "Bachata 4",
+   "artist": "Hasenchat",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-565105/05-2167383-Hasenchat-Bachata%204.mp3"
+  },
+  {
+   "id": "bachata-bachata-5-hasenchat",
+   "name": "Bachata 5",
+   "artist": "Hasenchat",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-565105/06-2167386-Hasenchat-Bachata%205.mp3"
+  },
+  {
+   "id": "bachata-bachata-8-hasenchat",
+   "name": "Bachata 8",
+   "artist": "Hasenchat",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-565105/08-2167388-Hasenchat-Bachata%208.mp3"
+  },
+  {
+   "id": "bachata-alegria-azul-ricardo-huachilla",
+   "name": "Alegria Azul",
+   "artist": "Ricardo Huachilla",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-200444/01-1842125-Ricardo%20Huachilla-ALEGRIA%20AZUL.mp3"
+  },
+  {
+   "id": "bachata-caliente-ricardo-huachilla",
+   "name": "Caliente",
+   "artist": "Ricardo Huachilla",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-200444/03-1842122-Ricardo%20Huachilla-CALIENTE.mp3"
+  },
+  {
+   "id": "bachata-loco-dancer-ricardo-huachilla",
+   "name": "Loco Dancer",
+   "artist": "Ricardo Huachilla",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-200444/05-1842128-Ricardo%20Huachilla-LOCO%20DANCER.mp3"
+  },
+  {
+   "id": "bachata-maria-elena-ricardo-huachilla",
+   "name": "Maria Elena",
+   "artist": "Ricardo Huachilla",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-200444/06-1842124-Ricardo%20Huachilla-MARIA%20ELENA.mp3"
+  },
+  {
+   "id": "bachata-perla-ricardo-huachilla",
+   "name": "Perla",
+   "artist": "Ricardo Huachilla",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-200444/09-1842129-Ricardo%20Huachilla-PERLA.mp3"
+  },
+  {
+   "id": "bachata-sunny-mood-ricardo-huachilla",
+   "name": "Sunny Mood",
+   "artist": "Ricardo Huachilla",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-200444/10-1842130-Ricardo%20Huachilla-SUNNY%20MOOD.mp3"
+  },
+  {
+   "id": "bachata-morning-dew-ricardo-huachilla",
+   "name": "Morning Dew",
+   "artist": "Ricardo Huachilla",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-200444/07-1842127-Ricardo%20Huachilla-MORNING%20DEW.mp3"
+  },
+  {
+   "id": "bachata-bossa-n74-ricardo-huachilla",
+   "name": "Bossa N74",
+   "artist": "Ricardo Huachilla",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-200444/02-1842126-Ricardo%20Huachilla-BOSSA%20N74.mp3"
+  },
+  {
+   "id": "bachata-toca-beliano-ad",
+   "name": "Toca",
+   "artist": "Beliano Ad",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-225369/01-1667238-Beliano%20Ad-Toca.mp3"
+  },
+  {
+   "id": "bachata-hola-night-woodpeckers",
+   "name": "Hola",
+   "artist": "Night Woodpeckers",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-450041/01-1874206-Night%20Woodpeckers-Hola.mp3"
+  },
+  {
+   "id": "bachata-le-bar-du-zanzibar-josep-serra",
+   "name": "Le bar du Zanzibar",
+   "artist": "Josep Serra",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-365091/01-1675955-Josep%20Serra-le%20bar%20du%20Zanzibar.mp3"
+  },
+  {
+   "id": "bachata-punta-cana-josep-serra",
+   "name": "Punta Cana",
+   "artist": "Josep Serra",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-371656/01-1747132-Josep%20Serra-Punta%20Cana.mp3"
+  },
+  {
+   "id": "bachata-ataque-de-pelanca-karlla-naynna-banda-spicy-mix",
+   "name": "Ataque de pelanca",
+   "artist": "Karlla Naynna - Banda Spicy Mix",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-412776/01-1678420-Karlla%20Naynna%20-%20%20Banda%20Spicy%20Mix-Ataque%20De%20Pelanca.mp3"
+  },
+  {
+   "id": "bachata-bachata-del-compositore-orchestra-tiramisu",
+   "name": "Bachata del compositore",
+   "artist": "Orchestra Tiramisu'",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-192778/01-1750546-ORCHESTRA%20TIRAMISU_-BACHATA%20DEL%20COMPOSITORE.mp3"
+  },
+  {
+   "id": "bachata-ballo-e-tempesta-anonymous-girl",
+   "name": "Ballo e tempesta",
+   "artist": "Anonymous Girl",
+   "genre": "Bachata",
+   "url": "https://archive.org/download/jamendo-639429/01-2328950-Anonymous%20Girl-BALLO%20E%20TEMPESTA%20%20Anonymous%20%20Girl.mp3"
+  },
+  {
+   "id": "salsa-bailando-solo-solxis",
+   "name": "Bailando solo",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/01-1348803-Solxis-Bailando%20Solo.mp3"
+  },
+  {
+   "id": "salsa-gato-blanco-solxis",
+   "name": "Gato blanco",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/02-1348805-Solxis-Gato%20Blanco.mp3"
+  },
+  {
+   "id": "salsa-flores-por-la-piscina-solxis",
+   "name": "Flores por la piscina",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/03-1348806-Solxis-Flores%20Por%20La%20Piscina.mp3"
+  },
+  {
+   "id": "salsa-la-posada-solxis",
+   "name": "La posada",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/04-1348804-Solxis-La%20Posada.mp3"
+  },
+  {
+   "id": "salsa-patio-con-sombra-solxis",
+   "name": "Patio con sombra",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/05-1348808-Solxis-Patio%20Con%20Sombra.mp3"
+  },
+  {
+   "id": "salsa-hormigas-en-el-fuego-solxis",
+   "name": "Hormigas en el fuego",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/06-1348807-Solxis-Hormiges%20En%20El%20Fuego.mp3"
+  },
+  {
+   "id": "salsa-el-toro-solxis",
+   "name": "El toro",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/07-1348809-Solxis-El%20Toro.mp3"
+  },
+  {
+   "id": "salsa-tiempos-divertidos-solxis",
+   "name": "Tiempos divertidos",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/08-1348814-Solxis-Tiempos%20Divertidos.mp3"
+  },
+  {
+   "id": "salsa-tiovivo-solxis",
+   "name": "Tiovivo",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/09-1348810-Solxis-Tiovivo.mp3"
+  },
+  {
+   "id": "salsa-la-marca-solxis",
+   "name": "La marca",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/10-1348816-Solxis-La%20Marca.mp3"
+  },
+  {
+   "id": "salsa-duende-solxis",
+   "name": "Duende",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/11-1348811-Solxis-Duende.mp3"
+  },
+  {
+   "id": "salsa-jardin-de-verano-solxis",
+   "name": "Jardín de verano",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/12-1348813-Solxis-Jardin%20de%20Verano.mp3"
+  },
+  {
+   "id": "salsa-celoso-amante-solxis",
+   "name": "Celoso amante",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/13-1348812-Solxis-Celoso%20Amante.mp3"
+  },
+  {
+   "id": "salsa-salvador-solxis",
+   "name": "Salvador",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-159176/14-1348815-Solxis-Salvador.mp3"
+  },
+  {
+   "id": "salsa-la-habitacion-vacia-solxis",
+   "name": "La habitación vacía",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/01-1544931-Solxis-La%20Habitacion%20Vacia.mp3"
+  },
+  {
+   "id": "salsa-oruga-solxis",
+   "name": "Oruga",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/02-1544934-Solxis-Oruga.mp3"
+  },
+  {
+   "id": "salsa-alfreiza-de-ventana-solxis",
+   "name": "Alfreiza de ventana",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/03-1544930-Solxis-Alfreiza%20De%20Ventana.mp3"
+  },
+  {
+   "id": "salsa-brisa-otonal-solxis",
+   "name": "Brisa otoñal",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/04-1544935-Solxis-Brisa%20Otonal.mp3"
+  },
+  {
+   "id": "salsa-parachoques-cromado-solxis",
+   "name": "Parachoques cromado",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/05-1544932-Solxis-Parachoques%20Cromado.mp3"
+  },
+  {
+   "id": "salsa-buen-doctor-solxis",
+   "name": "Buen doctor",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/06-1544933-Solxis-Buen%20Doctor.mp3"
+  },
+  {
+   "id": "salsa-el-panadero-solxis",
+   "name": "El panadero",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/07-1544936-Solxis-El%20Panadero.mp3"
+  },
+  {
+   "id": "salsa-limpiador-de-alfombra-solxis",
+   "name": "Limpiador de alfombra",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/08-1544940-Solxis-Limpiador%20De%20Alfombra.mp3"
+  },
+  {
+   "id": "salsa-frijoles-con-frijoles-solxis",
+   "name": "Frijoles con frijoles",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/09-1544938-Solxis-Frijoles%20Con%20Frijoles.mp3"
+  },
+  {
+   "id": "salsa-la-bruja-solxis",
+   "name": "La bruja",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/10-1544937-Solxis-La%20Bruja.mp3"
+  },
+  {
+   "id": "salsa-poste-de-luz-solxis",
+   "name": "Poste de luz",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176680/11-1544939-Solxis-Poste%20De%20Luz.mp3"
+  },
+  {
+   "id": "salsa-brisa-marina-solxis",
+   "name": "Brisa Marina",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176681/01-1544944-Solxis-Brisa%20Marina.mp3"
+  },
+  {
+   "id": "salsa-dos-almohadas-solxis",
+   "name": "Dos almohadas",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176681/02-1544950-Solxis-Dos%20Almohadas.mp3"
+  },
+  {
+   "id": "salsa-paella-por-favor-solxis",
+   "name": "Paella por favor",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176681/03-1544946-Solxis-Paella%20Por%20Favor.mp3"
+  },
+  {
+   "id": "salsa-pino-solxis",
+   "name": "Pino",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176681/04-1544949-Solxis-Pino.mp3"
+  },
+  {
+   "id": "salsa-ladron-trompeta-solxis",
+   "name": "Ladrón trompeta",
+   "artist": "Solxis",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-176681/05-1544948-Solxis-Ladron%20Trompeta.mp3"
+  },
+  {
+   "id": "salsa-polla-bola-alain-caylus",
+   "name": "Polla bola",
+   "artist": "Alain Caylus",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-406223/01-1540893-Alain%20Caylus-POLLA%20BOLA.mp3"
+  },
+  {
+   "id": "salsa-salsa-adventure-alain-caylus",
+   "name": "Salsa adventure",
+   "artist": "Alain Caylus",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-398023/01-1528773-Alain%20Caylus-Salsa%20Adventure.mp3"
+  },
+  {
+   "id": "salsa-salsa-7-hasenchat",
+   "name": "Salsa 7",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/04-2167825-Hasenchat-Salsa%207.mp3"
+  },
+  {
+   "id": "salsa-salsa-6-hasenchat",
+   "name": "Salsa 6",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/05-2167822-Hasenchat-Salsa%206.mp3"
+  },
+  {
+   "id": "salsa-salsa-5-hasenchat",
+   "name": "Salsa 5",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/06-2167832-Hasenchat-Salsa%205.mp3"
+  },
+  {
+   "id": "salsa-salsa-4-hasenchat",
+   "name": "Salsa 4",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/07-2167821-Hasenchat-Salsa%204.mp3"
+  },
+  {
+   "id": "salsa-salsa-3-hasenchat",
+   "name": "Salsa 3",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/08-2167827-Hasenchat-Salsa%203.mp3"
+  },
+  {
+   "id": "salsa-salsa-2-hasenchat",
+   "name": "Salsa 2",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/09-2167826-Hasenchat-Salsa%202.mp3"
+  },
+  {
+   "id": "salsa-salsa-1-hasenchat",
+   "name": "Salsa 1",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/10-2167824-Hasenchat-Salsa%201.mp3"
+  },
+  {
+   "id": "salsa-salsa-liebe-male-vocal-hasenchat",
+   "name": "Salsa Liebe (Male Vocal)",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/11-2167831-Hasenchat-Salsa%20Liebe%20_Male%20Vocal_.mp3"
+  },
+  {
+   "id": "salsa-salsa-liebe-female-vocal-hasenchat",
+   "name": "Salsa Liebe (Female Vocal)",
+   "artist": "Hasenchat",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-565296/12-2167829-Hasenchat-Salsa%20Liebe%20_Female%20Vocal_.mp3"
+  },
+  {
+   "id": "salsa-usted-se-me-llevo-la-vida-feat-blow-rasta-harveys",
+   "name": "Usted se me llevó la vida (feat. Blow Rasta)",
+   "artist": "Harveys",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168168/01-1446367-Harveys-Usted%20se%20me%20llevo%20la%20vida%20_feat.%20Blow%20Rasta_.mp3"
+  },
+  {
+   "id": "salsa-no-quiere-compromisos-harveys",
+   "name": "No quiere compromisos",
+   "artist": "Harveys",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168168/03-1446353-Harveys-No%20quiere%20compromisos.mp3"
+  },
+  {
+   "id": "salsa-me-canse-harveys",
+   "name": "Me cansé",
+   "artist": "Harveys",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168168/04-1446351-Harveys-Me%20canse.mp3"
+  },
+  {
+   "id": "salsa-estos-celos-feat-michel-el-buenon-harveys",
+   "name": "Estos celos (feat. Michel el Buenon)",
+   "artist": "Harveys",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168168/05-1446349-Harveys-Estos%20celos%20_feat.%20Michel%20el%20Buenon_.mp3"
+  },
+  {
+   "id": "salsa-amor-harveys",
+   "name": "Amor",
+   "artist": "Harveys",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168168/07-1446342-Harveys-Amor.mp3"
+  },
+  {
+   "id": "salsa-el-carnaval-de-estercita-forero-jan-y-su-son-latino",
+   "name": "El carnaval de Estercita Forero",
+   "artist": "Jan y Su Son Latino",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-169133/02-1456849-Jan%20y%20Su%20Son%20Latino-Jan%20Acendra%20y%20Su%20Son%20Latino%20-%20El%20Carnaval%20de%20Estercita%20Forero.mp3"
+  },
+  {
+   "id": "salsa-sera-jan-y-su-son-latino",
+   "name": "Será",
+   "artist": "Jan y Su Son Latino",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-169133/03-1456851-Jan%20y%20Su%20Son%20Latino-Jan%20Acendra%20y%20Su%20Son%20Latino%20-%20Sera.mp3"
+  },
+  {
+   "id": "salsa-te-quiero-decir-jan-y-su-son-latino",
+   "name": "Te quiero decir",
+   "artist": "Jan y Su Son Latino",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-169133/04-1456852-Jan%20y%20Su%20Son%20Latino-Jan%20Acendra%20y%20Su%20Son%20Latino%20-%20Te%20Quiero%20Decir.mp3"
+  },
+  {
+   "id": "salsa-que-viva-la-salsa-jan-y-su-son-latino",
+   "name": "Que viva la salsa",
+   "artist": "Jan y Su Son Latino",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-260091/01-1658258-Jan%20y%20Su%20Son%20Latino-Que%20Viva%20La%20Salsa.mp3"
+  },
+  {
+   "id": "salsa-weewa-cha-cha-jazzaria",
+   "name": "Weewa cha-cha",
+   "artist": "Jazzaria",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-395980/01-1707066-Jazzaria-Weewa%20Cha-Cha.mp3"
+  },
+  {
+   "id": "salsa-mozart-s-lounge-dee-yan-key",
+   "name": "Mozart's lounge",
+   "artist": "Dee Yan-Key",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-193186/01-1755484-Dee%20Yan-Key-Mozart%26acute%3Bs%20Lounge.mp3"
+  },
+  {
+   "id": "salsa-wedding-salsa-dee-yan-key",
+   "name": "Wedding salsa",
+   "artist": "Dee Yan-Key",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-193186/02-1755493-Dee%20Yan-Key-Wedding%20Salsa.mp3"
+  },
+  {
+   "id": "salsa-happy-night-dee-yan-key",
+   "name": "Happy night",
+   "artist": "Dee Yan-Key",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-193186/03-1755486-Dee%20Yan-Key-Happy%20Night.mp3"
+  },
+  {
+   "id": "salsa-gypsy-salsa-dee-yan-key",
+   "name": "Gypsy salsa",
+   "artist": "Dee Yan-Key",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-193186/04-1755487-Dee%20Yan-Key-Gypsy%20Salsa.mp3"
+  },
+  {
+   "id": "salsa-la-injusta-galera-rewel-acosta-rivera",
+   "name": "La injusta galera",
+   "artist": "Rewel Acosta Rivera",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-598332/08-2242372-Rewel%20Acosta%20Rivera-02%20LA%20INJUSTA%20GALERA.mp3"
+  },
+  {
+   "id": "salsa-soledad-ya-aprendi-pueto-pa-lo-mio-records-ft-neycom",
+   "name": "Soledad ya aprendí",
+   "artist": "Pueto Pa Lo Mío Records ft. NEYCOM",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-607731/01-2262936-PUETO%20PA%20LO%20MIO%20RECORDS-SOLEDAD%20YA%20APRENDI%20-%20NEYCOM%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
+  },
+  {
+   "id": "salsa-alentando-ilusiones-danna-ruiz",
+   "name": "Alentando ilusiones",
+   "artist": "Danna Ruiz",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-217323/01-1396086-Danna%20Ruiz-Alentando%20ilusiones.mp3"
+  },
+  {
+   "id": "salsa-por-si-no-te-vuelvo-a-ver-victor-jadiel",
+   "name": "Por si no te vuelvo a ver",
+   "artist": "Victor Jadiel",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-210444/01-1217420-Victor%20Jadiel-Por%20si%20no%20te%20vuelvo%20a%20ver.mp3"
+  },
+  {
+   "id": "salsa-nadie-como-tu-solange-jimenez",
+   "name": "Nadie como tú",
+   "artist": "Solange Jimenez",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-128721/01-1080665-Solange%20Jimenez-NADIE%20COMO%20TU.mp3"
+  },
+  {
+   "id": "salsa-latin-salsa-at-soles-bavaro-rd-sammy-vulcano",
+   "name": "Latin salsa at Soles (Bávaro, RD)",
+   "artist": "Sammy Vulcano",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-356501/01-1849508-Sammy%20Vulcano-Latin%20Salsa%20at%20Soles%20_Bavaro%20DR_.mp3"
+  },
+  {
+   "id": "tipico-si-quisieras-conocerme-francisco-calvo",
+   "name": "Si quisieras conocerme",
+   "artist": "Francisco Calvo",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-111329/01-947537-Francisco%20Calvo-si%20quisieras%20conocerme.mp3"
+  },
+  {
+   "id": "tipico-obrajuelense-de-corazon-evaristo-benavides",
+   "name": "Obrajuelense de corazón",
+   "artist": "Evaristo Benavides",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-223016/01-1580259-Evaristo%20Benavides-Obrajuelense%20de%20Corazon.mp3"
+  },
+  {
+   "id": "tipico-vente-conmigo-vaxayra",
+   "name": "Vente conmigo",
+   "artist": "Vaxayra",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-233328/01-1294835-Vaxayra-Vente_Conmigo.mp3"
+  },
+  {
+   "id": "tipico-amour-de-voyage-instrumental-seraphin",
+   "name": "Amour de voyage (instrumental)",
+   "artist": "Seraphin",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-486186/01-1952367-Seraphin-Amour%20de%20Voyage%20_instrumental_.mp3"
+  },
+  {
+   "id": "tipico-stanza-mare-sunrise-sammy-vulcano",
+   "name": "Stanza Mare sunrise",
+   "artist": "Sammy Vulcano",
+   "genre": "Típico",
+   "url": "https://archive.org/download/jamendo-606081/01-2259700-Sammy%20Vulcano-Stanza%20Mare%20Sunrise.mp3"
+  },
+  {
+   "id": "salsa-break-s-end-jazzaria",
+   "name": "Break's End",
+   "artist": "Jazzaria",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-518016/01-2023840-Jazzaria-Break_s%20End.mp3"
+  },
+  {
+   "id": "salsa-content-mint-jazzaria",
+   "name": "Content Mint",
+   "artist": "Jazzaria",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-407077/01-1710662-Jazzaria-Content%20Mint.mp3"
+  },
+  {
+   "id": "salsa-cha-cha-cha-beach-life-dee-yan-key",
+   "name": "Cha-cha-cha: Beach life",
+   "artist": "Dee Yan-Key",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168061/05-1444972-Dee%20Yan-Key-Cha-Cha-Cha_%20%20Beach%20Life.mp3"
+  },
+  {
+   "id": "salsa-rumba-windblown-dee-yan-key",
+   "name": "Rumba: Windblown",
+   "artist": "Dee Yan-Key",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168061/07-1444976-Dee%20Yan-Key-Rumba_%20%20Windblown.mp3"
+  },
+  {
+   "id": "salsa-montuno-evening-mood-dee-yan-key",
+   "name": "Montuno: Evening mood",
+   "artist": "Dee Yan-Key",
+   "genre": "Salsa",
+   "url": "https://archive.org/download/jamendo-168061/11-1444974-Dee%20Yan-Key-Montuno_%20Evening%20Mood.mp3"
+  },
+  {
+   "id": "mambo-mambo-lounge-nikproteus",
+   "name": "Mambo lounge",
+   "artist": "nikproteus",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-613598/01-2275828-nikproteus-mambo%20lounge.mp3"
+  },
+  {
+   "id": "mambo-sale-hacer-lio-naxuel-tevez",
+   "name": "Sale hacer lío",
+   "artist": "Naxuel Tevez",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-287207/01-1395789-naxuel_hotmail.com-Sale%20hacer%20lio%20-%20Naxuel%20Tevez.mp3"
+  },
+  {
+   "id": "mambo-por-ti-me-siento-vivo-decthebigmaker-ft-naxuel-tevez-y-tomas-v",
+   "name": "Por ti me siento vivo",
+   "artist": "Decthebigmaker ft. Naxuel Tevez y Tomas V",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-299177/01-1396164-naxuel_hotmail.com-Por%20ti%20me%20siento%20vivo%20-%20Decthebigmaker%20FT%20Naxuel%20Tevez%20X%20Tomas%20Vazquez.mp3"
+  },
+  {
+   "id": "mambo-samba-da-minha-alma-paolo-orecchia",
+   "name": "Samba da minha alma",
+   "artist": "Paolo Orecchia",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-407937/01-1524303-Paolo%20Orecchia-Samba%20Da%20Minha%20Alma.mp3"
+  },
+  {
+   "id": "mambo-suelta-el-timbalero-mardencci",
+   "name": "Suelta el timbalero",
+   "artist": "Mardencci",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-634215/01-2319939-PUETO%20PA%20LO%20MIO%20RECORDS-Suelta%20el%20timbalero_%20-%20MARDENCCI%20-%20REMASTER.mp3"
+  },
+  {
+   "id": "mambo-saxomambo-jean-pierre-saussac",
+   "name": "SaxoMambo",
+   "artist": "jean-pierre.saussac",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-192121/01-1743121-jean-pierre.saussac-SaxoMambo.mp3"
+  },
+  {
+   "id": "mambo-nosso-mambo-wilmar-nakeni",
+   "name": "Nosso mambo",
+   "artist": "Wilmar Nakeni",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-251870/01-1697880-Wilmar%20Nakeni-Nosso%20Mambo.mp3"
+  },
+  {
+   "id": "mambo-el-rey-del-mambo-frisco-sanchez",
+   "name": "El rey del mambo",
+   "artist": "Frisco Sanchez",
+   "genre": "Mambo",
+   "url": "https://archive.org/download/jamendo-097595/01.mp3"
+  },
+  {
+   "id": "merengue-repete-pour-moi-cup-pusta",
+   "name": "Repete pour moi",
+   "artist": "Cup Pusta",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-589162/01-2221723-Cup%20Pusta-Repete%20pour%20moi.mp3"
+  },
+  {
+   "id": "merengue-le-lotus-est-mort-cup-pusta",
+   "name": "Le lotus est mort",
+   "artist": "Cup Pusta",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-616395/01-2281896-Cup%20Pusta-LE%20LOTUS%20EST%20MORT.mp3"
+  },
+  {
+   "id": "merengue-baby-come-back-decthebigmaker-ft-naxuel-tevez",
+   "name": "Baby come back",
+   "artist": "Decthebigmaker ft. Naxuel Tevez",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-302551/01-1396364-naxuel_hotmail.com-Baby%20come%20back%20-%20Decthebigmaker%20%20FT%20Naxuel%20Tevez.mp3"
+  },
+  {
+   "id": "merengue-muevelo-jhon-snash",
+   "name": "Muévelo",
+   "artist": "Jhon Snash",
+   "genre": "Merengue",
+   "url": "https://archive.org/download/jamendo-127171/05-1071799-Jhon%20Snash-muevelo.mp3"
+  },
+  {
+   "id": "regueton-te-conozco-neycom",
+   "name": "Te conozco?",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-628380/01-2307143-PUETO%20PA%20LO%20MIO%20RECORDS-Te%20conozco_%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
+  },
+  {
+   "id": "regueton-que-juidero-neycom",
+   "name": "Que juidero",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-607920/01-2263086-PUETO%20PA%20LO%20MIO%20RECORDS-QUE%20JUIDERO%20-%20NEYCOM%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
+  },
+  {
+   "id": "regueton-mis-pasos-neycom",
+   "name": "Mis pasos",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-607775/01-2263071-PUETO%20PA%20LO%20MIO%20RECORDS-MIS%20PASOS%20-%20NEYCOM%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
+  },
+  {
+   "id": "regueton-la-temporada-del-dinero-neycom",
+   "name": "La temporada del dinero",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-607839/01-2263083-PUETO%20PA%20LO%20MIO%20RECORDS-LA%20TEMPORADA%20DEL%20DINERO%20-%20NEYCOM%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
+  },
+  {
+   "id": "regueton-legal-o-ilegal-neycom",
+   "name": "Legal o ilegal",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-607776/01-2263073-PUETO%20PA%20LO%20MIO%20RECORDS-LEGAL%20O%20ILEGAL%20-%20NEYCOM%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
+  },
+  {
+   "id": "regueton-antes-neycom-x-letra-simbolica",
+   "name": "Antes",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-607867/01-2263084-PUETO%20PA%20LO%20MIO%20RECORDS-ANTES%20-%20NEYCOM%20x%20LETRA%20SIMBOLICA%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
+  },
+  {
+   "id": "regueton-leyenda-neycom",
+   "name": "Leyenda",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-607732/01-2262856-PUETO%20PA%20LO%20MIO%20RECORDS-LEYENDA%20-%20NEYCOM%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
+  },
+  {
+   "id": "regueton-vida-de-lujo-neycom",
+   "name": "Vida de lujo",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-597457/01-2239105-PUETO%20PA%20LO%20MIO%20RECORDS-VIDA%20DE%20LUJO%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
+  },
+  {
+   "id": "regueton-rico-y-caliente-neycom-matematico",
+   "name": "Rico y caliente",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-595412/01-2236072-PUETO%20PA%20LO%20MIO%20RECORDS-RICO%20y%20CALIENTE%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM%20_amp_%20MATEMATICO.mp3"
+  },
+  {
+   "id": "regueton-el-sistema-neycom-x-el-matematico",
+   "name": "El sistema",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-607868/01-2263085-PUETO%20PA%20LO%20MIO%20RECORDS-EL%20SISTEMA%20-%20NEYCOM%20x%20EL%20MATEMATICO%20by%20PUETO%20PA%20LO%20MIO%20RECORDS.mp3"
+  },
+  {
+   "id": "regueton-feliz-por-un-dia-neycom",
+   "name": "Feliz por un día",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-575503/01-2191533-PUETO%20PA%20LO%20MIO%20RECORDS-FELIZ%20POR%20UN%20DIA%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
+  },
+  {
+   "id": "regueton-la-hamaca-neycom",
+   "name": "La hamaca",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-566125/01-2169635-PUETO%20PA%20LO%20MIO%20RECORDS-LA%20HAMACA%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20NEYCOM.mp3"
+  },
+  {
+   "id": "regueton-money-money-neycom",
+   "name": "Money money",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-556022/01-2143359-PUETO%20PA%20LO%20MIO%20RECORDS-MONEY%20MONEY%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20-%20-%20NEYCOM.mp3"
+  },
+  {
+   "id": "regueton-de-revista-neycom",
+   "name": "De revista",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-547212/01-2128825-PUETO%20PA%20LO%20MIO%20RECORDS-DE%20REVISTA%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20-%20-%20NEYCOM.mp3"
+  },
+  {
+   "id": "regueton-yo-no-entiendo-neycom",
+   "name": "Yo no entiendo",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-530101/01-2059786-PUETO%20PA%20LO%20MIO%20RECORDS-YO%20NO%20ENTIENDO%20-%20PUETO%20PA%20LO%20MIO%20RECORDS%20Presenta%20-%20-%20NEYCOM.mp3"
+  },
+  {
+   "id": "regueton-me-pone-en-paraguay-neycom",
+   "name": "Me pone en Paraguay",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-508917/01-1999623-PUETO%20PA%20LO%20MIO%20RECORDS-ME%20PONE%20EN%20PARAGUAY%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-ya-se-lo-que-pasa-neycom",
+   "name": "Ya sé lo que pasa",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-499416/01-1978999-PUETO%20PA%20LO%20MIO%20RECORDS-YA%20SE%20LO%20QUE%20PASA%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-voy-a-controlar-neycom",
+   "name": "Voy a controlar",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-491070/01-1963500-PUETO%20PA%20LO%20MIO%20RECORDS-VOY%20A%20CONTROLAR%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-salgo-pa-la-calle-neycom-ft-jc",
+   "name": "Salgo pa la calle",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-487601/01-1954877-PUETO%20PA%20LO%20MIO%20RECORDS-SALGO%20PA%20LA%20CALLE%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20ft%20Jc%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-viejo-vacano-neycom",
+   "name": "Viejo vacano",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-477491/01-1933208-PUETO%20PA%20LO%20MIO%20RECORDS-VIEJO%20VACANO%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-cama-neycom-ft-galy-rd",
+   "name": "Cama",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-477490/01-1933207-PUETO%20PA%20LO%20MIO%20RECORDS-CAMA%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-te-ta-sofocando-neycom",
+   "name": "Te ta sofocando",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-454426/01-1884501-PUETO%20PA%20LO%20MIO%20RECORDS-TE%20TA%20SOFOCANDO%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-donde-tan-neycom-ft-choque-dineral",
+   "name": "Donde tan",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-453298/01-1882205-PUETO%20PA%20LO%20MIO%20RECORDS-Donde%20tan%20-%20Pueto%20pa%20lo%20mio%20records%20presenta%20Neycom%20Ft%20Choque%20Dineral.mp3"
+  },
+  {
+   "id": "regueton-wa-wa-neycom-ft-galy-rd",
+   "name": "Wa wa",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-416298/01-1856572-PUETO%20PA%20LO%20MIO%20RECORDS-WA%20WA%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20ft%20Galy%20Rd%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-tu-ta-aperisima-neycom",
+   "name": "Tu ta aperísima",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-416234/01-1847144-PUETO%20PA%20LO%20MIO%20RECORDS-TU%20TA%20APERISIMA%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-se-jodio-neycom-feat-cacon-chilena",
+   "name": "Se jodió",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-416037/01-1843495-PUETO%20PA%20LO%20MIO%20RECORDS-SE%20JODIO%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20feat%20Cacon%20chilena%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop_.mp3"
+  },
+  {
+   "id": "regueton-ay-ay-ay-maluca-neycom",
+   "name": "Ay ay ay maluca",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-415969/01-1843061-PUETO%20PA%20LO%20MIO%20RECORDS-AY%20AY%20AY%20MALUCA%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20-%20Neycom%20-%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop%2C%20dembow%2C%20reggaeton_.mp3"
+  },
+  {
+   "id": "regueton-ya-tu-no-me-gustas-neycom",
+   "name": "Ya tú no me gustas",
+   "artist": "NEYCOM",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-415003/01-1837122-PUETO%20PA%20LO%20MIO%20RECORDS-YA%20TU%20NO%20ME%20GUSTAS%20-%20Pueto%20pa%20lo%20mio%20records%20Presenta%20Neycom%20_clean%20version_%20_Musica%20urbana%2C%20trap%2C%20rap%2C%20hiphop_.mp3"
+  },
+  {
+   "id": "regueton-amigos-con-derechos-jorly-di-boy",
+   "name": "Amigos con derechos",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-578177/01-2197533-Jorly%20Di%20Boy-Amigos%20Con%20Derechos.mp3"
+  },
+  {
+   "id": "regueton-perro-malvado-jorly-di-boy",
+   "name": "Perro malvado",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-578181/01-2197534-Jorly%20Di%20Boy-Perro%20Malvado.mp3"
+  },
+  {
+   "id": "regueton-que-rico-repetirlo-jorly-di-boy",
+   "name": "Qué rico repetirlo",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-578182/01-2197538-Jorly%20Di%20Boy-Que%20Rico%20Repetirlo.mp3"
+  },
+  {
+   "id": "regueton-aventura-jorly-di-boy",
+   "name": "Aventura",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-578180/01-2197536-Jorly%20Di%20Boy-Aventura.mp3"
+  },
+  {
+   "id": "regueton-hasta-abajo-jorly-di-boy",
+   "name": "Hasta abajo",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-564515/01-2166076-Jorly%20Di%20Boy-Hasta%20Abajo.mp3"
+  },
+  {
+   "id": "regueton-otra-noche-mas-jorly-di-boy",
+   "name": "Otra noche más",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-550838/01-2136682-Jorly%20Di%20Boy-Otra%20Noche%20Mas.mp3"
+  },
+  {
+   "id": "regueton-dos-amores-jorly-di-boy",
+   "name": "Dos amores",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-550839/01-2136670-Jorly%20Di%20Boy-Dos%20Amores.mp3"
+  },
+  {
+   "id": "regueton-bailame-jorly-di-boy",
+   "name": "Báilame",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-550837/01-2136668-Jorly%20Di%20Boy-Bailame.mp3"
+  },
+  {
+   "id": "regueton-la-victima-jorly-di-boy",
+   "name": "La víctima",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-550836/01-2136667-Jorly%20Di%20Boy-La%20Victima.mp3"
+  },
+  {
+   "id": "regueton-que-tu-me-diste-jorly-di-boy",
+   "name": "Qué tú me diste",
+   "artist": "Jorly Di Boy",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-550842/01-2136695-Jorly%20Di%20Boy-Que%20Tu%20Me%20Diste.mp3"
+  },
+  {
+   "id": "regueton-princesa-danois",
+   "name": "Princesa",
+   "artist": "DANOIS",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-596666/01-2238909-DANOIS-Princesa.mp3"
+  },
+  {
+   "id": "regueton-besame-makkenzie-ft-leevon-y-myke-de-leon",
+   "name": "Bésame",
+   "artist": "MAKKENZIE ft. Leevon y Myke de León",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-453000/01-1881187-MAKKENZIE-Besame%20_FT.%20Leevon%20y%20Myke%20De%20Leon_.mp3"
+  },
+  {
+   "id": "regueton-solo-tu-makkenzie",
+   "name": "Solo tú",
+   "artist": "MAKKENZIE",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-339454/01-1775762-MAKKENZIE-Solo%20Tu%20_High%20Quality_.mp3"
+  },
+  {
+   "id": "regueton-el-problema-makkenzie",
+   "name": "El problema",
+   "artist": "MAKKENZIE",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-341926/01-1775767-MAKKENZIE-El%20Problema.mp3"
+  },
+  {
+   "id": "regueton-la-chapaupa-makkenzie-ft-aragon",
+   "name": "La chapaupa",
+   "artist": "MAKKENZIE ft. Aragón",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-330677/01-1646510-MAKKENZIE-La%20Chapaupa%20_ft%20Aragon_.mp3"
+  },
+  {
+   "id": "regueton-sola-makkenzie",
+   "name": "Sola",
+   "artist": "MAKKENZIE",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-316756/01-1478233-MAKKENZIE-Sola.mp3"
+  },
+  {
+   "id": "regueton-chocolate-makkenzie",
+   "name": "Chocolate",
+   "artist": "MAKKENZIE",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-276486/01-1303459-MAKKENZIE-Chocolate.mp3"
+  },
+  {
+   "id": "regueton-vamo-alla-makkenzie",
+   "name": "Vamo allá",
+   "artist": "MAKKENZIE",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-270441/01-1289500-MAKKENZIE-Vamo%20Alla.mp3"
+  },
+  {
+   "id": "regueton-que-rico-makkenzie",
+   "name": "Qué rico",
+   "artist": "MAKKENZIE",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-453001/01-1881191-MAKKENZIE-Que%20Rico.mp3"
+  },
+  {
+   "id": "regueton-la-ultima-noche-makkenzie-con-myke-de-leon",
+   "name": "La última noche",
+   "artist": "MAKKENZIE con Myke de León",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-590949/01-2226604-MAKKENZIE-LA%20ULTIMA%20NOCHE%20-%20con%20Myke%20de%20Leon.mp3"
+  },
+  {
+   "id": "regueton-bonita-no-llores-jhoyking",
+   "name": "Bonita no llores",
+   "artist": "JhoyKing",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-482020/01-1943879-JhoyKing-Bonita%20No%20Llores.mp3"
+  },
+  {
+   "id": "regueton-muevete-latino-jhoyking",
+   "name": "Muévete latino",
+   "artist": "JhoyKing",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-482007/01-1943868-JhoyKing-Muevete%20Latino.mp3"
+  },
+  {
+   "id": "regueton-guayeteo-jhoyking",
+   "name": "Guayeteo",
+   "artist": "JhoyKing",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-481782/01-1937914-JhoyKing-Guayeteo.mp3"
+  },
+  {
+   "id": "regueton-menorcita-no-me-mires-los-intokables-del-reggaeton",
+   "name": "Menorcita no me mires",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-303762/01-1644410-Los%20Intokables%20del%20reggaeton-Menorcita%20no%20me%20mires%20_Los%20Intokables_.mp3"
+  },
+  {
+   "id": "regueton-no-necesito-mas-presion-los-intokables-del-reggaeton",
+   "name": "No necesito más presión",
+   "artist": "Los Intokables del reggaeton",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-300495/01-1644409-Los%20Intokables%20del%20reggaeton-No%20necesito%20mas%20presion%20_Los%20Intokables_.mp3"
+  },
+  {
+   "id": "regueton-un-ratito-nama-lessky",
+   "name": "Un ratito nama",
+   "artist": "Lessky",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-452244/01-1879649-Lessky-Un%20Ratito%20Nama%20_Prod_%20Duran%20The%20Coach_.mp3"
+  },
+  {
+   "id": "regueton-no-me-llames-mas-lessky-ft-la-pekis",
+   "name": "No me llames más",
+   "artist": "Lessky ft. La Pekis",
+   "genre": "Reguetón",
+   "url": "https://archive.org/download/jamendo-310475/01-1817263-Lessky-NO%20ME%20LLAMES%20MAS%20_FT%20La%20Pekis_.mp3"
+  },
+  {
+   "id": "tecno-blow-my-mind-hasenchat",
+   "name": "Blow My Mind",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-611506/01-2271360-Hasenchat-Blow%20My%20Mind.mp3"
+  },
+  {
+   "id": "tecno-lost-in-the-groove-hasenchat",
+   "name": "Lost in the Groove",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-611506/05-2271364-Hasenchat-Lost%20in%20the%20Groove.mp3"
+  },
+  {
+   "id": "tecno-dancing-on-air-hasenchat",
+   "name": "Dancing on Air",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-611506/10-2271359-Hasenchat-Dancing%20on%20Air.mp3"
+  },
+  {
+   "id": "tecno-velvet-nights-hasenchat",
+   "name": "Velvet Nights",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-610974/01-2270244-Hasenchat-Velvet%20Nights.mp3"
+  },
+  {
+   "id": "tecno-mirage-hasenchat",
+   "name": "Mirage",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-610974/02-2270245-Hasenchat-Mirage.mp3"
+  },
+  {
+   "id": "tecno-neon-fever-dream-hasenchat",
+   "name": "Neon Fever Dream",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-610974/05-2270248-Hasenchat-Neon%20Fever%20Dream.mp3"
+  },
+  {
+   "id": "tecno-hardhouse-pulse-hasenchat",
+   "name": "Hardhouse Pulse",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-610974/08-2270251-Hasenchat-Hardhouse%20Pulse.mp3"
+  },
+  {
+   "id": "tecno-electric-dreams-hasenchat",
+   "name": "Electric Dreams",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-610974/10-2270246-Hasenchat-Electric%20Dreams.mp3"
+  },
+  {
+   "id": "tecno-music-makes-me-happy-hasenchat",
+   "name": "Music Makes Me Happy",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-602502/01-2252366-Hasenchat-Music%20Makes%20Me%20Happy.mp3"
+  },
+  {
+   "id": "tecno-step-the-floor-hasenchat",
+   "name": "Step the Floor",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-602502/03-2252397-Hasenchat-Step%20the%20Floor.mp3"
+  },
+  {
+   "id": "tecno-club-ready-hasenchat",
+   "name": "Club Ready",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-602502/11-2252395-Hasenchat-Club%20Ready.mp3"
+  },
+  {
+   "id": "tecno-sax-on-the-floor-hasenchat",
+   "name": "Sax on the Floor",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-602502/17-2252380-Hasenchat-Sax%20on%20the%20Floor.mp3"
+  },
+  {
+   "id": "tecno-groove-tonight-hasenchat",
+   "name": "Groove Tonight",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-602502/25-2252373-Hasenchat-Groove%20Tonight.mp3"
+  },
+  {
+   "id": "tecno-dance-all-night-hasenchat",
+   "name": "Dance All Night",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-602502/29-2252368-Hasenchat-Dance%20All%20Night.mp3"
+  },
+  {
+   "id": "tecno-rave-til-light-hasenchat",
+   "name": "Rave til Light",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-567792/04-2173931-Hasenchat-Rave%20til%20Light.mp3"
+  },
+  {
+   "id": "tecno-dance-until-the-light-hasenchat",
+   "name": "Dance Until the Light",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-567792/19-2173898-Hasenchat-Dance%20Until%20the%20Light.mp3"
+  },
+  {
+   "id": "tecno-dance-till-dawn-hasenchat",
+   "name": "Dance Till Dawn",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-567792/27-2173888-Hasenchat-Dance%20Till%20Dawn.mp3"
+  },
+  {
+   "id": "tecno-unmask-my-soul-hasenchat",
+   "name": "Unmask My Soul",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-563609/01-2164301-Hasenchat-Unmask%20My%20Soul.mp3"
+  },
+  {
+   "id": "tecno-yellow-taxi-hasenchat",
+   "name": "Yellow Taxi",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-563609/02-2164324-Hasenchat-Yellow%20Taxi.mp3"
+  },
+  {
+   "id": "tecno-queen-of-the-world-hasenchat",
+   "name": "Queen of the World",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-563609/11-2164316-Hasenchat-Queen%20of%20the%20World.mp3"
+  },
+  {
+   "id": "tecno-virginia-skies-hasenchat",
+   "name": "Virginia Skies",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-562636/01-2161431-Hasenchat-Virginia%20Skies.mp3"
+  },
+  {
+   "id": "tecno-pamela-hasenchat",
+   "name": "Pamela",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-562636/08-2161449-Hasenchat-Pamela.mp3"
+  },
+  {
+   "id": "tecno-raissa-hasenchat",
+   "name": "Raissa",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-564589/04-2166195-Hasenchat-Raissa.mp3"
+  },
+  {
+   "id": "tecno-jo-my-hero-hasenchat",
+   "name": "Jo My Hero",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-564589/13-2166204-Hasenchat-Jo%20My%20Hero.mp3"
+  },
+  {
+   "id": "tecno-im-alright-hasenchat",
+   "name": "Im Alright",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-128922/05-1082157-Hasenchat-Im%20Alright.mp3"
+  },
+  {
+   "id": "tecno-rain-hasenchat",
+   "name": "Rain",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-128922/06-1082158-Hasenchat-Rain.mp3"
+  },
+  {
+   "id": "tecno-funky-eurodance-hasenchat",
+   "name": "Funky EuroDance",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-128922/07-1082159-Hasenchat-Funky%20EuroDance.mp3"
+  },
+  {
+   "id": "tecno-better-life-hasenchat",
+   "name": "Better Life",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-128922/30-1082182-Hasenchat-Better%20Life.mp3"
+  },
+  {
+   "id": "tecno-spin-hasenchat",
+   "name": "Spin",
+   "artist": "Hasenchat",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-128922/25-1082177-Hasenchat-Spin.mp3"
+  },
+  {
+   "id": "tecno-better-generation-igor-pumphonia",
+   "name": "Better Generation",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-632242/01-2316198-Igor%20Pumphonia-Better%20Generation.mp3"
+  },
+  {
+   "id": "tecno-mirage-weaver-igor-pumphonia",
+   "name": "Mirage Weaver",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-625064/01-2301050-Igor%20Pumphonia-Mirage%20Weaver.mp3"
+  },
+  {
+   "id": "tecno-luminic-pulse-igor-pumphonia",
+   "name": "Luminic Pulse",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-624618/01-2299974-Igor%20Pumphonia-Luminic%20Pulse.mp3"
+  },
+  {
+   "id": "tecno-moonbeam-rhapsody-igor-pumphonia",
+   "name": "Moonbeam Rhapsody",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-619177/01-2288225-Igor%20Pumphonia-Moonbeam%20Rhapsody.mp3"
+  },
+  {
+   "id": "tecno-deep-inside-igor-pumphonia",
+   "name": "Deep Inside",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-592777/01-2231198-Igor%20Pumphonia-Igor%20Pumphonia%20-%20Deep%20Inside.mp3"
+  },
+  {
+   "id": "tecno-collapse-igor-pumphonia",
+   "name": "Collapse",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-509897/01-2002766-Igor%20Pumphonia-Igor%20Pumphonia%20-%20Collapse.mp3"
+  },
+  {
+   "id": "tecno-at-night-igor-pumphonia",
+   "name": "At Night",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-480606/01-1938435-Igor%20Pumphonia-Igor%20Pumphonia%20-%20At%20Night.mp3"
+  },
+  {
+   "id": "tecno-place-destination-igor-pumphonia",
+   "name": "Place Destination",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-470694/01-1919346-Igor%20Pumphonia-Igor%20Pumphonia%20-%20Place%20Destination.mp3"
+  },
+  {
+   "id": "tecno-hit-me-up-igor-pumphonia",
+   "name": "Hit Me Up",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-191084/01-1727801-Igor%20Pumphonia-Igor%20Pumphonia%20-%20Hit%20Me%20Up.mp3"
+  },
+  {
+   "id": "tecno-needed-love-igor-pumphonia",
+   "name": "Needed Love",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-190449/01-1720254-Igor%20Pumphonia-Igor%20Pumphonia%20-%20Needed%20Love.mp3"
+  },
+  {
+   "id": "tecno-sensation-igor-pumphonia",
+   "name": "Sensation",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-190420/01-1720010-Igor%20Pumphonia-Igor%20Pumphonia%20-%20Sensation.mp3"
+  },
+  {
+   "id": "tecno-technogen-igor-pumphonia",
+   "name": "Technogen",
+   "artist": "Igor Pumphonia",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-190316/01-1718789-Igor%20Pumphonia-Igor%20Pumphonia%20-%20Technogen.mp3"
+  },
+  {
+   "id": "tecno-carnaval-song-play-house",
+   "name": "Carnaval Song",
+   "artist": "Play House",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-628909/01-2308771-Play%20House-Carnaval%20Song.mp3"
+  },
+  {
+   "id": "tecno-hold-me-close-play-house",
+   "name": "Hold Me Close",
+   "artist": "Play House",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-619943/01-2290040-Play%20House-Hold%20Me%20Close.mp3"
+  },
+  {
+   "id": "tecno-summertime-party-play-house",
+   "name": "Summertime Party",
+   "artist": "Play House",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-613996/01-2276789-Play%20House-Summertime%20Party.mp3"
+  },
+  {
+   "id": "tecno-rave-sound-play-house",
+   "name": "Rave Sound",
+   "artist": "Play House",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-613959/01-2276754-Play%20House-Rave%20Sound.mp3"
+  },
+  {
+   "id": "tecno-edm-at-midnight-play-house",
+   "name": "EDM At Midnight",
+   "artist": "Play House",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-613963/01-2276755-Play%20House-EDM%20At%20Midnight.mp3"
+  },
+  {
+   "id": "tecno-a-tropical-house-anton-vlasov",
+   "name": "A Tropical House",
+   "artist": "Anton Vlasov",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-636620/01-2323266-Anton%20Vlasov-A%20Tropical%20House.mp3"
+  },
+  {
+   "id": "tecno-a-future-house-anton-vlasov",
+   "name": "A Future House",
+   "artist": "Anton Vlasov",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-636616/01-2323262-Anton%20Vlasov-A%20Future%20House.mp3"
+  },
+  {
+   "id": "tecno-electric-bones-infraction",
+   "name": "Electric Bones",
+   "artist": "Infraction",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-627440/01-2305726-Infraction-Electric%20Bones.mp3"
+  },
+  {
+   "id": "tecno-dance-on-infraction",
+   "name": "Dance On",
+   "artist": "Infraction",
+   "genre": "Tecno",
+   "url": "https://archive.org/download/jamendo-414613/01-1578391-Infraction-Dance%20On.mp3"
+  }
+ ]
 }

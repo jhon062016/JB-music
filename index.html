@@ -273,7 +273,7 @@ function draw(){
     queue=savedGenre;
     head=`<button data-back>‹ Géneros</button><h2>${esc(view.genre)}</h2>
       <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.${savedGenre.length?` · ${savedGenre.length} guardadas sin internet 💾`:''}</p>
-      <p><button class="add" data-dlgenre="${esc(view.genre)}">⬇ Descargar ${esc(view.genre)} para sin internet</button></p>`;
+      ${pendingGenre.length?`<p><button class="add" data-dlgenre="${esc(view.genre)}">⬇ Descargar ${esc(view.genre)} para sin internet (${pendingGenre.length})</button></p>`:''}`;
     h=(savedGenre.length?`<li class="sec" style="border:0">💾 Guardadas sin internet en ${esc(view.genre)} — toca y suena</li>`+savedGenre.map(songRow).join(''):'')
       +(pendingGenre.length?`<li class="sec" style="border:0">🎵 Canciones completas de ${esc(view.genre)} (${pendingGenre.length}) — toca y suena, se descarga sola ⬇</li>`
         +pendingGenre.map(x=>`<li style="--c:${COLORS[view.genre]||COLORS.Otro}">

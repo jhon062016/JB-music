@@ -253,7 +253,7 @@ function draw(){
   const q=norm($('q').value);
   $('tabs').innerHTML=[['genres','Géneros'],['artists','Artistas'],['songs','Mis canciones']]
     .map(([t,label])=>`<button data-tab="${t}" class="${view.type===t?'on':''}">${label}</button>`).join('')
-    +`<button data-eq="1">🎚 Ecualizador</button>`;
+    +`<button data-eq="1">🎚 Ecualizador</button><button data-update="1">🔄 Actualizar app v40</button>`;
   let head='', h='';
   queue=[];
 
@@ -760,7 +760,15 @@ function toggleEQ(force){
   $('eqbtn').textContent=eqOn?'🎚 Ecualizar ✓':'🎚 Ecualizar';
 }
 $('eqbtn').onclick=()=>{ $('eq').hidden=!$('eq').hidden; if(!$('eq').hidden) eqUI(); };
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-eq]'); if(!b) return;
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-update]')){
+    try{ const regs=await navigator.serviceWorker.getRegistrations();
+      for(const r of regs) await r.unregister();
+      const keys=await caches.keys(); for(const k of keys) await caches.delete(k);
+    }catch(_){}
+    location.reload(); return;
+  }
+  const b=e.target.closest('[data-eq]'); if(!b) return;
   $('eq').hidden=!$('eq').hidden; if(!$('eq').hidden){ eqUI(); $('eq').scrollIntoView({behavior:'smooth',block:'center'}); } });
 $('eqon').onclick=()=>toggleEQ();
 $('eqreset').onclick=()=>{ eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50}; saveEQ(); eqUI(); applyEQ(); };

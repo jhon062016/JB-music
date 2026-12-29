@@ -264,13 +264,20 @@ function draw(){
     const favIdx=n=>{const i=favOrder.findIndex(f=>norm(f)===norm(n));return i<0?999:i;};
     const names=artistsOf(view.genre).filter(n=>norm(n).includes(q))
       .sort((x,y)=>(favIdx(x)-favIdx(y))||(remoteOf(y,view.genre).length-remoteOf(x,view.genre).length)||x.localeCompare(y,'es'));
-    const savedGenre=songs.filter(s=>s.genre===view.genre&&norm(s.name+' '+s.artist).includes(q)
-      &&(!['Dembow','Bachata','Típico','Merengue'].includes(view.genre)||(ARTISTS[view.genre]||[]).some(a=>norm(a)===norm(s.artist))));
+    const savedGenre=songs.filter(s=>s.genre===view.genre&&norm(s.name+' '+s.artist).includes(q));
+    const pendingGenre=remoteCatalog.filter(x=>x.genre===view.genre&&!isHiddenArtist(x.artist)
+      &&norm(x.name+' '+x.artist).includes(q)&&!savedGenre.some(s=>s.remoteId===(x.id||x.url)));
     queue=savedGenre;
     head=`<button data-back>‹ Géneros</button><h2>${esc(view.genre)}</h2>
       <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.${savedGenre.length?` · ${savedGenre.length} guardadas sin internet 💾`:''}</p>
       <p><button class="add" data-dlgenre="${esc(view.genre)}">⬇ Descargar ${esc(view.genre)} para sin internet</button></p>`;
-    h=(savedGenre.length?`<li class="sec" style="border:0">💾 Guardadas sin internet en ${esc(view.genre)} — toca y suena</li>`+savedGenre.map(songRow).join('')
+    h=(savedGenre.length?`<li class="sec" style="border:0">💾 Guardadas sin internet en ${esc(view.genre)} — toca y suena</li>`+savedGenre.map(songRow).join(''):'')
+      +(pendingGenre.length?`<li class="sec" style="border:0">🎵 Canciones completas de ${esc(view.genre)} (${pendingGenre.length}) — toca y suena, se descarga sola ⬇</li>`
+        +pendingGenre.map(x=>`<li style="--c:${COLORS[view.genre]||COLORS.Otro}">
+          <button class="t" data-remote="${esc(x.id||x.url)}">
+          <span class="thumb">♪</span>
+          <span class="meta"><b>${esc(x.name)}</b>
+          <small>${esc(x.artist)} · completa · suena ahora y queda sin internet ⬇</small></span></button></li>`).join('')
         +`<li class="sec" style="border:0">Artistas de ${esc(view.genre)}</li>`:'')
       +(names.map(n=>artistRow(n,view.genre)).join('')
       ||`<p class="v">Ningún artista de ${esc(view.genre)} con ese nombre.</p>`);
@@ -308,7 +315,7 @@ function draw(){
     }else if(!mine.length&&!pendingRemote.length){
       h+=`<p class="v">En esta carpeta solo van canciones completas. Todavía no hay ninguna guardada de ${esc(view.artist)}.<br><br>
         Toca <b>“Añadir música”</b> estando aquí y lo que elijas queda en la carpeta de ${esc(view.artist)}, sin internet.
-        ${navigator.onLine?'':'<br><br>Sin internet no puedo cargar su lista del catálogo; con internet sí.'}<br><br><button class="add" data-retry="${esc(view.artist)}">🔄 Cargar canciones de ${esc(view.artist)}</button></p>`;
+        ${navigator.onLine?'':'<br><br>Sin internet no puedo cargar su lista del catálogo; con internet sí.'}<br><br><a class="add" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(view.artist+' canciones completas')}">▶ Escuchar ${esc(view.artist)} completo en YouTube</a></p>`;
     }
   }
   else if(view.type==='artists' || (view.type==='genres'&&q)){

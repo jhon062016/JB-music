@@ -284,7 +284,7 @@ function draw(){
     head=`<button data-backgenre="${esc(view.genre)}">‹ ${esc(view.genre)}</button>
       <h2>${esc(view.artist)}</h2>
       <p class="sub">${esc(view.genre)} · solo canciones de ${esc(view.artist)}.</p>
-      <p><button class="add" data-dlartist="${esc(view.artist)}" data-genre="${esc(view.genre)}">⬇ Descargar a ${esc(view.artist)} para sin internet</button></p>`;
+      ${remoteOf(view.artist,view.genre).length?`<p><button class="add" data-dlartist="${esc(view.artist)}" data-genre="${esc(view.genre)}">⬇ Descargar a ${esc(view.artist)} para sin internet</button></p>`:''}`;
     const pendingRemote=remoteOf(view.artist,view.genre)
       .filter(x=>norm(x.name).includes(q)&&!mine.some(s=>s.remoteId===(x.id||x.url)));
     h=mine.length?`<li class="sec" style="border:0">Guardadas sin internet ✓</li>`+mine.map(songRow).join(''):'';

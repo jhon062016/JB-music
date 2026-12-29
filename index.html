@@ -48,8 +48,8 @@ li .t:active{background:#ffffff14}
 .gcard small{color:#ffffffcc;font-size:13px;z-index:1}
 p.v{color:var(--mute);padding:22px 4px;line-height:1.55}
 #bar{display:none;position:fixed;bottom:0;left:0;right:0;background:#181818f5;backdrop-filter:blur(16px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--line)}
-body.has-song:not(.home-view) #bar{display:block}
-body.has-song:not(.home-view){padding-bottom:190px}
+body.has-song #bar{display:block}
+body.has-song{padding-bottom:190px}
 #bar .inner{max-width:680px;margin:auto}
 #title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #seek{width:100%;padding:0;margin:10px 0 6px;accent-color:var(--hi)}
@@ -218,7 +218,6 @@ function songRow(s){
 }
 
 function draw(){
-  document.body.classList.toggle('home-view',view.type==='genres');
   const q=norm($('q').value);
   $('tabs').innerHTML=[['genres','Géneros'],['artists','Artistas'],['songs','Mis canciones']]
     .map(([t,label])=>`<button data-tab="${t}" class="${view.type===t?'on':''}">${label}</button>`).join('');

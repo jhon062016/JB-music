@@ -198,7 +198,7 @@ function artistsOf(genre){
   for(const s of songs) if(s.genre===genre) names.push(s.artist||'Sin artista');
   for(const x of remoteCatalog) if(x.genre===genre&&!isHiddenArtist(x.artist)&&!deletedRemoteIds().has(x.id||x.url)) names.push(x.artist||'Sin artista');
   const seen=new Map();
-  for(const n of names) if(!seen.has(norm(n))) seen.set(norm(n),n);
+  for(const n of names) if(!isHiddenArtist(n)&&!seen.has(norm(n))) seen.set(norm(n),n);
   return [...seen.values()].sort((x,y)=>x.localeCompare(y,'es'));
 }
 function genreOfArtist(name){
@@ -318,7 +318,7 @@ function draw(){
   }
   else if(view.type==='songs'){
     $('q').placeholder='🔎 Buscar en mis canciones';
-    queue=songs.filter(s=>norm(s.name+' '+s.artist+' '+s.genre).includes(q));
+    queue=songs.filter(s=>!isHiddenArtist(s.artist)&&norm(s.name+' '+s.artist+' '+s.genre).includes(q));
     head=`<h2>Mis canciones</h2><p class="sub">Guardadas en el teléfono · suenan sin internet ✓</p>
       <p><button class="add" data-dlall="1">⬇ Descargar todo el catálogo (pesado, usa wifi)</button></p>`;
     h=queue.map(songRow).join('')

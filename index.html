@@ -296,8 +296,7 @@ function draw(){
           <span class="meta"><b>${esc(x.name)}</b>
           <small>${esc(x.artist)} · ${navigator.onLine?'suena ahora y queda sin internet ⬇':'esperando internet para descargar'}</small></span></button></li>`).join('');
     }
-    const cat=catalogArtist&&norm(catalogArtist)===norm(view.artist)
-      ? catalog.filter(c=>norm(c.name).includes(q)) : [];
+    const cat=[]; /* solo completas: nada de vistas previas cortadas */
     if(catalogLoading){
       h+=`<p class="v">Cargando las canciones de ${esc(view.artist)}…</p>`;
     }else if(cat.length){
@@ -308,7 +307,7 @@ function draw(){
           <span class="meta"><b>${cur&&cur.preview===c.preview?'▶ ':''}${esc(c.name)}</b>
           <small>${esc(view.artist)}${c.album?' · '+esc(c.album):''} · vista previa</small></span></button></li>`).join('');
     }else if(!mine.length&&!pendingRemote.length){
-      h+=`<p class="v">Todavía no hay canciones guardadas de ${esc(view.artist)}.<br><br>
+      h+=`<p class="v">En esta carpeta solo van canciones completas. Todavía no hay ninguna guardada de ${esc(view.artist)}.<br><br>
         Toca <b>“Añadir música”</b> estando aquí y lo que elijas queda en la carpeta de ${esc(view.artist)}, sin internet.
         ${navigator.onLine?'':'<br><br>Sin internet no puedo cargar su lista del catálogo; con internet sí.'}<br><br><button class="add" data-retry="${esc(view.artist)}">🔄 Cargar canciones de ${esc(view.artist)}</button></p>`;
     }
@@ -376,7 +375,7 @@ async function embeddedList(artist){
   }
   return listasJB[norm(artist)]||[];
 }
-function loadCatalog(artist){
+function loadCatalog(artist){ catalog=[]; catalogLoading=false; draw(); return;
   catalogArtist=artist;
   catalog=[];
   try{ catalog=JSON.parse(localStorage.getItem('catalogo:'+norm(artist))||'[]'); }catch(_){}

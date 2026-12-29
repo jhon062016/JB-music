@@ -608,6 +608,7 @@ async function syncCatalog(manual=false){
     const cat=await r.json();
     const items=Array.isArray(cat)?cat:(cat.songs||[]);
     let added=0;
+    const pending=items.filter(item=>item&&item.url&&item.name&&!songs.some(s=>s.remoteId===(item.id||item.url)));
     for(const item of items){
       if(!item||!item.url||!item.name) continue;
       const remoteId=item.id||item.url;
@@ -622,7 +623,9 @@ async function syncCatalog(manual=false){
       }));
       saveCustomArtist(artist,genre);
       added++;
+      setStatus(`⬇ Descargando para sin internet: ${added} de ${pending.length} · ${item.name}`);
       songs=await tx('readonly',s=>s.getAll());
+      draw();
     }
     await load();
     setStatus(added

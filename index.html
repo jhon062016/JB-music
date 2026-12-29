@@ -57,6 +57,11 @@ p.v{color:var(--mute);padding:22px 4px;line-height:1.55}
 #play{background:#fff!important;color:#000;font-size:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;padding:0}
 .small{font-size:13px;color:var(--mute);margin-top:14px}
 .sec{font-weight:800;font-size:19px;margin:20px 0 4px}
+#eq{background:#181818;border:1px solid var(--line);border-radius:16px;padding:6px 16px 16px;margin:12px 0}
+.eqrow{display:grid;grid-template-columns:104px 1fr 44px;align-items:center;gap:10px;padding:7px 0}
+.eqrow label{font-weight:700}
+.eqrow output{color:var(--mute);text-align:right;font-size:14px}
+.eqrow input{width:100%;padding:0;accent-color:var(--hi)}
 .iconbtn{background:none;color:var(--mute);padding:8px}
 </style>
 </head>
@@ -77,9 +82,22 @@ p.v{color:var(--mute);padding:22px 4px;line-height:1.55}
   <button id="newf">📁 Nueva carpeta</button>
   <button id="sync">↻ Actualizar</button>
   <button id="sound">🎧 Sonido bonito ✓</button>
+  <button id="eqbtn">🎚 Ecualizar</button>
 </div>
 <input type="file" id="f" multiple accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" hidden>
 
+
+<section id="eq" hidden>
+  <h2>🎚 Ecualizador</h2>
+  <p class="sub">Gradúa la música a tu gusto. Para tus canciones guardadas.</p>
+  <div class="row" id="presets"></div>
+  <div id="sliders"></div>
+  <div class="row">
+    <button id="eqon" class="add">Activar ecualizador</button>
+    <button id="eqreset">Poner normal</button>
+  </div>
+  <p class="small">“Voz sola” y “Solo bajo” acercan el sonido con el ecualizador; separar la voz perfecta de una canción ya mezclada no se puede en vivo. Con el ecualizador activo, el iPhone puede pausar al apagar la pantalla; en Normal sigue sonando bloqueado.</p>
+</section>
 <div class="row" id="tabs"></div>
 <div id="head"></div>
 <ul id="list"></ul>
@@ -472,6 +490,100 @@ if('mediaSession' in navigator){
   navigator.mediaSession.setActionHandler('stop',()=>{ a.pause(); a.currentTime=0; });
   try{ navigator.mediaSession.setActionHandler('seekto',e=>{ if(e.seekTime!=null) a.currentTime=e.seekTime; }); }catch(_){}
 }
+
+
+/* Ecualizador: bajo, golpe, instrumentos, voz, brillo y ambiente. */
+const EQ_BANDS=[
+ ['bajo','🔊 Bajo','lowshelf',110],
+ ['golpe','🥁 Golpe','peaking',60],
+ ['instrumentos','🎸 Instrumentos','peaking',500],
+ ['voz','🎤 Voz','peaking',2500],
+ ['brillo','✨ Brillo','highshelf',8000]
+];
+const EQ_PRESETS={
+ 'Normal':{bajo:0,golpe:0,instrumentos:0,voz:0,brillo:0,ambiente:0},
+ '🎤 Voz sola':{bajo:-12,golpe:-12,instrumentos:-7,voz:8,brillo:-3,ambiente:8},
+ '🔊 Solo bajo':{bajo:10,golpe:8,instrumentos:-10,voz:-12,brillo:-12,ambiente:0},
+ '🎉 Fiesta / chipeo':{bajo:7,golpe:6,instrumentos:2,voz:3,brillo:5,ambiente:10},
+ '🌙 Suave':{bajo:3,golpe:0,instrumentos:1,voz:2,brillo:-4,ambiente:18},
+ '✨ Brillante':{bajo:1,golpe:2,instrumentos:2,voz:4,brillo:8,ambiente:6},
+ '🎸 Instrumentos':{bajo:2,golpe:1,instrumentos:8,voz:-8,brillo:3,ambiente:10}
+};
+let eqSettings={...EQ_PRESETS['Normal']};
+try{ eqSettings={...eqSettings,...JSON.parse(localStorage.getItem('eqJB')||'{}')}; }catch(_){}
+let eqOn=false, actx=null, eqNodes={}, wetGain=null;
+function eqUI(){
+  $('presets').innerHTML=Object.keys(EQ_PRESETS).map(n=>`<button data-preset="${esc(n)}">${esc(n)}</button>`).join('');
+  $('sliders').innerHTML=EQ_BANDS.map(([k,label])=>`
+    <div class="eqrow"><label for="eq-${k}">${label}</label>
+    <input type="range" id="eq-${k}" min="-12" max="12" step="1" value="${eqSettings[k]}">
+    <output id="eqo-${k}">${eqSettings[k]>0?'+':''}${eqSettings[k]}</output></div>`).join('')
+    +`<div class="eqrow"><label for="eq-ambiente">🏟 Ambiente</label>
+    <input type="range" id="eq-ambiente" min="0" max="60" step="1" value="${eqSettings.ambiente}">
+    <output id="eqo-ambiente">${eqSettings.ambiente}%</output></div>`;
+  for(const [k] of [...EQ_BANDS,['ambiente']]){
+    $('eq-'+k).oninput=e=>{
+      eqSettings[k]=Number(e.target.value);
+      $('eqo-'+k).textContent=k==='ambiente'?eqSettings[k]+'%':(eqSettings[k]>0?'+':'')+eqSettings[k];
+      saveEQ(); applyEQ();
+    };
+  }
+  $('presets').querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
+    eqSettings={...EQ_PRESETS[b.dataset.preset]};
+    saveEQ(); eqUI(); applyEQ();
+    if(!eqOn) toggleEQ(true);
+    setStatus('🎚 '+b.dataset.preset);
+  });
+}
+function saveEQ(){ localStorage.setItem('eqJB',JSON.stringify(eqSettings)); }
+function buildEQ(){
+  if(actx) return;
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  const src=actx.createMediaElementSource(a);
+  let node=src;
+  for(const [k,,type,freq] of EQ_BANDS){
+    const f=actx.createBiquadFilter();
+    f.type=type; f.frequency.value=freq; f.Q.value=type==='peaking'?0.9:0.7;
+    eqNodes[k]=f; node.connect(f); node=f;
+  }
+  const comp=actx.createDynamicsCompressor();
+  node.connect(comp); comp.connect(actx.destination);
+  // Ambiente: reverberación suave en paralelo
+  const conv=actx.createConvolver();
+  const len=actx.sampleRate*1.8, buf=actx.createBuffer(2,len,actx.sampleRate);
+  for(let ch=0;ch<2;ch++){ const d=buf.getChannelData(ch);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6); }
+  conv.buffer=buf;
+  wetGain=actx.createGain(); wetGain.gain.value=0;
+  node.connect(conv); conv.connect(wetGain); wetGain.connect(actx.destination);
+}
+function applyEQ(){
+  if(!actx) return;
+  const t0=actx.currentTime;
+  for(const [k] of EQ_BANDS){
+    eqNodes[k].gain.setTargetAtTime(eqOn?eqSettings[k]:0,t0,.03);
+  }
+  wetGain.gain.setTargetAtTime(eqOn?eqSettings.ambiente/100*.55:0,t0,.03);
+}
+function toggleEQ(force){
+  eqOn=force!==undefined?force:!eqOn;
+  if(eqOn){
+    buildEQ();
+    actx.resume().catch(()=>{});
+    if(cur&&cur.preview) setStatus('🎚 Ecualizador para tus guardadas; la vista previa suena normal');
+  }
+  applyEQ();
+  $('eqon').textContent=eqOn?'Ecualizador activo ✓ (toca para apagar)':'Activar ecualizador';
+  $('eqbtn').textContent=eqOn?'🎚 Ecualizar ✓':'🎚 Ecualizar';
+}
+$('eqbtn').onclick=()=>{ $('eq').hidden=!$('eq').hidden; if(!$('eq').hidden) eqUI(); };
+$('eqon').onclick=()=>toggleEQ();
+$('eqreset').onclick=()=>{ eqSettings={...EQ_PRESETS['Normal']}; saveEQ(); eqUI(); applyEQ(); };
+a.addEventListener('play',()=>{ if(eqOn&&actx) actx.resume().catch(()=>{}); });
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&eqOn&&actx) actx.resume().catch(()=>{});
+});
+eqUI();
 
 /* Actualización automática de canciones nuevas del catálogo JB. */
 async function syncCatalog(manual=false){

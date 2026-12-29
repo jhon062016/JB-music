@@ -195,6 +195,7 @@ function saveCustomArtist(name,genre){
 }
 function artistsOf(genre){
   const names=[...(ARTISTS[genre]||[])];
+  if(['Bachata','Típico','Merengue'].includes(genre)) return names.filter(n=>!isHiddenArtist(n));
   for(const c of customArtists()) if(c.genre===genre) names.push(c.name);
   for(const s of songs) if(s.genre===genre) names.push(s.artist||'Sin artista');
   for(const x of remoteCatalog) if(x.genre===genre&&!isHiddenArtist(x.artist)&&!deletedRemoteIds().has(x.id||x.url)) names.push(x.artist||'Sin artista');
@@ -265,7 +266,7 @@ function draw(){
     const names=artistsOf(view.genre).filter(n=>norm(n).includes(q))
       .sort((x,y)=>(favIdx(x)-favIdx(y))||(remoteOf(y,view.genre).length-remoteOf(x,view.genre).length)||x.localeCompare(y,'es'));
     const savedGenre=songs.filter(s=>s.genre===view.genre&&norm(s.name+' '+s.artist).includes(q));
-    const pendingGenre=remoteCatalog.filter(x=>x.genre===view.genre&&!isHiddenArtist(x.artist)
+    const pendingGenre=['Bachata','Típico','Merengue'].includes(view.genre)?[]:remoteCatalog.filter(x=>x.genre===view.genre&&!isHiddenArtist(x.artist)
       &&norm(x.name+' '+x.artist).includes(q)&&!savedGenre.some(s=>s.remoteId===(x.id||x.url)));
     queue=savedGenre;
     head=`<button data-back>‹ Géneros</button><h2>${esc(view.genre)}</h2>

@@ -47,7 +47,9 @@ li .t:active{background:#ffffff14}
 .gcard b{font-size:21px;letter-spacing:-.3px;z-index:1}
 .gcard small{color:#ffffffcc;font-size:13px;z-index:1}
 p.v{color:var(--mute);padding:22px 4px;line-height:1.55}
-#bar{position:fixed;bottom:0;left:0;right:0;background:#181818f5;backdrop-filter:blur(16px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--line)}
+#bar{display:none;position:fixed;bottom:0;left:0;right:0;background:#181818f5;backdrop-filter:blur(16px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--line)}
+body.has-song:not(.home-view) #bar{display:block}
+body.has-song:not(.home-view){padding-bottom:190px}
 #bar .inner{max-width:680px;margin:auto}
 #title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #seek{width:100%;padding:0;margin:10px 0 6px;accent-color:var(--hi)}
@@ -216,6 +218,7 @@ function songRow(s){
 }
 
 function draw(){
+  document.body.classList.toggle('home-view',view.type==='genres');
   const q=norm($('q').value);
   $('tabs').innerHTML=[['genres','Géneros'],['artists','Artistas'],['songs','Mis canciones']]
     .map(([t,label])=>`<button data-tab="${t}" class="${view.type===t?'on':''}">${label}</button>`).join('');
@@ -361,6 +364,7 @@ async function analyzeSong(s){
 }
 function playSaved(s){
   if(!s) return;
+  document.body.classList.add('has-song');
   cur=s;
   applyVolume(s);
   analyzeSong(s);
@@ -374,6 +378,7 @@ function playSaved(s){
 }
 function playPreview(c,artist,genre){
   if(!navigator.onLine){ setStatus('Sin internet: la vista previa necesita internet. Tus guardadas sí suenan ✓'); return; }
+  document.body.classList.add('has-song');
   cur={preview:c.preview,name:c.name,artist};
   a.volume=1; a.playbackRate=1;
   a.src=c.preview;

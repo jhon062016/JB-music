@@ -89,7 +89,7 @@ body.has-song{padding-bottom:190px}
 <div class="row">
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizador</button>
-  <button data-update="1">🔄 Actualizar app v55</button>
+  <button data-update="1">🔄 Actualizar app v56</button>
 </div>
 
 <section id="eq" hidden>
@@ -149,10 +149,12 @@ const tx=(mode,fn)=>new Promise((ok,no)=>{
 function setStatus(t){ $('status').textContent=t; }
 
 async function load(){
-  songs=await tx('readonly',s=>s.getAll());
+  const all=await tx('readonly',s=>s.getAll());
+  // Solo metadatos en memoria: los archivos quedan en IndexedDB y se
+  // piden de uno en uno al reproducir (cargarlos todos tumba Safari).
+  songs=all.map(({file,...m})=>({...m,size:m.size||(file?file.size:0)}));
   songs.sort((x,y)=>(y.addedAt||0)-(x.addedAt||0)||String(x.name).localeCompare(String(y.name),'es'));
   draw();
-  (async()=>{ for(const s of songs) await analyzeSong(s); })();
 }
 function songRow(s){
   return `<li>
@@ -177,34 +179,19 @@ function applyVolume(s){
   a.playbackRate=1;
   if('preservesPitch' in a) a.preservesPitch=true;
 }
-async function analyzeSong(s){
-  if(!s||s.gain||!s.file||s._analyzing) return;
-  s._analyzing=true;
-  try{
-    const buf=await s.file.arrayBuffer();
-    const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
-    const audio=await ctx.decodeAudioData(buf);
-    const data=audio.getChannelData(0);
-    let sum=0,n=0;
-    for(let i=0;i<data.length;i+=Math.max(1,Math.floor(data.length/200000))){ sum+=data[i]*data[i]; n++; }
-    const rms=Math.sqrt(sum/Math.max(1,n));
-    if(rms>0){
-      s.gain=Math.min(1,Math.max(.35,.18/rms));
-      const {_analyzing,...clean}=s;
-      await tx('readwrite',o=>o.put(clean));
-      if(cur&&cur.id===s.id) applyVolume(s);
-    }
-  }catch(_){}
-  s._analyzing=false;
-}
-function playSaved(s){
+async function playSaved(s){
   if(!s) return;
+  let file=s.file;
+  if(!file){
+    try{ const rec=await tx('readonly',o=>o.get(s.id)); file=rec&&rec.file; }
+    catch(_){ setStatus('No se pudo abrir esa canción. Inténtalo otra vez.'); return; }
+  }
+  if(!file){ setStatus('Esa canción ya no está guardada.'); return; }
   document.body.classList.add('has-song');
   cur=s;
   applyVolume(s);
-  analyzeSong(s);
   if(url) URL.revokeObjectURL(url);
-  url=URL.createObjectURL(s.file);
+  url=URL.createObjectURL(file);
   a.src=url;
   a.play().catch(()=>{});
   $('title').textContent=s.name+(s.artist?' — '+s.artist:'');
@@ -248,35 +235,47 @@ document.addEventListener('click',async e=>{
     li.querySelector('.add').onclick=async ev=>{
       ev.stopPropagation();
       const i=li.querySelectorAll('input');
-      s.name=i[0].value.trim()||s.name;
-      s.artist=i[1].value.trim()||'Sin artista';
-      await tx('readwrite',o=>o.put(s)); load();
+      const rec=await tx('readonly',o=>o.get(s.id));
+      if(rec){ rec.name=i[0].value.trim()||rec.name;
+        rec.artist=i[1].value.trim()||'Sin artista';
+        await tx('readwrite',o=>o.put(rec)); }
+      load();
     };
   }
 });
 
 $('f').onchange=async e=>{
+  const files=[...e.target.files];
+  e.target.value='';
+  if(!files.length) return;
   try{ await navigator.storage?.persist?.(); }catch(_){}
-  let added=0, skipped=0;
-  try{
-    for(const file of e.target.files){
+  let added=0, skipped=0; const errs=[];
+  for(let n=0;n<files.length;n++){
+    const file=files[n];
+    setStatus(`⏳ Guardando ${n+1} de ${files.length}: ${file.name}…`);
+    await new Promise(r=>setTimeout(r,30)); // deja pintar el aviso
+    try{
+      if(file.size>200*1024*1024){
+        errs.push(`«${file.name}» es demasiado grande (${Math.round(file.size/1048576)} MB). En el teléfono guarda mejor archivos de menos de 200 MB.`);
+        continue;
+      }
       const base=file.name.replace(/\.[^.]+$/,''), i=base.indexOf(' - ');
       const artist=i>0?base.slice(0,i).trim():'Sin artista';
       const name=i>0?base.slice(i+3).trim():base;
-      const dup=songs.some(s=>norm(s.name)===norm(name)&&norm(s.artist)===norm(artist)&&s.file&&s.file.size===file.size);
+      const dup=songs.some(s=>norm(s.name)===norm(name)&&norm(s.artist)===norm(artist)&&s.size===file.size);
       if(dup){ skipped++; continue; }
-      // Videos MP4/MOV: se guardan como audio para que suenen como canción.
+      // MP4/MOV como audio sin copiar datos: slice solo re-etiqueta.
       const stored=(file.type.startsWith('video/')||/\.(mp4|m4v|mov)$/i.test(file.name))
-        ? new Blob([file],{type:'audio/mp4'}) : file;
-      await tx('readwrite',o=>o.add({name,artist,genre:'Otro',file:stored,addedAt:Date.now()}));
+        ? file.slice(0,file.size,'audio/mp4') : file;
+      await tx('readwrite',o=>o.add({name,artist,genre:'Otro',file:stored,size:file.size,addedAt:Date.now()}));
       added++;
+    }catch(x){
+      errs.push(`No se pudo guardar «${file.name}»: ${(x&&x.name==='QuotaExceededError')?'no queda espacio en el teléfono':(x&&x.message)||'error al guardar'}.`);
     }
-    setStatus(added?`✓ ${added} guardada${added===1?'':'s'} sin internet${skipped?` · ${skipped} repetida${skipped===1?'':'s'}`:''}`:'No se añadió nada nuevo');
-  }catch(x){
-    setStatus('No se pudo guardar. Revisa el espacio libre del teléfono.');
   }
-  e.target.value='';
   await load();
+  const ok=added?`✓ ${added} guardada${added===1?'':'s'} sin internet${skipped?` · ${skipped} repetida${skipped===1?'':'s'}`:''}`:(skipped?'Ya estaba guardada':'No se añadió nada');
+  setStatus(errs.length?ok+' · '+errs.join(' '):ok);
 };
 $('q').oninput=draw;
 $('play').onclick=()=>!cur?playSaved(queue[0]||songs[0]):(a.paused?a.play():a.pause());

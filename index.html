@@ -96,7 +96,7 @@ body.has-song{padding-bottom:190px}
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizar</button>
 </div>
-<input type="file" id="f" multiple accept="audio/*" style="position:absolute;opacity:0;width:1px;height:1px">
+<input type="file" id="f" multiple accept="audio/*,video/mp4,video/quicktime,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus,.mp4,.m4v,.mov,.aiff,.caf" style="position:absolute;opacity:0;width:1px;height:1px">
 
 
 <section id="eq" hidden>
@@ -592,7 +592,11 @@ $('f').onchange=async e=>{
       const name=i>0?base.slice(i+3).trim():base;
       const dup=songs.some(s=>norm(s.name)===norm(name)&&norm(s.artist)===norm(artist)&&s.file&&s.file.size===file.size);
       if(dup){ skipped++; continue; }
-      await tx('readwrite',o=>o.add({name,artist,genre,file,addedAt:Date.now()}));
+      // Videos MP4/MOV (p. ej. bajados de YouTube): se guardan como audio
+      // para que el reproductor los suene igual que una canción.
+      const stored=(file.type.startsWith('video/')||/\.(mp4|m4v|mov)$/i.test(file.name))
+        ? new Blob([file],{type:'audio/mp4'}) : file;
+      await tx('readwrite',o=>o.add({name,artist,genre,file:stored,addedAt:Date.now()}));
       saveCustomArtist(artist,genre);
       added++;
     }

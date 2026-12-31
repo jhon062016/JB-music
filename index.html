@@ -91,7 +91,7 @@ body.has-song{padding-bottom:190px}
 <div class="row">
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizador</button>
-  <button data-update="1">🔄 Actualizar app v57</button>
+  <button data-update="1">🔄 Actualizar app v58</button>
 </div>
 
 <section id="eq" hidden>
@@ -115,7 +115,7 @@ body.has-song{padding-bottom:190px}
   <p class="small">“Voz sola” y “Solo bajo” acercan el sonido con el ecualizador; separar la voz perfecta de una canción ya mezclada no se puede en vivo. Con el ecualizador activo, el iPhone puede pausar al apagar la pantalla; en Normal sigue sonando bloqueado.</p>
 </section>
 
-<h2>Mis canciones</h2>
+<h2>Mis canciones <span id="total" style="color:var(--hi)">· 0 en total</span></h2>
 <p class="sub" style="text-align:left">Las que tú subas · suenan sin internet ✓</p>
 <input type="search" id="q" placeholder="🔎 Buscar en mis canciones" autocomplete="off">
 <ul id="list"></ul>
@@ -169,6 +169,7 @@ function songRow(s){
     <button class="iconbtn" data-del="${s.id}" aria-label="Borrar canción" title="Borrar canción">🗑</button></li>`;
 }
 function draw(){
+  $('total').textContent=`· ${songs.length} en total`;
   const q=norm($('q').value);
   queue=songs.filter(s=>norm(s.name+' '+(s.artist||'')).includes(q));
   $('list').innerHTML=queue.map(songRow).join('')

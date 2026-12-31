@@ -167,8 +167,10 @@ const GENRES=Object.keys(ARTISTS);
 const $=id=>document.getElementById(id), a=$('a');
 let db, songs=[], view={type:'genres'}, queue=[], cur=null, url=null, shuf=false, rep=false, syncing=false;
 let catalog=[], catalogArtist=null, catalogLoading=false;
+/* Sin listas creadas por Muse: no hay catálogo remoto.
+   Solo los artistas del usuario y las canciones que él añada (IndexedDB). */
 let remoteCatalog=[];
-try{ remoteCatalog=JSON.parse(localStorage.getItem('catalogoJB')||'[]'); }catch(_){ remoteCatalog=[]; }
+try{ localStorage.removeItem('catalogoJB'); localStorage.removeItem('listasJB'); }catch(_){}
 const deletedRemoteIds=()=>new Set(JSON.parse(localStorage.getItem('deletedRemoteIds')||'[]'));
 const HIDDEN_ARTISTS=new Set(['ctoonzmusic','marshall aquicci','minor tunez','neycom','los intokables del reggaeton','a-one','allgenius music','bony']);
 const userDeletedArtists=()=>new Set(JSON.parse(localStorage.getItem('artistasBorrados')||'[]'));
@@ -198,7 +200,6 @@ function artistsOf(genre){
   if(['Dembow','Bachata','Típico','Merengue'].includes(genre)) return names.filter(n=>!isHiddenArtist(n));
   for(const c of customArtists()) if(c.genre===genre) names.push(c.name);
   for(const s of songs) if(s.genre===genre) names.push(s.artist||'Sin artista');
-  for(const x of remoteCatalog) if(x.genre===genre&&!isHiddenArtist(x.artist)&&!deletedRemoteIds().has(x.id||x.url)) names.push(x.artist||'Sin artista');
   const seen=new Map();
   for(const n of names) if(!isHiddenArtist(n)&&!seen.has(norm(n))) seen.set(norm(n),n);
   return [...seen.values()].sort((x,y)=>x.localeCompare(y,'es'));
@@ -230,12 +231,11 @@ async function load(){
 
 function artistRow(name,genre){
   const count=savedCount(name);
-  const total=remoteOf(name,genre).length;
   return `<li style="--c:${COLORS[genre]||COLORS.Otro}">
     <button class="t" data-artist="${esc(name)}" data-genre="${esc(genre)}">
     <span class="av">${esc(name.replace(/^(El|La|Los|Las) /i,'').charAt(0).toUpperCase())}</span>
     <span class="meta"><b>${esc(name)}</b>
-    <small>${genre}${total?` · ${total} canción${total===1?'':'es'}${count?` · ${count} sin internet ✓`:' · descargando ⬇'}`:count?` · ${count} guardada${count===1?'':'s'} sin internet ✓`:' · Artista'}</small></span>
+    <small>${genre}${count?` · ${count} guardada${count===1?'':'s'} sin internet ✓`:' · Artista'}</small></span>
     <span class="chev">›</span>
     </button>
     <button class="iconbtn" data-delartist="${esc(name)}" aria-label="Borrar carpeta de ${esc(name)}" title="Borrar carpeta">🗑</button></li>`;
@@ -254,7 +254,7 @@ function draw(){
   const q=norm($('q').value);
   $('tabs').innerHTML=[['genres','Géneros'],['artists','Artistas'],['songs','Mis canciones']]
     .map(([t,label])=>`<button data-tab="${t}" class="${view.type===t?'on':''}">${label}</button>`).join('')
-    +`<button data-eq="1">🎚 Ecualizador</button><button data-update="1">🔄 Actualizar app v40</button>`;
+    +`<button data-eq="1">🎚 Ecualizador</button><button data-update="1">🔄 Actualizar app v53</button>`;
   let head='', h='';
   queue=[];
 
@@ -268,19 +268,10 @@ function draw(){
     const savedGenre=songs.filter(s=>s.genre===view.genre&&norm(s.name+' '+s.artist).includes(q)
       &&(!['Dembow','Bachata','Típico','Merengue'].includes(view.genre)
          ||(ARTISTS[view.genre]||[]).some(a=>norm(a)===norm(s.artist))));
-    const pendingGenre=['Dembow','Bachata','Típico','Merengue'].includes(view.genre)?[]:remoteCatalog.filter(x=>x.genre===view.genre&&!isHiddenArtist(x.artist)
-      &&norm(x.name+' '+x.artist).includes(q)&&!savedGenre.some(s=>s.remoteId===(x.id||x.url)));
     queue=savedGenre;
     head=`<button data-back>‹ Géneros</button><h2>${esc(view.genre)}</h2>
-      <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.${savedGenre.length?` · ${savedGenre.length} guardadas sin internet 💾`:''}</p>
-      ${pendingGenre.length?`<p><button class="add" data-dlgenre="${esc(view.genre)}">⬇ Descargar ${esc(view.genre)} para sin internet (${pendingGenre.length})</button></p>`:''}`;
-    h=(savedGenre.length?`<li class="sec" style="border:0">💾 Guardadas sin internet en ${esc(view.genre)} — toca y suena</li>`+savedGenre.map(songRow).join(''):'')
-      +(pendingGenre.length?`<li class="sec" style="border:0">🎵 Canciones completas de ${esc(view.genre)} (${pendingGenre.length}) — toca y suena, se descarga sola ⬇</li>`
-        +pendingGenre.map(x=>`<li style="--c:${COLORS[view.genre]||COLORS.Otro}">
-          <button class="t" data-remote="${esc(x.id||x.url)}">
-          <span class="thumb">♪</span>
-          <span class="meta"><b>${esc(x.name)}</b>
-          <small>${esc(x.artist)} · completa · suena ahora y queda sin internet ⬇</small></span></button></li>`).join('')
+      <p class="sub">${names.length} artistas de ${esc(view.genre)} — solo estos.${savedGenre.length?` · ${savedGenre.length} guardadas sin internet 💾`:''}</p>`;
+    h=(savedGenre.length?`<li class="sec" style="border:0">💾 Guardadas sin internet en ${esc(view.genre)} — toca y suena</li>`+savedGenre.map(songRow).join('')
         +`<li class="sec" style="border:0">Artistas de ${esc(view.genre)}</li>`:'')
       +(names.map(n=>artistRow(n,view.genre)).join('')
       ||`<p class="v">Ningún artista de ${esc(view.genre)} con ese nombre.</p>`);
@@ -293,33 +284,12 @@ function draw(){
     head=`<button data-backgenre="${esc(view.genre)}">‹ ${esc(view.genre)}</button>
       <h2>${esc(view.artist)}</h2>
       <p class="sub">${esc(view.genre)} · solo canciones de ${esc(view.artist)}.</p>
-      ${remoteOf(view.artist,view.genre).length?`<p><button class="add" data-dlartist="${esc(view.artist)}" data-genre="${esc(view.genre)}">⬇ Descargar a ${esc(view.artist)} para sin internet</button></p>`:''}`;
-    const pendingRemote=remoteOf(view.artist,view.genre)
-      .filter(x=>norm(x.name).includes(q)&&!mine.some(s=>s.remoteId===(x.id||x.url)));
+      <p><label class="add" for="f" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">＋ Añadir música a ${esc(view.artist)}</label></p>`;
+    const pendingRemote=[];
     h=mine.length?`<li class="sec" style="border:0">Guardadas sin internet ✓</li>`+mine.map(songRow).join(''):'';
-    if(pendingRemote.length){
-      h+=`<li class="sec" style="border:0">Canciones de ${esc(view.artist)} · toca y suena, se descarga sola ⬇</li>`
-        +pendingRemote.map(x=>`<li style="--c:${COLORS[view.genre]||COLORS.Otro}">
-          <button class="t" data-remote="${esc(x.id||x.url)}">
-          <span class="thumb">♪</span>
-          <span class="meta"><b>${esc(x.name)}</b>
-          <small>${esc(x.artist)} · ${navigator.onLine?'suena ahora y queda sin internet ⬇':'esperando internet para descargar'}</small></span></button></li>`).join('');
-    }
-    const cat=[]; /* sin mandar a YouTube: solo canciones guardadas en la app */
-    if(catalogLoading){
-      h+=`<p class="v">Cargando las canciones de ${esc(view.artist)}…</p>`;
-    }else if(cat.length){
-      h+=`<li class="sec" style="border:0">Canciones de ${esc(view.artist)} (${cat.length}) · toca y escúchala completa en YouTube ▶</li>`
-        +cat.map(c=>`<li style="--c:${COLORS[view.genre]||COLORS.Otro}">
-          <a class="t" style="text-decoration:none;color:inherit" target="_blank" rel="noopener"
-             href="https://www.youtube.com/results?search_query=${encodeURIComponent(view.artist+' '+c.name)}">
-          <span class="thumb">▶</span>
-          <span class="meta"><b>${esc(c.name)}</b>
-          <small>${esc(view.artist)}${c.album?' · '+esc(c.album):''} · completa en YouTube</small></span></a></li>`).join('');
-    }else if(!mine.length&&!pendingRemote.length&&!cat.length){
+    if(!mine.length){
       h+=`<p class="v">En esta carpeta solo van canciones completas. Todavía no hay ninguna guardada de ${esc(view.artist)}.<br><br>
-        Toca <b>“Añadir música”</b> estando aquí y lo que elijas queda en la carpeta de ${esc(view.artist)}, sin internet.
-        ${navigator.onLine?'':'<br><br>Sin internet no puedo cargar su lista del catálogo; con internet sí.'}<br><br></p>`;
+        Toca <b>“＋ Añadir música a ${esc(view.artist)}”</b> y lo que elijas queda en su carpeta, sin internet.</p>`;
     }
   }
   else if(view.type==='artists' || (view.type==='genres'&&q)){
@@ -335,27 +305,13 @@ function draw(){
   else if(view.type==='songs'){
     $('q').placeholder='🔎 Buscar en mis canciones';
     queue=songs.filter(s=>!isHiddenArtist(s.artist)&&norm(s.name+' '+s.artist+' '+s.genre).includes(q));
-    head=`<h2>Mis canciones</h2><p class="sub">Guardadas en el teléfono · suenan sin internet ✓</p>
-      <p><button class="add" data-dlall="1">⬇ Descargar todo el catálogo (pesado, usa wifi)</button></p>`;
+    head=`<h2>Mis canciones</h2><p class="sub">Guardadas en el teléfono · suenan sin internet ✓</p>`;
     h=queue.map(songRow).join('')
       ||`<p class="v">Todavía no has añadido música.<br><br>Entra a un género, toca el artista y ahí toca <b>“Añadir música”</b>.</p>`;
   }
   else{ /* genres */
     $('q').placeholder='🔎 Buscar canción o artista';
-    const byGenre={};
-    remoteCatalog.filter(x=>!isHiddenArtist(x.artist)).forEach(x=>{
-      (byGenre[x.genre]=byGenre[x.genre]||[]).push(x);});
-    const listenNow=Object.keys(byGenre).flatMap(g=>byGenre[g].slice(0,3));
-    head=`<h2>🎵 Escuchar ahora</h2>
-      <p class="sub">De todos los géneros con canciones completas: toca una y suena aquí mismo, y se descarga sola sin internet ⬇</p>
-      <ul style="list-style:none;margin:0 0 14px;padding:0">
-      ${listenNow.map(x=>`<li style="--c:${COLORS[x.genre]||COLORS.Otro}">
-        <button class="t" data-remote="${esc(x.id||x.url)}">
-        <span class="thumb">♪</span>
-        <span class="meta"><b>${esc(x.name)}</b>
-        <small>${esc(x.artist)} · ${esc(x.genre)} · completa</small></span></button></li>`).join('')}
-      </ul>
-      <h2>Géneros</h2><p class="sub">Toca un género y solo ves sus artistas.</p>`;
+    head=`<h2>Géneros</h2><p class="sub">Toca un género y solo ves sus artistas.</p>`;
     h=GENRES.filter(g=>g!=='Otro'||artistsOf('Otro').length).map(g=>{
       const count=artistsOf(g).length;
       const saved=songs.filter(s=>s.genre===g).length;
@@ -374,56 +330,13 @@ function draw(){
   if(g) $('gimp').value=g;
 }
 
-/* Catálogo del artista (vista previa oficial, con internet).
-   La lista queda guardada para ver los nombres sin internet. */
-async function itunesSongs(artist){
-  const r=await fetch('https://itunes.apple.com/search?media=music&entity=song&limit=200&country=DO&term='+encodeURIComponent(artist));
-  const data=await r.json();
-  const seen=new Set(), items=[];
-  for(const x of (data&&data.results)||[]){
-    if(!x.previewUrl||!x.trackName) continue;
-    if(norm(x.artistName)!==norm(artist)&&!norm(x.artistName).includes(norm(artist))) continue;
-    const k=norm(x.trackName); if(seen.has(k)) continue; seen.add(k);
-    items.push({name:x.trackName,album:x.collectionName||'',preview:x.previewUrl});
-    if(items.length>=100) break;
-  }
-  return items;
-}
-let listasJB=null;
-async function embeddedList(artist){
-  if(!listasJB){
-    try{ listasJB=await (await fetch('listas.json')).json(); }
-    catch(_){ try{ listasJB=JSON.parse(localStorage.getItem('listasJB')||'{}'); }catch(__){ listasJB={}; } }
-    try{ localStorage.setItem('listasJB',JSON.stringify(listasJB)); }catch(_){}
-  }
-  return listasJB[norm(artist)]||[];
-}
+/* Sin listas creadas por Muse: en la carpeta de un artista solo van
+   las canciones que el usuario añada él mismo. */
 function loadCatalog(artist){
   catalogArtist=artist;
   catalog=[];
-  try{ catalog=JSON.parse(localStorage.getItem('catalogo:'+norm(artist))||'[]'); }catch(_){}
-  catalogLoading=true; draw();
-  embeddedList(artist).then(async items=>{
-    if(!items.length&&navigator.onLine) items=await itunesSongs(artist).catch(()=>[]);
-    return items;
-  }).then(items=>{
-    if(items.length){ catalog=items;
-      try{ localStorage.setItem('catalogo:'+norm(artist),JSON.stringify(items)); }catch(_){} }
-  }).catch(()=>{}).finally(()=>{ catalogLoading=false; draw(); });
-}
-
-/* Llena de una vez las carpetas de dembow famosos: guarda sus listas
-   para que al entrar ya estén llenas, también los nombres sin internet. */
-async function prefetchDembow(){
-  if(!navigator.onLine) return;
-  const favs=[...(ARTISTS.Dembow||[]).slice(0,19),...(ARTISTS.Bachata||[]),...(ARTISTS['Típico']||[]),...(ARTISTS.Merengue||[])];
-  for(const artist of favs){
-    const key='catalogo:'+norm(artist);
-    try{ if(JSON.parse(localStorage.getItem(key)||'[]').length>=20) continue; }catch(_){}
-    try{ const items=await itunesSongs(artist);
-      if(items.length) localStorage.setItem(key,JSON.stringify(items)); }catch(_){}
-  }
-  if(view.type==='genre'&&view.genre==='Dembow') draw();
+  catalogLoading=false;
+  draw();
 }
 
 function applyVolume(s){
@@ -464,19 +377,6 @@ function playSaved(s){
   $('title').textContent=s.name+' — '+s.artist;
   media(s.name,s.artist,s.genre);
   draw();
-}
-function playRemote(item){
-  if(!item) return;
-  document.body.classList.add('has-song');
-  cur={remoteId:item.id||item.url,name:item.name,artist:item.artist,genre:item.genre};
-  a.volume=1; a.playbackRate=1;
-  a.src=item.url;
-  a.play().catch(()=>{});
-  $('title').textContent=item.name+' — '+item.artist;
-  media(item.name,item.artist,item.genre);
-  setStatus('▶ Sonando · se descarga sola para sin internet ⬇');
-  draw();
-  downloadItems([item],item.name,true);
 }
 function playPreview(c,artist,genre){
   if(!navigator.onLine){ setStatus('Sin internet: la vista previa necesita internet. Tus guardadas sí suenan ✓'); return; }
@@ -526,7 +426,6 @@ document.addEventListener('click',async e=>{
     loadCatalog(d.artist);
   }
   else if(d.play){ playSaved(s); }
-  else if(d.remote){ playRemote(remoteCatalog.find(x=>(x.id||x.url)===d.remote)); }
   else if(d.delartist){
     if(b.textContent==='🗑'){ b.textContent='¿Borrar carpeta?'; return; }
     const del=userDeletedArtists(); del.add(norm(d.delartist));
@@ -536,9 +435,6 @@ document.addEventListener('click',async e=>{
     await load();
     setStatus('🗑 Carpeta de '+d.delartist+' borrada. No vuelve a aparecer.');
   }
-  else if(d.dlgenre){ downloadItems(remoteCatalog.filter(x=>x.genre===d.dlgenre),d.dlgenre); }
-  else if(d.dlartist){ downloadItems(remoteOf(d.dlartist,d.genre),d.dlartist); }
-  else if(d.dlall){ downloadItems(remoteCatalog,'todo el catálogo'); }
   else if(d.preview!==undefined && d.preview!==''){
     const c=catalog[Number(d.preview)];
     if(c) playPreview(c,view.artist,view.genre);
@@ -805,61 +701,11 @@ document.addEventListener('visibilitychange',()=>{
 });
 eqUI();
 
-/* Catálogo JB: la lista se actualiza con internet; descargar es por carpeta/artista
-   para no llenar el teléfono de golpe. Lo descargado suena sin internet. */
-let downloading=false;
-async function downloadItems(items,label,silent=false){
-  if(downloading||!navigator.onLine) return;
-  const deletedIds=deletedRemoteIds();
-  const pending=items.filter(item=>item&&item.url&&item.name&&!isHiddenArtist(item.artist)&&!deletedIds.has(item.id||item.url)
-    &&!songs.some(s=>s.remoteId===(item.id||item.url)));
-  if(!pending.length){ if(!silent) setStatus('✓ '+label+' ya está descargado sin internet'); return; }
-  downloading=true;
-  let added=0;
-  try{
-    for(const item of pending){
-      const res=await fetch(item.url,{cache:'no-store'});
-      if(!res.ok) continue;
-      const file=await res.blob();
-      const artist=item.artist||'Sin artista';
-      const genre=GENRES.includes(item.genre)?item.genre:genreOfArtist(artist);
-      await tx('readwrite',o=>o.add({name:item.name,artist,genre,file,remoteId:item.id||item.url,addedAt:Date.now()}));
-      saveCustomArtist(artist,genre);
-      added++;
-      setStatus(`⬇ Descargando ${label}: ${added} de ${pending.length} · ${item.name}`);
-      songs=await tx('readonly',s=>s.getAll());
-      draw();
-    }
-    await load();
-    setStatus(`✓ ${label}: ${added} canción${added===1?'':'es'} descargada${added===1?'':'s'} · suenan sin internet`);
-  }catch(_){ setStatus('Se cortó la descarga; al tocar descargar otra vez sigue donde iba'); }
-  finally{ downloading=false; }
-}
+/* Sin catálogo que sincronizar: «Actualizar» solo confirma la biblioteca. */
 async function syncCatalog(manual=false){
-  if(syncing) return;
-  if(!navigator.onLine){
-    setStatus('Sin internet · usando tu biblioteca guardada ✓');
-    return;
-  }
-  syncing=true;
-  if(manual) setStatus('Buscando canciones nuevas…');
-  try{
-    const r=await fetch('catalog.json?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) throw new Error('catalog');
-    const cat=await r.json();
-    const items=Array.isArray(cat)?cat:(cat.songs||[]);
-    remoteCatalog=items;
-    try{ localStorage.setItem('catalogoJB',JSON.stringify(items)); }catch(_){}
-    draw();
-    const deletedIds=deletedRemoteIds();
-    const pending=items.filter(item=>item&&item.url&&!deletedIds.has(item.id||item.url)
-      &&!songs.some(s=>s.remoteId===(item.id||item.url))).length;
-    setStatus(pending
-      ? `✓ Lista actualizada: ${items.length} canciones · ${pending} por descargar · entra a una carpeta y toca ⬇ Descargar`
-      : '✓ Actualizada · todo descargado sin internet');
-  }catch(_){
-    setStatus('Tu biblioteca guardada está lista sin internet ✓');
-  }finally{ syncing=false; }
+  if(manual) setStatus(navigator.onLine
+    ? '✓ Tu biblioteca está al día · solo tus artistas y tus canciones'
+    : 'Sin internet · usando tu biblioteca guardada ✓');
 }
 $('sound').textContent=bonito?'🎧 Sonido bonito ✓':'🎧 Sonido bonito';
 $('sound').onclick=()=>{
@@ -872,7 +718,7 @@ $('sound').onclick=()=>{
 $('sync').onclick=()=>syncCatalog(true);
 window.addEventListener('online',()=>syncCatalog());
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible') syncCatalog(); prefetchDembow();
+  if(document.visibilityState==='visible') syncCatalog();
 });
 
 const req=indexedDB.open('jbmusica',1);

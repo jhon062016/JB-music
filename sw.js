@@ -1,5 +1,5 @@
-const C = 'jb-musica-v52';
-const F = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'catalog.json', 'listas.json'];
+const C = 'jb-musica-v53';
+const F = ['./', 'index.html', 'manifest.webmanifest', 'icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

@@ -44,7 +44,13 @@ body.has-song #bar{display:block}
 body.has-song{padding-bottom:190px}
 #bar .inner{max-width:680px;margin:auto}
 #title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#seek{width:100%;padding:0;margin:10px 0 6px;accent-color:var(--hi)}
+#seek{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:44px;padding:0;margin:6px 0 2px;background:transparent;cursor:pointer;touch-action:pan-y}
+#seek::-webkit-slider-runnable-track{height:12px;border-radius:999px;background:linear-gradient(90deg,#1ed760 var(--p),#4d4d4d var(--p));box-shadow:inset 0 1px 3px #000c,0 0 10px #1ed76055}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid #1ed760;box-shadow:0 2px 10px #000c,0 0 12px #1ed76088}
+#seek:active::-webkit-slider-thumb{width:32px;height:32px;margin-top:-10px;background:#1ed760;border-color:#fff}
+#seek::-moz-range-track{height:12px;border-radius:999px;background:#4d4d4d;box-shadow:inset 0 1px 3px #000c}
+#seek::-moz-range-progress{height:12px;border-radius:999px;background:#1ed760;box-shadow:0 0 10px #1ed76055}
+#seek::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #1ed760;box-shadow:0 2px 10px #000c}
 #bar .row{justify-content:center;align-items:center;margin:2px 0 0}
 #bar button{background:none;font-size:15px}
 #bar button.on{background:none!important;color:var(--hi)!important}
@@ -83,7 +89,7 @@ body.has-song{padding-bottom:190px}
 <div class="row">
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizador</button>
-  <button data-update="1">🔄 Actualizar app v54</button>
+  <button data-update="1">🔄 Actualizar app v55</button>
 </div>
 
 <section id="eq" hidden>
@@ -283,11 +289,11 @@ a.onplay=()=>{ $('play').textContent='⏸';
 a.onpause=()=>{ $('play').textContent='▶';
   if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused'; };
 a.onended=()=>rep?a.play():step(1);
-a.ontimeupdate=()=>{ if(a.duration){ $('seek').value=a.currentTime/a.duration*100;
+a.ontimeupdate=()=>{ if(a.duration){ const p=a.currentTime/a.duration*100; $('seek').value=p; $('seek').style.setProperty('--p',p+'%');
   if('mediaSession' in navigator && navigator.mediaSession.setPositionState){
     try{ navigator.mediaSession.setPositionState({duration:a.duration,playbackRate:a.playbackRate,position:a.currentTime}); }catch(_){}
   } } };
-$('seek').oninput=e=>{ if(a.duration) a.currentTime=e.target.value/100*a.duration; };
+$('seek').oninput=e=>{ e.target.style.setProperty('--p',e.target.value+'%'); if(a.duration) a.currentTime=e.target.value/100*a.duration; };
 if('mediaSession' in navigator){
   navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));
   navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));

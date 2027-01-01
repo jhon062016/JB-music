@@ -92,6 +92,40 @@ body.has-song{padding-bottom:240px}
 .split button{width:100%;padding:15px;font-size:17px;font-weight:900;margin-top:8px}
 .split button.off{background:#e11;color:#fff}
 .split button.on{background:var(--hi);color:#000}
+
+/* v66: perillas estilo radio + 3 pres de car audio */
+.knob{position:relative;border-radius:50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;flex:0 0 auto;outline:none}
+.knob:active{cursor:grabbing}
+.knob:focus-visible{box-shadow:0 0 0 3px #1ed76088}
+.knob svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(135deg)}
+.knob circle{fill:none;stroke-width:5;stroke-linecap:round}
+.knob .track{stroke:#2e2e2e;stroke-dasharray:197.9 263.9}
+.knob .arc{stroke:#1ed760;filter:drop-shadow(0 0 5px #1ed760aa)}
+.knobcore{position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#4a4a4a,#1a1a1a 55%,#050505);border:1px solid #ffffff2a;box-shadow:0 8px 20px #000c,inset 0 2px 5px #ffffff33,inset 0 -8px 14px #000;display:grid;place-items:center}
+.knobcore::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px dashed #ffffff1f}
+.pointer{position:absolute;left:50%;top:50%;width:4px;height:34%;margin-left:-2px;border-radius:99px;background:#1ed760;box-shadow:0 0 8px #1ed760;transform-origin:50% 0}
+.knobpct{position:relative;font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px #000}
+.masterpre{text-align:center;background:radial-gradient(120% 140% at 50% 0,#1d2b1d,#0a0a0a 72%);border:1px solid #2f4a2f;border-radius:18px;padding:14px 10px 12px;margin:12px 0;box-shadow:inset 0 1px 0 #ffffff14,0 12px 28px #0009}
+.masterpre .knob{width:132px;height:132px;margin:6px auto 2px}
+.masterpre .knobpct{font-size:24px}
+.masterpre h3{font-size:19px;letter-spacing:.6px}
+.pres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.pre{background:linear-gradient(180deg,#202020,#0b0b0b);border:1px solid #3a3a3a;border-radius:16px;padding:12px 6px 10px;text-align:center;box-shadow:inset 0 1px 0 #ffffff1a,0 10px 24px #0009}
+.pre .tag{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#8f8f8f}
+.pre h3{font-size:16px;margin:2px 0 4px;white-space:nowrap}
+.led{display:inline-block;width:10px;height:10px;border-radius:50%;background:#1ed760;box-shadow:0 0 10px #1ed760;vertical-align:1px;margin-right:5px}
+.led.off{background:#e11;box-shadow:0 0 10px #e11}
+.pre .knob{width:min(96px,26vw);height:min(96px,26vw);margin:4px auto 2px}
+.pre .knobpct{font-size:17px}
+.pre .lvl{color:var(--mute);font-size:12px;font-weight:700}
+.pre button{width:100%;padding:11px 2px;font-size:13.5px;font-weight:900;margin-top:8px}
+.pre button.off{background:#e11;color:#fff}
+.pre button.on{background:var(--hi);color:#000}
+.knobhint{text-align:center;color:var(--mute);font-size:13px;margin:2px 0 4px}
+#volrow{justify-content:center}
+#knob-volbar{width:68px;height:68px}
+#knob-volbar .knobpct{font-size:13px}
+#vollabel{font-weight:800;color:var(--mute);font-size:13px;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -112,7 +146,7 @@ body.has-song{padding-bottom:240px}
 <div class="row">
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizador</button>
-  <button data-update="1">🔄 Actualizar app v65</button>
+  <button data-update="1">🔄 Actualizar app v66</button>
 </div>
 
 <section id="eq" hidden>
@@ -126,24 +160,32 @@ body.has-song{padding-bottom:240px}
     <button class="eqtile" data-eqtab="limiter"><b>∿</b><small>LIMITER</small></button>
     <button class="eqtile" data-eqtab="memory"><b>💾</b><small>MEMORIAS</small></button>
   </div>
-  <div class="split">
-    <h3>🔊 Bajo</h3>
-    <p class="sub">Solo los graves profundos. 100% es normal, 200% es el doble de fuerte, 0% es silencio.</p>
-    <div class="splitrow"><input type="range" id="bajovol" min="0" max="200" step="5" value="100" aria-label="Volumen del bajo"><output id="bajopct">100%</output></div>
-    <button id="bajobtn" class="on">Apagar bajo</button>
+  <div class="masterpre">
+    <h3>🎛 VOLUMEN GENERAL</h3>
+    <div class="knob" id="knob-volumen" role="slider" tabindex="0" aria-label="Perilla de volumen general" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div>
+    <p class="knobhint">Arrastra la bolita hacia arriba para subir, hacia abajo para bajar. En 0% silencio total.</p>
   </div>
-  <div class="split">
-    <h3>📢 Bocina</h3>
-    <p class="sub">La bocina principal: medios y voz. 100% es normal, 200% es el doble de fuerte, 0% es silencio.</p>
-    <div class="splitrow"><input type="range" id="bocvol" min="0" max="200" step="5" value="100" aria-label="Volumen de la bocina"><output id="bocpct">100%</output></div>
-    <button id="bocbtn" class="on">Apagar bocina</button>
+  <div class="pres">
+    <div class="pre">
+      <div class="tag">PRE 1</div><h3><span class="led" id="bajoled"></span>🔊 Bajo</h3>
+      <div class="knob" id="knob-bajo" role="slider" tabindex="0" aria-label="Perilla del bajo" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div>
+      <div class="lvl">Nivel <output id="bajopct">100%</output></div>
+      <button id="bajobtn" class="on">Apagar bajo</button>
+    </div>
+    <div class="pre">
+      <div class="tag">PRE 2</div><h3><span class="led" id="bocled"></span>📢 Bocina</h3>
+      <div class="knob" id="knob-bocina" role="slider" tabindex="0" aria-label="Perilla de la bocina" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div>
+      <div class="lvl">Nivel <output id="bocpct">100%</output></div>
+      <button id="bocbtn" class="on">Apagar bocina</button>
+    </div>
+    <div class="pre">
+      <div class="tag">PRE 3</div><h3><span class="led" id="twled"></span>🐦 Tweeters</h3>
+      <div class="knob" id="knob-tw" role="slider" tabindex="0" aria-label="Perilla de los tweeters" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div>
+      <div class="lvl">Nivel <output id="twpct">100%</output></div>
+      <button id="twbtn" class="on">Apagar tweeters</button>
+    </div>
   </div>
-  <div class="split">
-    <h3>🐦 Tweeters (agudos)</h3>
-    <p class="sub">Solo los agudos. Cada uno se apaga y se gradúa por separado: apaga dos y queda el otro solo.</p>
-    <div class="splitrow"><input type="range" id="twvol" min="0" max="200" step="5" value="100" aria-label="Volumen de los tweeters"><output id="twpct">100%</output></div>
-    <button id="twbtn" class="on">Apagar tweeters</button>
-  </div>
+  <p class="knobhint">Como 3 pres de música: cada perilla sube o baja lo suyo por separado, hasta 200%. Apaga dos y queda el otro solo. Doble toque en una perilla la pone en 100%.</p>
   <div class="row" id="presets"></div>
   <div id="sliders"></div>
   <div id="prosliders"></div>
@@ -166,8 +208,8 @@ body.has-song{padding-bottom:240px}
   <div id="times"><span id="tcur">0:00</span><span id="ttot">0:00</span></div>
   <div id="volrow">
     <button id="volbtn" aria-label="Silenciar o quitar silencio">🔊</button>
-    <input type="range" id="vol" min="0" max="100" step="1" value="100" aria-label="Volumen">
-    <span id="volpct">100%</span>
+    <div class="knob" id="knob-volbar" role="slider" tabindex="0" aria-label="Perilla de volumen" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div>
+    <span id="vollabel">VOLUMEN<br><span id="volpct">100%</span></span>
   </div>
   <div class="row">
     <button id="shuf">Aleatorio</button>
@@ -227,8 +269,8 @@ function draw(){
     : 'Para instalarla: Compartir → Añadir a pantalla de inicio. Ábrela una vez con internet.';
 }
 function volUI(){
-  $('vol').value=volLevel;
-  $('vol').style.setProperty('--p',volLevel+'%');
+  setKnobVisual('knob-volbar',volLevel,0,100);
+  setKnobVisual('knob-volumen',volLevel,0,100);
   $('volpct').textContent=volLevel+'%';
   $('volbtn').textContent=volLevel===0?'🔇':volLevel<40?'🔈':volLevel<75?'🔉':'🔊';
 }
@@ -480,15 +522,6 @@ function eqUI(){
     const el=$(map[b.dataset.eqtab]); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
   });
   splitUI();
-  $('bajovol').oninput=e=>{ eqSettings.bajoVol=Number(e.target.value);
-    if(eqSettings.bajoVol>0) eqSettings.bajoOn=true;
-    saveEQ(); splitUI(); wakeSplit(); };
-  $('bocvol').oninput=e=>{ eqSettings.bocVol=Number(e.target.value);
-    if(eqSettings.bocVol>0) eqSettings.bocOn=true;
-    saveEQ(); splitUI(); wakeSplit(); };
-  $('twvol').oninput=e=>{ eqSettings.twVol=Number(e.target.value);
-    if(eqSettings.twVol>0) eqSettings.twOn=true;
-    saveEQ(); splitUI(); wakeSplit(); };
   $('bajobtn').onclick=()=>{ eqSettings.bajoOn=!eqSettings.bajoOn;
     saveEQ(); splitUI(); wakeSplit();
     setStatus(eqSettings.bajoOn?'🔊 Bajo encendido':'🔇 Bajo apagado'); };
@@ -530,9 +563,12 @@ function splitActive(){
      eqSettings.bajoVol!==100||eqSettings.bocVol!==100||eqSettings.twVol!==100);
 }
 function splitUI(){
-  $('bajovol').value=eqSettings.bajoVol; $('bajopct').textContent=eqSettings.bajoVol+'%';
-  $('bocvol').value=eqSettings.bocVol; $('bocpct').textContent=eqSettings.bocVol+'%';
-  $('twvol').value=eqSettings.twVol; $('twpct').textContent=eqSettings.twVol+'%';
+  setKnobVisual('knob-bajo',eqSettings.bajoVol,0,200); $('bajopct').textContent=eqSettings.bajoVol+'%';
+  setKnobVisual('knob-bocina',eqSettings.bocVol,0,200); $('bocpct').textContent=eqSettings.bocVol+'%';
+  setKnobVisual('knob-tw',eqSettings.twVol,0,200); $('twpct').textContent=eqSettings.twVol+'%';
+  $('bajoled').className='led'+(eqSettings.bajoOn?'':' off');
+  $('bocled').className='led'+(eqSettings.bocOn?'':' off');
+  $('twled').className='led'+(eqSettings.twOn?'':' off');
   $('bajobtn').textContent=eqSettings.bajoOn?'Apagar bajo':'Encender bajo';
   $('bajobtn').className=eqSettings.bajoOn?'on':'off';
   $('bocbtn').textContent=eqSettings.bocOn?'Apagar bocina':'Encender bocina';
@@ -638,7 +674,59 @@ document.addEventListener('visibilitychange',()=>{
 eqUI();
 
 
-$('vol').oninput=e=>setVolume(Number(e.target.value));
+
+/* Perillas giratorias estilo radio: arrastrar arriba/abajo sube/baja. */
+function setKnobVisual(id,val,min,max){
+  const el=$(id); if(!el) return;
+  const frac=Math.min(1,Math.max(0,(val-min)/(max-min)));
+  const arc=el.querySelector('.arc');
+  if(arc) arc.style.strokeDasharray=(frac*197.9)+' 263.9';
+  const ptr=el.querySelector('.pointer');
+  // Indicador: -135° (mínimo) a +135° (máximo), como radio de carro.
+  if(ptr) ptr.style.transform='rotate('+(-135+frac*270)+'deg) translateY(-100%)';
+  const pct=el.querySelector('.knobpct');
+  if(pct) pct.textContent=Math.round(val)+'%';
+  el.setAttribute('aria-valuenow',Math.round(val));
+  el.setAttribute('aria-valuemin',min); el.setAttribute('aria-valuemax',max);
+}
+function bindKnob(id,min,max,get,set){
+  const el=$(id); if(!el) return;
+  let startY=0,startVal=0,dragging=false;
+  el.addEventListener('pointerdown',e=>{
+    dragging=true; startY=e.clientY; startVal=get();
+    try{ el.setPointerCapture(e.pointerId); }catch(_){}
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!dragging) return;
+    e.preventDefault();
+    // Recorrido completo en ~200 px de arrastre: suave y preciso.
+    const v=startVal+(startY-e.clientY)/200*(max-min);
+    set(Math.min(max,Math.max(min,Math.round(v))));
+  });
+  const end=e=>{ dragging=false; };
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointercancel',end);
+  el.addEventListener('wheel',e=>{ e.preventDefault();
+    set(Math.min(max,Math.max(min,get()+(e.deltaY<0?2:-2)))); },{passive:false});
+  el.addEventListener('keydown',e=>{
+    if(e.key==='ArrowUp'||e.key==='ArrowRight'){ e.preventDefault(); set(Math.min(max,get()+2)); }
+    if(e.key==='ArrowDown'||e.key==='ArrowLeft'){ e.preventDefault(); set(Math.max(min,get()-2)); }
+  });
+  el.addEventListener('dblclick',()=>set(100));
+}
+bindKnob('knob-volbar',0,100,()=>volLevel,v=>setVolume(v));
+bindKnob('knob-volumen',0,100,()=>volLevel,v=>setVolume(v));
+bindKnob('knob-bajo',0,200,()=>eqSettings.bajoVol,v=>{
+  eqSettings.bajoVol=v; if(v>0) eqSettings.bajoOn=true;
+  saveEQ(); splitUI(); wakeSplit(); });
+bindKnob('knob-bocina',0,200,()=>eqSettings.bocVol,v=>{
+  eqSettings.bocVol=v; if(v>0) eqSettings.bocOn=true;
+  saveEQ(); splitUI(); wakeSplit(); });
+bindKnob('knob-tw',0,200,()=>eqSettings.twVol,v=>{
+  eqSettings.twVol=v; if(v>0) eqSettings.twOn=true;
+  saveEQ(); splitUI(); wakeSplit(); });
+splitUI();
 $('volbtn').onclick=()=>setVolume(volLevel===0?volPrev:0);
 applyVolume(null);
 $('sound').textContent=bonito?'🎧 Sonido bonito ✓':'🎧 Sonido bonito';

@@ -83,6 +83,15 @@ body.has-song{padding-bottom:240px}
 .eqrow output{color:var(--mute);text-align:right;font-size:14px}
 .eqrow input{width:100%;padding:0;accent-color:var(--hi)}
 .iconbtn{background:none;color:var(--mute);padding:8px}
+.split{background:#1b1b1b;border:1px solid #333;border-radius:16px;padding:14px;margin:12px 0}
+.split h3{font-size:21px;margin-bottom:2px}
+.split .sub{text-align:left;margin-bottom:6px}
+.splitrow{display:flex;align-items:center;gap:10px}
+.splitrow input{flex:1;height:44px;padding:0;accent-color:var(--hi)}
+.splitrow output{min-width:52px;text-align:right;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
+.split button{width:100%;padding:15px;font-size:17px;font-weight:900;margin-top:8px}
+.split button.off{background:#e11;color:#fff}
+.split button.on{background:var(--hi);color:#000}
 </style>
 </head>
 <body>
@@ -103,7 +112,7 @@ body.has-song{padding-bottom:240px}
 <div class="row">
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizador</button>
-  <button data-update="1">🔄 Actualizar app v63</button>
+  <button data-update="1">🔄 Actualizar app v64</button>
 </div>
 
 <section id="eq" hidden>
@@ -116,6 +125,18 @@ body.has-song{padding-bottom:240px}
     <button class="eqtile" data-eqtab="crossover"><b>⌁</b><small>CROSSOVER</small></button>
     <button class="eqtile" data-eqtab="limiter"><b>∿</b><small>LIMITER</small></button>
     <button class="eqtile" data-eqtab="memory"><b>💾</b><small>MEMORIAS</small></button>
+  </div>
+  <div class="split">
+    <h3>🔊 Bajo / Bocina</h3>
+    <p class="sub">Graves y voz. 100% es normal, 200% es el doble de fuerte, 0% es silencio.</p>
+    <div class="splitrow"><input type="range" id="bajovol" min="0" max="200" step="5" value="100" aria-label="Volumen del bajo y la bocina"><output id="bajopct">100%</output></div>
+    <button id="bajobtn" class="on">Apagar bajo / bocina</button>
+  </div>
+  <div class="split">
+    <h3>🐦 Tweeters (agudos)</h3>
+    <p class="sub">Solo los agudos. Apaga la bocina y quedan los tweeters solos, o al revés.</p>
+    <div class="splitrow"><input type="range" id="twvol" min="0" max="200" step="5" value="100" aria-label="Volumen de los tweeters"><output id="twpct">100%</output></div>
+    <button id="twbtn" class="on">Apagar tweeters</button>
   </div>
   <div class="row" id="presets"></div>
   <div id="sliders"></div>
@@ -234,7 +255,7 @@ function setVolume(v){
   applyVolume(cur&&cur.id?cur:null);
 }
 function ensureVolGraph(){
-  if(volLevel<100&&!masterGain&&typeof buildEQ==='function') buildEQ();
+  if((volLevel<100||splitActive())&&!masterGain&&typeof buildEQ==='function') buildEQ();
   if(masterGain&&typeof actx!=='undefined'&&actx&&actx.state!=='running')
     actx.resume().catch(()=>{});
 }
@@ -396,11 +417,11 @@ const EQ_PRESETS={
  '✨ Brillante':{bajo:1,golpe:2,instrumentos:2,voz:4,brillo:8,ambiente:6},
  '🎸 Instrumentos':{bajo:2,golpe:1,instrumentos:8,voz:-8,brillo:3,ambiente:10}
 };
-let eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50};
+let eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50,bajoVol:100,bajoOn:true,twVol:100,twOn:true};
 try{ eqSettings={...eqSettings,...JSON.parse(localStorage.getItem('eqJB')||'{}')}; }catch(_){}
-let eqOn=false, actx=null, eqNodes={}, wetGain=null, proNodes={};
+let eqOn=false, actx=null, eqNodes={}, wetGain=null, proNodes={}, splitNodes={};
 function eqUI(){
-  eqSettings={gain:0,balance:0,lowcut:20,highcut:20000,limiter:50,...eqSettings};
+  eqSettings={gain:0,balance:0,lowcut:20,highcut:20000,limiter:50,bajoVol:100,bajoOn:true,twVol:100,twOn:true,...eqSettings};
   $('presets').innerHTML=Object.keys(EQ_PRESETS).map(n=>`<button data-preset="${esc(n)}">${esc(n)}</button>`).join('');
   $('sliders').innerHTML=EQ_BANDS.map(([k,label])=>`
     <div class="eqrow"><label for="eq-${k}">${label}</label>
@@ -447,6 +468,19 @@ function eqUI(){
     const map={balance:'eq-balance',gain:'eq-gain',crossover:'eq-lowcut',limiter:'eq-limiter',memory:'prosliders'};
     const el=$(map[b.dataset.eqtab]); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
   });
+  splitUI();
+  $('bajovol').oninput=e=>{ eqSettings.bajoVol=Number(e.target.value);
+    if(eqSettings.bajoVol>0) eqSettings.bajoOn=true;
+    saveEQ(); splitUI(); wakeSplit(); };
+  $('twvol').oninput=e=>{ eqSettings.twVol=Number(e.target.value);
+    if(eqSettings.twVol>0) eqSettings.twOn=true;
+    saveEQ(); splitUI(); wakeSplit(); };
+  $('bajobtn').onclick=()=>{ eqSettings.bajoOn=!eqSettings.bajoOn;
+    saveEQ(); splitUI(); wakeSplit();
+    setStatus(eqSettings.bajoOn?'🔊 Bajo / bocina encendido':'🔇 Bajo / bocina apagado'); };
+  $('twbtn').onclick=()=>{ eqSettings.twOn=!eqSettings.twOn;
+    saveEQ(); splitUI(); wakeSplit();
+    setStatus(eqSettings.twOn?'🐦 Tweeters encendidos':'🔇 Tweeters apagados'); };
   drawCurve();
   $('presets').querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
     eqSettings={...eqSettings,...EQ_PRESETS[b.dataset.preset]};
@@ -473,6 +507,29 @@ function drawCurve(){
   x.fillStyle='#ffffffaa'; x.font='700 19px -apple-system,sans-serif'; x.textAlign='center';
   EQ_BANDS.forEach(([k,label],i)=>x.fillText(label.replace(/^\S+ /,''),W*(i+.5)/EQ_BANDS.length,H-10));
 }
+function splitActive(){
+  return typeof eqSettings!=='undefined'&&
+    (!eqSettings.bajoOn||!eqSettings.twOn||eqSettings.bajoVol!==100||eqSettings.twVol!==100);
+}
+function splitUI(){
+  $('bajovol').value=eqSettings.bajoVol; $('bajopct').textContent=eqSettings.bajoVol+'%';
+  $('twvol').value=eqSettings.twVol; $('twpct').textContent=eqSettings.twVol+'%';
+  $('bajobtn').textContent=eqSettings.bajoOn?'Apagar bajo / bocina':'Encender bajo / bocina';
+  $('bajobtn').className=eqSettings.bajoOn?'on':'off';
+  $('twbtn').textContent=eqSettings.twOn?'Apagar tweeters':'Encender tweeters';
+  $('twbtn').className=eqSettings.twOn?'on':'off';
+}
+function applySplit(){
+  // Apagado o en 0%: ganancia 0, silencio de verdad en esa vía.
+  if(splitNodes.bajo) splitNodes.bajo.gain.value=eqSettings.bajoOn?eqSettings.bajoVol/100:0;
+  if(splitNodes.tw) splitNodes.tw.gain.value=eqSettings.twOn?eqSettings.twVol/100:0;
+}
+function wakeSplit(){
+  // Mover o apagar crea/reanuda el grafo en este gesto del usuario,
+  // para que el cambio se oiga de inmediato también en iPhone.
+  if(buildEQ()&&actx&&actx.state!=='running') actx.resume().catch(()=>{});
+  applySplit();
+}
 function buildEQ(){
   if(actx) return true;
   try{
@@ -485,11 +542,25 @@ function buildEQ(){
       f.gain.value=0;
       eqNodes[k]=f; node.connect(f); node=f;
     }
+    // Crossover en paralelo: bocina (graves y voz, bajo 4.5 kHz) y
+    // tweeters (agudos, sobre 4.5 kHz), cada vía con su ganancia.
+    // Doble filtro por vía (Linkwitz-Riley): al sumar suena plano.
+    const sum=actx.createGain(); sum.gain.value=1;
+    const mk=(type)=>{ const f=actx.createBiquadFilter();
+      f.type=type; f.frequency.value=4500; f.Q.value=0.707; return f; };
+    const lp1=mk('lowpass'), lp2=mk('lowpass');
+    const hp1=mk('highpass'), hp2=mk('highpass');
+    splitNodes.bajo=actx.createGain(); splitNodes.tw=actx.createGain();
+    node.connect(lp1); lp1.connect(lp2); lp2.connect(splitNodes.bajo);
+    splitNodes.bajo.connect(sum);
+    node.connect(hp1); hp1.connect(hp2); hp2.connect(splitNodes.tw);
+    splitNodes.tw.connect(sum);
     proNodes.gain=actx.createGain(); proNodes.gain.gain.value=1;
     masterGain=actx.createGain(); masterGain.gain.value=1;
-    node.connect(proNodes.gain); proNodes.gain.connect(masterGain);
+    sum.connect(proNodes.gain); proNodes.gain.connect(masterGain);
     masterGain.connect(actx.destination);
-    actx.onstatechange=()=>{ if((eqOn||volLevel<100)&&actx.state!=='running') actx.resume().catch(()=>{}); };
+    actx.onstatechange=()=>{ if((eqOn||volLevel<100||splitActive())&&actx.state!=='running') actx.resume().catch(()=>{}); };
+    applySplit();
     applyVolume(cur&&cur.id?cur:null);
     return true;
   }catch(e){ actx=null; setStatus('El ecualizador no pudo activarse en este teléfono'); return false; }
@@ -502,6 +573,7 @@ function applyEQ(){
     if(eqNodes[k]) eqNodes[k].gain.value=eqOn?eqSettings[k]:0;
   }
   if(proNodes.gain) proNodes.gain.gain.value=eqOn?Math.pow(10,(eqSettings.gain||0)/20):1;
+  applySplit();
 }
 function toggleEQ(force){
   eqOn=force!==undefined?force:!eqOn;
@@ -525,7 +597,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-eq]'); if(!b) return;
   $('eq').hidden=!$('eq').hidden; if(!$('eq').hidden){ eqUI(); $('eq').scrollIntoView({behavior:'smooth',block:'center'}); } });
 $('eqon').onclick=()=>toggleEQ();
-$('eqreset').onclick=()=>{ eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50}; saveEQ(); eqUI(); if(eqOn) toggleEQ(false); else applyEQ(); setStatus('🎚 Normal'); };
+$('eqreset').onclick=()=>{ eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50,bajoVol:100,bajoOn:true,twVol:100,twOn:true}; saveEQ(); eqUI(); if(eqOn) toggleEQ(false); else applyEQ(); setStatus('🎚 Normal: bajo y tweeters encendidos'); };
 a.addEventListener('play',()=>{ if(actx) actx.resume().catch(()=>{}); });
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&actx) actx.resume().catch(()=>{});

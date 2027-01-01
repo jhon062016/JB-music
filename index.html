@@ -147,6 +147,8 @@ body.has-song{padding-bottom:240px}
 .pre button.off{background:#e11;color:#fff}
 .pre button.on{background:var(--hi);color:#000}
 .knobhint{text-align:center;color:var(--mute);font-size:13px;margin:2px 0 4px}
+#hardbtn{font-weight:900}
+#hardbtn.on{background:linear-gradient(90deg,#ff2a1a,#ff7a00);color:#fff;box-shadow:0 0 16px #ff2a1a88}
 #volrow{justify-content:center}
 #knob-volbar{width:68px;height:68px}
 #knob-volbar .knobpct{font-size:13px}
@@ -247,7 +249,7 @@ body.has-song{padding-bottom:240px}
 <div class="row">
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizador</button>
-  <button data-update="1">🔄 Actualizar app v69</button>
+  <button data-update="1">🔄 Actualizar app v70</button>
 </div>
 
 <section id="eq" hidden>
@@ -258,16 +260,17 @@ body.has-song{padding-bottom:240px}
     </div>
     <canvas id="eqcurve" width="640" height="208" aria-label="Gráfica de bandas del pre"></canvas>
     <div class="mainknobs">
-      <div class="mainknob"><div class="klab">VOLUMEN</div><div class="knob" id="knob-volumen" role="slider" tabindex="0" aria-label="Perilla de volumen general" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">En 0% silencio total</div></div>
+      <div class="mainknob"><div class="klab">VOLUMEN</div><div class="knob" id="knob-volumen" role="slider" tabindex="0" aria-label="Perilla de volumen general, hasta 200% extra" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">Hasta 200% extra 🔥 · 0% silencio</div></div>
       <div class="mainknob"><div class="klab"><span class="led" id="bajoled"></span>BAJO</div><div class="knob" id="knob-bajo" role="slider" tabindex="0" aria-label="Perilla del bajo" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">Nivel <output id="bajopct">100%</output></div><button id="bajobtn" class="on">Apagar bajo</button></div>
       <div class="mainknob"><div class="klab"><span class="led" id="bocled"></span>BOCINA</div><div class="knob" id="knob-bocina" role="slider" tabindex="0" aria-label="Perilla de la bocina" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">Nivel <output id="bocpct">100%</output></div><button id="bocbtn" class="on">Apagar bocina</button></div>
       <div class="mainknob"><div class="klab"><span class="led" id="twled"></span>TWEETERS</div><div class="knob" id="knob-tw" role="slider" tabindex="0" aria-label="Perilla de los tweeters" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">Nivel <output id="twpct">100%</output></div><button id="twbtn" class="on">Apagar tweeters</button></div>
     </div>
     <div class="bandrow"><div class="band"><div class="klab">50Hz</div><div class="knob" id="knob-band50" role="slider" tabindex="0" aria-label="Banda 50Hz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band50">0 dB</output><div class="bandtick" id="tick-band50"></div></div><div class="band"><div class="klab">125Hz</div><div class="knob" id="knob-band125" role="slider" tabindex="0" aria-label="Banda 125Hz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band125">0 dB</output><div class="bandtick" id="tick-band125"></div></div><div class="band"><div class="klab">315Hz</div><div class="knob" id="knob-band315" role="slider" tabindex="0" aria-label="Banda 315Hz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band315">0 dB</output><div class="bandtick" id="tick-band315"></div></div><div class="band"><div class="klab">750Hz</div><div class="knob" id="knob-band750" role="slider" tabindex="0" aria-label="Banda 750Hz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band750">0 dB</output><div class="bandtick" id="tick-band750"></div></div><div class="band"><div class="klab">2.2kHz</div><div class="knob" id="knob-band2200" role="slider" tabindex="0" aria-label="Banda 2.2kHz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band2200">0 dB</output><div class="bandtick" id="tick-band2200"></div></div><div class="band"><div class="klab">6kHz</div><div class="knob" id="knob-band6000" role="slider" tabindex="0" aria-label="Banda 6kHz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band6000">0 dB</output><div class="bandtick" id="tick-band6000"></div></div><div class="band"><div class="klab">12kHz</div><div class="knob" id="knob-band12000" role="slider" tabindex="0" aria-label="Banda 12kHz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band12000">0 dB</output><div class="bandtick" id="tick-band12000"></div></div></div>
   </div>
-  <p class="knobhint">Como un pre de verdad: arrastra cada perilla hacia arriba para subir y hacia abajo para bajar. Las 7 bandas van de −12 a +12 dB, el centro es normal. Doble toque en una perilla la pone en normal. Al subir suena fuerte y nítido, con protección limpia contra distorsión.</p>
+  <p class="knobhint">Como un pre de verdad: arrastra cada perilla hacia arriba para subir y hacia abajo para bajar. Las 7 bandas van de −12 a +12 dB, el centro es normal. Doble toque en una perilla la pone en normal. El volumen llega hasta 200% extra 🔥 para que suene lo más duro posible, nítido y con protección limpia contra distorsión. El límite final es la bocina del teléfono.</p>
   <div class="row" id="presets"></div>
   <div class="row">
+    <button id="hardbtn">🔥 Más duro</button>
     <button id="eqon" class="add">Activar ecualizador</button>
     <button id="eqreset">Poner normal</button>
   </div>
@@ -305,9 +308,10 @@ body.has-song{padding-bottom:240px}
 const $=id=>document.getElementById(id), a=$('a');
 let db, songs=[], queue=[], cur=null, url=null, shuf=false, rep=false;
 let bonito=localStorage.getItem('sonidoBonito')!=='off';
-let volLevel=Math.min(100,Math.max(0,Number(localStorage.getItem('volumenJB')??100)||0));
+const VOL_MAX=200; // 100% normal + zona extra 🔥 hasta 200% (más duro)
+let volLevel=Math.min(VOL_MAX,Math.max(0,Number(localStorage.getItem('volumenJB')??100)||0));
 if(localStorage.getItem('volumenJB')===null) volLevel=100;
-let volPrev=Math.min(100,Math.max(1,Number(localStorage.getItem('volumenJBPrev'))||100));
+let volPrev=Math.min(VOL_MAX,Math.max(1,Number(localStorage.getItem('volumenJBPrev'))||100));
 let masterGain=null; // ganancia de salida WebAudio (volumen real en iPhone)
 try{ localStorage.removeItem('catalogoJB'); localStorage.removeItem('listasJB'); }catch(_){}
 
@@ -347,9 +351,13 @@ function draw(){
     : 'Para instalarla: Compartir → Añadir a pantalla de inicio. Ábrela una vez con internet.';
 }
 function volUI(){
-  setKnobVisual('knob-volbar',volLevel,0,100);
-  setKnobVisual('knob-volumen',volLevel,0,100);
-  $('volpct').textContent=volLevel+'%';
+  setKnobVisual('knob-volbar',volLevel,0,VOL_MAX);
+  setKnobVisual('knob-volumen',volLevel,0,VOL_MAX);
+  $('volpct').textContent=volLevel+'%'+(volLevel>100?' 🔥':'');
+  const hb=$('hardbtn');
+  if(hb){ const extra=volLevel>100;
+    hb.textContent=extra?'🔥 Más duro ✓':'🔥 Más duro';
+    hb.className=extra?'on':''; }
   $('volbtn').textContent=volLevel===0?'🔇':volLevel<40?'🔈':volLevel<75?'🔉':'🔊';
 }
 function applyVolume(s){
@@ -363,25 +371,27 @@ function applyVolume(s){
     a.volume=1;
     masterGain.gain.value=eff;
   }else{
-    a.volume=eff;
+    a.volume=Math.min(1,eff);
   }
   a.playbackRate=1;
   if('preservesPitch' in a) a.preservesPitch=true;
   volUI();
 }
 function setVolume(v){
-  volLevel=Math.min(100,Math.max(0,Math.round(v)));
+  volLevel=Math.min(VOL_MAX,Math.max(0,Math.round(v)));
   if(volLevel>0) volPrev=volLevel;
   try{ localStorage.setItem('volumenJB',volLevel);
        localStorage.setItem('volumenJBPrev',volPrev); }catch(_){}
-  // Bajar de 100 crea el grafo de ganancia en este gesto del usuario,
-  // para que el nivel se oiga de verdad también en iPhone. En 100% sin
-  // tocar nunca el volumen, la ruta queda directa como antes.
+  // Salir de 100 (bajar o subir a la zona extra) crea el grafo de
+  // ganancia en este gesto del usuario, para que el nivel se oiga de
+  // verdad también en iPhone: el extra 🔥 solo existe en la ganancia
+  // WebAudio con limitador. En 100% sin tocar nunca el volumen, la
+  // ruta queda directa como antes.
   ensureVolGraph();
   applyVolume(cur&&cur.id?cur:null);
 }
 function ensureVolGraph(){
-  if((volLevel<100||splitActive())&&!masterGain&&typeof buildEQ==='function') buildEQ();
+  if((volLevel!==100||splitActive())&&!masterGain&&typeof buildEQ==='function') buildEQ();
   if(masterGain&&typeof actx!=='undefined'&&actx&&actx.state!=='running')
     actx.resume().catch(()=>{});
 }
@@ -395,7 +405,7 @@ async function playSaved(s){
   if(!file){ setStatus('Esa canción ya no está guardada.'); return; }
   document.body.classList.add('has-song');
   cur=s;
-  ensureVolGraph(); // nivel guardado <100%: ganancia real desde la 1ª canción
+  ensureVolGraph(); // nivel guardado ≠100%: ganancia real desde la 1ª canción
   applyVolume(s);
   if(url) URL.revokeObjectURL(url);
   url=URL.createObjectURL(file);
@@ -681,19 +691,25 @@ function buildEQ(){
     node.connect(thp1); thp1.connect(thp2); thp2.connect(splitNodes.tw);
     splitNodes.tw.connect(sum);
     proNodes.gain=actx.createGain(); proNodes.gain.gain.value=1;
+    // Empuje de salida: +3 dB de ganancia general antes del limitador,
+    // para sacar lo más duro posible sin distorsionar feo. Sumado a la
+    // zona extra de la perilla (hasta 200% = +6 dB) el limitador
+    // aprovecha el techo y sube el volumen percibido, nítido.
+    proNodes.drive=actx.createGain(); proNodes.drive.gain.value=1.41;
     masterGain=actx.createGain(); masterGain.gain.value=1;
-    // Nivel de salida limpio: limitador suave SOLO como protección al
-    // final (techo alto, ataque rápido, suelta rápido). No aplasta el
-    // sonido ni enmascara el bajo como el compresor viejo de v62: solo
-    // recorta los picos que distorsionarían al subir las perillas, para
-    // que suene fuerte y nítido.
+    // Limitador firme SOLO como protección al final (techo −1.5 dB,
+    // rodilla corta, ratio alto, ataque casi instantáneo, suelta
+    // rápida): recorta solo los picos que distorsionarían al empujar,
+    // sin aplastar el sonido ni enmascarar el bajo como el compresor
+    // viejo de v62. El límite final sigue siendo la bocina del iPhone.
     const limiter=actx.createDynamicsCompressor();
-    limiter.threshold.value=-3; limiter.knee.value=6; limiter.ratio.value=12;
-    limiter.attack.value=0.002; limiter.release.value=0.12;
+    limiter.threshold.value=-1.5; limiter.knee.value=2; limiter.ratio.value=20;
+    limiter.attack.value=0.001; limiter.release.value=0.09;
     proNodes.limiter=limiter;
-    sum.connect(proNodes.gain); proNodes.gain.connect(masterGain);
+    sum.connect(proNodes.gain); proNodes.gain.connect(proNodes.drive);
+    proNodes.drive.connect(masterGain);
     masterGain.connect(limiter); limiter.connect(actx.destination);
-    actx.onstatechange=()=>{ if((eqOn||volLevel<100||splitActive())&&actx.state!=='running') actx.resume().catch(()=>{}); };
+    actx.onstatechange=()=>{ if((eqOn||volLevel!==100||splitActive())&&actx.state!=='running') actx.resume().catch(()=>{}); };
     applySplit(); applyEQ();
     applyVolume(cur&&cur.id?cur:null);
     return true;
@@ -734,6 +750,11 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-eq]'); if(!b) return;
   $('eq').hidden=!$('eq').hidden; if(!$('eq').hidden){ eqUI(); $('eq').scrollIntoView({behavior:'smooth',block:'center'}); } });
 $('eqon').onclick=()=>toggleEQ();
+$('hardbtn').onclick=()=>{
+  const extra=volLevel<=100;
+  setVolume(extra?VOL_MAX:100);
+  setStatus(extra?'🔥 Más duro: volumen al 200% extra, lo más fuerte y nítido que da la bocina':'Volumen normal 100%');
+};
 $('eqreset').onclick=()=>{ eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50,bajoVol:100,bajoOn:true,bocVol:100,bocOn:true,twVol:100,twOn:true,band50:0,band125:0,band315:0,band750:0,band2200:0,band6000:0,band12000:0}; saveEQ(); eqUI(); if(eqOn) toggleEQ(false); else applyEQ(); setStatus('🎚 Normal: bajo, bocina y tweeters encendidos'); };
 a.addEventListener('play',()=>{ if(actx) actx.resume().catch(()=>{}); });
 document.addEventListener('visibilitychange',()=>{
@@ -783,8 +804,8 @@ function bindKnob(id,min,max,get,set,resetVal=100,step=2){
   });
   el.addEventListener('dblclick',()=>set(resetVal));
 }
-bindKnob('knob-volbar',0,100,()=>volLevel,v=>setVolume(v));
-bindKnob('knob-volumen',0,100,()=>volLevel,v=>setVolume(v));
+bindKnob('knob-volbar',0,VOL_MAX,()=>volLevel,v=>setVolume(v));
+bindKnob('knob-volumen',0,VOL_MAX,()=>volLevel,v=>setVolume(v));
 bindKnob('knob-bajo',0,200,()=>eqSettings.bajoVol,v=>{
   eqSettings.bajoVol=v; if(v>0) eqSettings.bajoOn=true;
   saveEQ(); splitUI(); wakeSplit(); });

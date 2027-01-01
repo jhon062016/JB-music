@@ -1,4 +1,4 @@
-const C = 'jb-musica-v69';
+const C = 'jb-musica-v70';
 const F = ['./', 'index.html', 'manifest.webmanifest', 'icon.png'];
 
 self.addEventListener('install', e => {

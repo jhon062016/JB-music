@@ -22,6 +22,7 @@ button,input{font:inherit;color:inherit;border:0;background:var(--card2);border-
 button:active{transform:scale(.97)}
 .big{display:flex;align-items:center;justify-content:center;width:100%;padding:20px;font-size:21px;font-weight:900;border-radius:999px;cursor:pointer;margin:14px 0 6px;box-shadow:0 10px 28px #1db95444}
 .add{background:var(--hi);color:#000;font-weight:800}
+.folder{background:#1c2b1c;color:#fff;border:2px solid var(--hi);font-size:18px;padding:16px;margin-top:4px}
 .sub{color:var(--mute);font-size:14px;margin-bottom:10px;text-align:center}
 .row{display:flex;gap:8px;margin:12px 0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .row>*{white-space:nowrap}
@@ -85,13 +86,16 @@ body.has-song{padding-bottom:190px}
 </header>
 
 <label class="add big" for="f">＋ Subir mi canción</label>
+<button class="big folder" id="folderbtn" type="button">＋ Subir carpeta completa</button>
+<p class="sub" id="folderhint">Elige una carpeta y se cargan todas las canciones que tenga dentro.</p>
 <p class="sub">Sube la canción que quieras y queda guardada en tu teléfono, sin internet.</p>
 <input type="file" id="f" multiple accept="audio/*,video/mp4,video/quicktime,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus,.mp4,.m4v,.mov,.aiff,.caf" style="position:absolute;opacity:0;width:1px;height:1px">
+<input type="file" id="fd" multiple webkitdirectory directory accept="audio/*,video/mp4,video/quicktime,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus,.mp4,.m4v,.mov,.aiff,.caf" style="position:absolute;opacity:0;width:1px;height:1px">
 
 <div class="row">
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizador</button>
-  <button data-update="1">🔄 Actualizar app v58</button>
+  <button data-update="1">🔄 Actualizar app v59</button>
 </div>
 
 <section id="eq" hidden>
@@ -250,12 +254,17 @@ document.addEventListener('click',async e=>{
   }
 });
 
-$('f').onchange=async e=>{
-  const files=[...e.target.files];
-  e.target.value='';
-  if(!files.length) return;
+const MUSIC_RE=/\.(mp3|m4a|aac|wav|flac|ogg|opus|mp4|m4v|mov|aiff|caf)$/i;
+const isMusic=f=>f.type.startsWith('audio/')||f.type==='video/mp4'||f.type==='video/quicktime'||MUSIC_RE.test(f.name);
+async function addFiles(picked){
+  const files=picked.filter(isMusic);
+  const ignored=picked.length-files.length;
+  if(!files.length){
+    setStatus(picked.length?'Ahí no había canciones: solo se cargan archivos de música.':'No elegiste ninguna canción.');
+    return;
+  }
   try{ await navigator.storage?.persist?.(); }catch(_){}
-  let added=0, skipped=0; const errs=[];
+  let added=0, skipped=0; const errs=[], batch=new Set();
   for(let n=0;n<files.length;n++){
     const file=files[n];
     setStatus(`⏳ Guardando ${n+1} de ${files.length}: ${file.name}…`);
@@ -268,8 +277,10 @@ $('f').onchange=async e=>{
       const base=file.name.replace(/\.[^.]+$/,''), i=base.indexOf(' - ');
       const artist=i>0?base.slice(0,i).trim():'Sin artista';
       const name=i>0?base.slice(i+3).trim():base;
-      const dup=songs.some(s=>norm(s.name)===norm(name)&&norm(s.artist)===norm(artist)&&s.size===file.size);
+      const key=norm(name)+'|'+norm(artist)+'|'+file.size;
+      const dup=batch.has(key)||songs.some(s=>norm(s.name)===norm(name)&&norm(s.artist)===norm(artist)&&s.size===file.size);
       if(dup){ skipped++; continue; }
+      batch.add(key);
       // MP4/MOV como audio sin copiar datos: slice solo re-etiqueta.
       const stored=(file.type.startsWith('video/')||/\.(mp4|m4v|mov)$/i.test(file.name))
         ? file.slice(0,file.size,'audio/mp4') : file;
@@ -279,10 +290,20 @@ $('f').onchange=async e=>{
       errs.push(`No se pudo guardar «${file.name}»: ${(x&&x.name==='QuotaExceededError')?'no queda espacio en el teléfono':(x&&x.message)||'error al guardar'}.`);
     }
   }
-  await load();
+  await load(); // actualiza «Mis canciones · N en total»
   const ok=added?`✓ ${added} guardada${added===1?'':'s'} sin internet${skipped?` · ${skipped} repetida${skipped===1?'':'s'}`:''}`:(skipped?'Ya estaba guardada':'No se añadió nada');
-  setStatus(errs.length?ok+' · '+errs.join(' '):ok);
-};
+  setStatus((errs.length?ok+' · '+errs.join(' '):ok)+(ignored?` · ${ignored} archivo${ignored===1?'':'s'} que no ${ignored===1?'era':'eran'} música, ignorado${ignored===1?'':'s'}`:''));
+}
+$('f').onchange=e=>{ const files=[...e.target.files]; e.target.value=''; addFiles(files); };
+$('fd').onchange=e=>{ const files=[...e.target.files]; e.target.value=''; addFiles(files); };
+// Carpeta completa: donde el navegador lo permite (PC/Android) se elige la
+// carpeta entera. En iPhone Safari no existe esa opción: el botón abre el
+// selector múltiple normal, para marcar varias canciones de una vez.
+const folderOK='webkitdirectory' in document.createElement('input')
+  && !/iPhone|iPad|iPod/i.test(navigator.userAgent)
+  && !(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1); // iPad como Mac
+if(!folderOK) $('folderhint').textContent='En iPhone: toca las canciones que quieras o desliza para marcar varias.';
+$('folderbtn').onclick=()=>{ $(folderOK?'fd':'f').click(); };
 $('q').oninput=draw;
 $('play').onclick=()=>!cur?playSaved(queue[0]||songs[0]):(a.paused?a.play():a.pause());
 $('next').onclick=()=>step(1);

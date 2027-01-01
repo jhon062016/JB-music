@@ -151,6 +151,80 @@ body.has-song{padding-bottom:240px}
 #knob-volbar{width:68px;height:68px}
 #knob-volbar .knobpct{font-size:13px}
 #vollabel{font-weight:800;color:var(--mute);font-size:13px;letter-spacing:.5px}
+
+/* v68: teléfono de lado (horizontal, altura baja): todo más pequeño
+   para poder ver y setear. En vertical no cambia nada de v67. */
+@media (orientation:landscape) and (max-height:550px){
+  body{max-width:980px;padding:env(safe-area-inset-top) 12px 14px;
+    background:linear-gradient(180deg,#1e3264 0,#121212 170px)}
+  body.has-song{padding-bottom:142px}
+  header{gap:9px;padding:7px 0 5px}
+  header img{width:34px;height:34px;border-radius:9px}
+  h1{font-size:22px}
+  #status{font-size:11px;margin-top:1px}
+  .uploadrow{display:flex;gap:8px}
+  .big{flex:1;width:auto;padding:10px 8px;font-size:15px;margin:6px 0 4px}
+  .select{font-size:15px;padding:10px 8px;margin-top:6px}
+  .sub{font-size:11.5px;margin-bottom:3px}
+  .row{gap:6px;margin:7px 0}
+  .row button{padding:7px 12px;font-size:13.5px}
+  h2{font-size:20px;margin:9px 0 2px}
+  #q{padding:9px 14px;margin-top:4px}
+  li{padding:1px 0}
+  li .t{padding:4px;gap:9px}
+  .thumb{width:38px;height:38px;flex-basis:38px;font-size:18px}
+  .t b{font-size:14.5px}
+  .t small{font-size:11.5px;margin-top:0}
+  .iconbtn{padding:6px}
+  p.v{padding:12px 4px}
+  .small{font-size:11.5px;margin-top:7px}
+
+  /* Reproductor compacto en una franja baja, sin tapar media pantalla */
+  #bar{padding:6px 14px calc(6px + env(safe-area-inset-bottom))}
+  #bar .inner{max-width:940px;display:grid;align-items:center;column-gap:16px;
+    grid-template-columns:1fr auto;
+    grid-template-areas:"title vol" "seek seek" "times controls"}
+  #title{grid-area:title;text-align:left;font-size:14px}
+  #seek{grid-area:seek;height:32px;margin:0}
+  #seek::-webkit-slider-runnable-track{height:9px}
+  #seek::-webkit-slider-thumb{width:23px;height:23px;margin-top:-7px}
+  #seek:active::-webkit-slider-thumb{width:26px;height:26px;margin-top:-8.5px}
+  #times{grid-area:times;width:150px;margin:0;font-size:12.5px}
+  #volrow{grid-area:vol;gap:5px;margin:0}
+  #volbtn{font-size:16px;padding:3px}
+  #knob-volbar{width:44px;height:44px}
+  #knob-volbar .knobpct{font-size:10px}
+  #vollabel{font-size:10.5px;line-height:1.15;text-align:left}
+  #bar .row{grid-area:controls;margin:0;gap:2px}
+  #bar button{font-size:13px;padding:6px 8px}
+  #play{width:44px;height:44px;font-size:18px}
+
+  /* Pre/ecualizador: cabe en horizontal y se deja setear, con su
+     propio scroll suave si la altura no alcanza */
+  #eq{padding:8px;margin:7px 0;max-height:calc(100dvh - 20px);
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  body.has-song #eq{max-height:calc(100dvh - 150px)}
+  .preamp{padding:9px 8px 8px;border-radius:13px}
+  .prebrand{padding:0 12px}
+  .prebrand .brand{font-size:15px}
+  .prebrand .brand small{font-size:8px;letter-spacing:1.7px}
+  .eqmem{padding:6px 10px;font-size:13px;border-radius:8px}
+  #eqcurve{height:48px;margin:6px 0 2px;border-radius:10px}
+  .mainknobs{gap:6px;margin:5px 0 0}
+  .mainknob .knob{width:55px;height:55px;margin:1px auto}
+  .mainknob .knobpct{font-size:11.5px}
+  .mainknob .klab{font-size:9.5px}
+  .mainknob .lvl{font-size:10px}
+  .mainknob button{padding:6px 1px;font-size:11px;margin-top:4px}
+  .bandrow{gap:4px;margin:7px 0 0;padding-top:7px}
+  .band .knob{width:47px;height:47px;margin:1px auto}
+  .band .knobpct{font-size:9px}
+  .band .klab{font-size:9px}
+  .band output{font-size:10px}
+  .bandtick{margin-top:2px}
+  .knobhint{font-size:11.5px;margin:6px 0 2px}
+  #eq .row{margin:6px 0}
+}
 </style>
 </head>
 <body>
@@ -162,8 +236,10 @@ body.has-song{padding-bottom:240px}
   </div>
 </header>
 
+<div class="uploadrow">
 <label class="add big" for="f">＋ Subir mi canción</label>
 <label class="big select" for="f">✓ Seleccionar canciones</label>
+</div>
 <p class="sub">En Archivos: toca Seleccionar y desliza para marcar todas.</p>
 <p class="sub">Sube la canción que quieras y queda guardada en tu teléfono, sin internet.</p>
 <input type="file" id="f" multiple accept="audio/*,video/mp4,video/quicktime,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus,.mp4,.m4v,.mov,.aiff,.caf" style="position:absolute;opacity:0;width:1px;height:1px">
@@ -171,7 +247,7 @@ body.has-song{padding-bottom:240px}
 <div class="row">
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizador</button>
-  <button data-update="1">🔄 Actualizar app v67</button>
+  <button data-update="1">🔄 Actualizar app v68</button>
 </div>
 
 <section id="eq" hidden>

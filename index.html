@@ -249,7 +249,7 @@ body.has-song{padding-bottom:240px}
 <div class="row">
   <button id="sound">🎧 Sonido bonito ✓</button>
   <button id="eqbtn">🎚 Ecualizador</button>
-  <button data-update="1">🔄 Actualizar app v70</button>
+  <button data-update="1">🔄 Actualizar app v71</button>
 </div>
 
 <section id="eq" hidden>
@@ -261,13 +261,13 @@ body.has-song{padding-bottom:240px}
     <canvas id="eqcurve" width="640" height="208" aria-label="Gráfica de bandas del pre"></canvas>
     <div class="mainknobs">
       <div class="mainknob"><div class="klab">VOLUMEN</div><div class="knob" id="knob-volumen" role="slider" tabindex="0" aria-label="Perilla de volumen general, hasta 200% extra" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">Hasta 200% extra 🔥 · 0% silencio</div></div>
-      <div class="mainknob"><div class="klab"><span class="led" id="bajoled"></span>BAJO</div><div class="knob" id="knob-bajo" role="slider" tabindex="0" aria-label="Perilla del bajo" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">Nivel <output id="bajopct">100%</output></div><button id="bajobtn" class="on">Apagar bajo</button></div>
+      <div class="mainknob"><div class="klab"><span class="led" id="bajoled"></span>BAJO</div><div class="knob" id="knob-bajo" role="slider" tabindex="0" aria-label="Perilla del bajo" aria-valuemin="0" aria-valuemax="300"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">Nivel <output id="bajopct">100%</output></div><button id="bajobtn" class="on">Apagar bajo</button></div>
       <div class="mainknob"><div class="klab"><span class="led" id="bocled"></span>BOCINA</div><div class="knob" id="knob-bocina" role="slider" tabindex="0" aria-label="Perilla de la bocina" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">Nivel <output id="bocpct">100%</output></div><button id="bocbtn" class="on">Apagar bocina</button></div>
       <div class="mainknob"><div class="klab"><span class="led" id="twled"></span>TWEETERS</div><div class="knob" id="knob-tw" role="slider" tabindex="0" aria-label="Perilla de los tweeters" aria-valuemin="0" aria-valuemax="200"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">100%</span></div></div><div class="lvl">Nivel <output id="twpct">100%</output></div><button id="twbtn" class="on">Apagar tweeters</button></div>
     </div>
     <div class="bandrow"><div class="band"><div class="klab">50Hz</div><div class="knob" id="knob-band50" role="slider" tabindex="0" aria-label="Banda 50Hz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band50">0 dB</output><div class="bandtick" id="tick-band50"></div></div><div class="band"><div class="klab">125Hz</div><div class="knob" id="knob-band125" role="slider" tabindex="0" aria-label="Banda 125Hz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band125">0 dB</output><div class="bandtick" id="tick-band125"></div></div><div class="band"><div class="klab">315Hz</div><div class="knob" id="knob-band315" role="slider" tabindex="0" aria-label="Banda 315Hz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band315">0 dB</output><div class="bandtick" id="tick-band315"></div></div><div class="band"><div class="klab">750Hz</div><div class="knob" id="knob-band750" role="slider" tabindex="0" aria-label="Banda 750Hz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band750">0 dB</output><div class="bandtick" id="tick-band750"></div></div><div class="band"><div class="klab">2.2kHz</div><div class="knob" id="knob-band2200" role="slider" tabindex="0" aria-label="Banda 2.2kHz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band2200">0 dB</output><div class="bandtick" id="tick-band2200"></div></div><div class="band"><div class="klab">6kHz</div><div class="knob" id="knob-band6000" role="slider" tabindex="0" aria-label="Banda 6kHz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band6000">0 dB</output><div class="bandtick" id="tick-band6000"></div></div><div class="band"><div class="klab">12kHz</div><div class="knob" id="knob-band12000" role="slider" tabindex="0" aria-label="Banda 12kHz" aria-valuemin="-12" aria-valuemax="12"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42"></circle><circle class="arc" cx="50" cy="50" r="42"></circle></svg><div class="knobcore"><div class="pointer"></div><span class="knobpct">0</span></div></div><output id="out-band12000">0 dB</output><div class="bandtick" id="tick-band12000"></div></div></div>
   </div>
-  <p class="knobhint">Como un pre de verdad: arrastra cada perilla hacia arriba para subir y hacia abajo para bajar. Las 7 bandas van de −12 a +12 dB, el centro es normal. Doble toque en una perilla la pone en normal. El volumen llega hasta 200% extra 🔥 para que suene lo más duro posible, nítido y con protección limpia contra distorsión. El límite final es la bocina del teléfono.</p>
+  <p class="knobhint">Como un pre de verdad: arrastra cada perilla hacia arriba para subir y hacia abajo para bajar. Las 7 bandas van de −12 a +12 dB, el centro es normal. Doble toque en una perilla la pone en normal. El volumen llega hasta 200% extra 🔥 y el BAJO hasta 300% 🔥 con refuerzo de graves profundos, para que el golpe se sienta más fuerte, nítido y con protección limpia contra distorsión. El límite final es la bocina del teléfono.</p>
   <div class="row" id="presets"></div>
   <div class="row">
     <button id="hardbtn">🔥 Más duro</button>
@@ -554,6 +554,16 @@ const EQ_PRESETS={
  '🎸 Instrumentos':{bajo:2,golpe:1,instrumentos:8,voz:-8,brillo:3,ambiente:10}
 };
 const PRE_BANDS=[['band50','50Hz',50],['band125','125Hz',125],['band315','315Hz',315],['band750','750Hz',750],['band2200','2.2kHz',2200],['band6000','6kHz',6000],['band12000','12kHz',12000]];
+// El bajo da más fuerte (v71): perilla hasta 300% y, sobre el 100%
+// normal, curva de empuje extra (200% = ganancia x3, 300% = x5)
+// más refuerzo de graves profundos en su vía. En 100% sigue plano,
+// en 0% o apagado esa vía queda en silencio como antes.
+const BAJO_MAX=300;
+function bajoGain(){
+  if(!eqSettings.bajoOn||eqSettings.bajoVol<=0) return 0;
+  const v=Math.min(BAJO_MAX,eqSettings.bajoVol);
+  return v<=100?v/100:1+(v-100)/100*2;
+}
 let eqSettings={...EQ_PRESETS['Normal'],gain:0,balance:0,lowcut:20,highcut:20000,limiter:50,bajoVol:100,bajoOn:true,bocVol:100,bocOn:true,twVol:100,twOn:true,
   band50:0,band125:0,band315:0,band750:0,band2200:0,band6000:0,band12000:0};
 try{ const savedEQ=JSON.parse(localStorage.getItem('eqJB')||'{}');
@@ -562,6 +572,7 @@ try{ const savedEQ=JSON.parse(localStorage.getItem('eqJB')||'{}');
   if(savedEQ.bocVol===undefined&&savedEQ.bajoVol!==undefined) eqSettings.bocVol=savedEQ.bajoVol;
   if(savedEQ.bocOn===undefined&&savedEQ.bajoOn!==undefined) eqSettings.bocOn=savedEQ.bajoOn;
 }catch(_){}
+eqSettings.bajoVol=Math.min(BAJO_MAX,Math.max(0,eqSettings.bajoVol||0));
 let eqOn=PRE_BANDS.some(([k])=>eqSettings[k])||EQ_BANDS.some(([k])=>eqSettings[k]);
 let actx=null, eqNodes={}, bandNodes={}, wetGain=null, proNodes={}, splitNodes={};
 function eqUI(){
@@ -623,7 +634,7 @@ function splitActive(){
      PRE_BANDS.some(([k])=>eqSettings[k]));
 }
 function splitUI(){
-  setKnobVisual('knob-bajo',eqSettings.bajoVol,0,200); $('bajopct').textContent=eqSettings.bajoVol+'%';
+  setKnobVisual('knob-bajo',eqSettings.bajoVol,0,BAJO_MAX,x=>Math.round(x)+'%'+(x>200?'🔥':'')); $('bajopct').textContent=eqSettings.bajoVol+'%'+(eqSettings.bajoVol>200?' 🔥':'');
   setKnobVisual('knob-bocina',eqSettings.bocVol,0,200); $('bocpct').textContent=eqSettings.bocVol+'%';
   setKnobVisual('knob-tw',eqSettings.twVol,0,200); $('twpct').textContent=eqSettings.twVol+'%';
   $('bajoled').className='led'+(eqSettings.bajoOn?'':' off');
@@ -638,7 +649,13 @@ function splitUI(){
 }
 function applySplit(){
   // Apagado o en 0%: ganancia 0, silencio de verdad en esa vía.
-  if(splitNodes.bajo) splitNodes.bajo.gain.value=eqSettings.bajoOn?eqSettings.bajoVol/100:0;
+  if(splitNodes.bajo) splitNodes.bajo.gain.value=bajoGain();
+  // Refuerzo de graves profundos que crece con la perilla sobre 100%:
+  // a 200% +4.5 dB de shelf y +3 dB en 50Hz; a 300% +9 y +6 dB.
+  // El limitador de salida protege para que no distorsione feo.
+  const exceso=Math.max(0,(Math.min(BAJO_MAX,eqSettings.bajoVol)-100)/200);
+  if(splitNodes.bajoShelf) splitNodes.bajoShelf.gain.value=exceso*9;
+  if(splitNodes.bajoPeak) splitNodes.bajoPeak.gain.value=exceso*6;
   if(splitNodes.bocina) splitNodes.bocina.gain.value=eqSettings.bocOn?eqSettings.bocVol/100:0;
   if(splitNodes.tw) splitNodes.tw.gain.value=eqSettings.twOn?eqSettings.twVol/100:0;
 }
@@ -667,21 +684,35 @@ function buildEQ(){
       bandNodes[k]=f; node.connect(f); node=f;
     }
     // Crossover en paralelo en tres vías individuales: bajo (graves
-    // profundos, bajo 200 Hz), bocina (medios y voz, 200 Hz–4.5 kHz)
+    // y golpe, bajo 250 Hz), bocina (medios y voz, 250 Hz–4.5 kHz)
     // y tweeters (agudos, sobre 4.5 kHz), cada vía con su ganancia.
     // Doble filtro por corte (Linkwitz-Riley): al sumar suena plano.
+    // El corte del bajo subió de 200 a 250 Hz (v71) para que el golpe
+    // se sienta más en la bocina del teléfono.
     const sum=actx.createGain(); sum.gain.value=1;
     const mk=(type,freq)=>{ const f=actx.createBiquadFilter();
       f.type=type; f.frequency.value=freq; f.Q.value=0.707; return f; };
     splitNodes.bajo=actx.createGain();
     splitNodes.bocina=actx.createGain();
     splitNodes.tw=actx.createGain();
-    // Bajo: solo graves profundos.
-    const blp1=mk('lowpass',200), blp2=mk('lowpass',200);
-    node.connect(blp1); blp1.connect(blp2); blp2.connect(splitNodes.bajo);
+    // Bajo: graves y golpe, con refuerzo profundo (shelf 90Hz y
+    // pico 50Hz) que crece al subir la perilla sobre 100%.
+    const blp1=mk('lowpass',250), blp2=mk('lowpass',250);
+    splitNodes.bajoShelf=actx.createBiquadFilter();
+    splitNodes.bajoShelf.type='lowshelf';
+    splitNodes.bajoShelf.frequency.value=90;
+    splitNodes.bajoShelf.Q.value=0.7; splitNodes.bajoShelf.gain.value=0;
+    splitNodes.bajoPeak=actx.createBiquadFilter();
+    splitNodes.bajoPeak.type='peaking';
+    splitNodes.bajoPeak.frequency.value=50;
+    splitNodes.bajoPeak.Q.value=1.0; splitNodes.bajoPeak.gain.value=0;
+    node.connect(blp1); blp1.connect(blp2);
+    blp2.connect(splitNodes.bajoShelf);
+    splitNodes.bajoShelf.connect(splitNodes.bajoPeak);
+    splitNodes.bajoPeak.connect(splitNodes.bajo);
     splitNodes.bajo.connect(sum);
-    // Bocina: medios y voz entre 200 Hz y 4.5 kHz.
-    const bhp1=mk('highpass',200), bhp2=mk('highpass',200);
+    // Bocina: medios y voz entre 250 Hz y 4.5 kHz.
+    const bhp1=mk('highpass',250), bhp2=mk('highpass',250);
     const blp3=mk('lowpass',4500), blp4=mk('lowpass',4500);
     node.connect(bhp1); bhp1.connect(bhp2); bhp2.connect(blp3);
     blp3.connect(blp4); blp4.connect(splitNodes.bocina);
@@ -806,9 +837,9 @@ function bindKnob(id,min,max,get,set,resetVal=100,step=2){
 }
 bindKnob('knob-volbar',0,VOL_MAX,()=>volLevel,v=>setVolume(v));
 bindKnob('knob-volumen',0,VOL_MAX,()=>volLevel,v=>setVolume(v));
-bindKnob('knob-bajo',0,200,()=>eqSettings.bajoVol,v=>{
+bindKnob('knob-bajo',0,BAJO_MAX,()=>eqSettings.bajoVol,v=>{
   eqSettings.bajoVol=v; if(v>0) eqSettings.bajoOn=true;
-  saveEQ(); splitUI(); wakeSplit(); });
+  saveEQ(); splitUI(); wakeSplit(); },100,5);
 bindKnob('knob-bocina',0,200,()=>eqSettings.bocVol,v=>{
   eqSettings.bocVol=v; if(v>0) eqSettings.bocOn=true;
   saveEQ(); splitUI(); wakeSplit(); });
